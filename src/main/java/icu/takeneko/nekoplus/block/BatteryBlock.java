@@ -1,7 +1,6 @@
 package icu.takeneko.nekoplus.block;
 
 import com.lowdragmc.lowdraglib2.gui.factory.BlockUIMenuType;
-import com.mojang.serialization.MapCodec;
 import dev.dubhe.anvilcraft.api.power.IPowerComponent;
 import icu.takeneko.nekoplus.all.NPBlockEntities;
 import icu.takeneko.nekoplus.block.tile.BatteryBlockEntity;
@@ -45,11 +44,6 @@ public class BatteryBlock extends BaseEntityBlock implements NPUIBlock {
             .setValue(OVERLOAD, true)
             .setValue(DISCHARGING, false)
         );
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(BatteryBlock::new);
     }
 
     @Override

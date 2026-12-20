@@ -1,11 +1,10 @@
 package icu.takeneko.nekoplus.foundation.client.ui.renderer.states;
 
-import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import icu.takeneko.nekoplus.all.NPRenderPipelines;
+import icu.takeneko.nekoplus.all.NPGuiPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import org.joml.Matrix3x2f;
 import org.jspecify.annotations.Nullable;
@@ -36,8 +35,8 @@ public record TinyTriangleRenderState(
     }
 
     @Override
-    public RenderPipeline pipeline() {
-        return NPRenderPipelines.POSITION_COLOR_TRIANGLES;
+    public GuiPipeline pipeline() {
+        return NPGuiPipelines.POSITION_COLOR_TRIANGLES;
     }
 
     @Override

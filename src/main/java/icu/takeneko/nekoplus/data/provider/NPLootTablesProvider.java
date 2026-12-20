@@ -14,8 +14,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.EmptyLootItem;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -48,39 +47,39 @@ public class NPLootTablesProvider extends NPDataProvider<LootTable> {
             LootTable.lootTable()
                 .withPool(
                     LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(3.0F))
+                        .setRolls(ContextIntProviders.exactly(3))
                         .add(LootItem.lootTableItem(Items.ANVIL)
                             .setWeight(40)
-                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)))
                         )
                         .add(LootItem.lootTableItem(ModItems.MAGNET_INGOT)
                             .setWeight(40)
-                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 32.0F)))
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 32)))
                         )
                         .add(LootItem.lootTableItem(NPItems.ADVANCED_PROCESSOR)
                             .setWeight(40)
-                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 32.0F)))
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 32)))
                         )
                         .add(LootItem.lootTableItem(NPItems.MODULAR_ENHANCEMENT_TEMPLATE)
                             .setWeight(10)
-                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 16.0F)))
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 16)))
                         )
                 )
                 .withPool(
                     LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1.0F))
+                        .setRolls(ContextIntProviders.exactly(1))
                         .add(EmptyLootItem.emptyItem().setWeight(5))
                         .add(LootItem.lootTableItem(NPBlocks.TITANIUM_ALLOY_BLOCK)
                             .setWeight(5)
-                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 8.0F)))
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 8)))
                         )
                         .add(LootItem.lootTableItem(NPItems.ANTI_GRAVITY_MODULE)
                             .setWeight(2)
-                            .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)))
                         )
                 ).withPool(
                     LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1.0F))
+                        .setRolls(ContextIntProviders.exactly(1))
                         .add(EmptyLootItem.emptyItem().setWeight(80))
                         .add(LootItem.lootTableItem(ModItems.AMETHYST_AXE)
                             .setWeight(8)

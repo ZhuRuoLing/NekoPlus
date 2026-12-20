@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:stonecutting/cut_titanium_alloy_block"
+        "recipes": "nekoplus:stonecutting/cut_titanium_alloy_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

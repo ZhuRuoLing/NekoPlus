@@ -7,7 +7,6 @@
 			"anim_time_update": "query.anim_time + query.delta_time * variable.animation_speed",
 			"bones": {
 				"mage": {
-					"relative_to": "entity_geckolib_not_used",
 					"rotation": {
 						"0.0": [0, 0, 0.01],
 						"0.0833": [0, -39.23009, 0],

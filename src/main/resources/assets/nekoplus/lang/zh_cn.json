@@ -126,6 +126,7 @@
   "nekoplus.configuration.overclocking.smartBlockPlacer.maxOverclockRatio": "智能方块放置器最大超频倍率",
   "nekoplus.configuration.particleStabilizer": "粒子稳定器",
   "nekoplus.configuration.smartBlockPlacer": "智能方块放置器",
+  "subtitles.block.interrupt": "粒子稳定器：工作中断",
   "subtitles.block.particle_stabilizer.working": "粒子稳定器：工作中",
   "tooltip.format.indent": "    %s",
   "tooltip.format.indent_list": "  - %s",

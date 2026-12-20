@@ -31,7 +31,7 @@ public class NekoPlus {
     public static final Registrum REGISTRUM = Registrum.create(MODID);
 
     public NekoPlus(IEventBus modEventBus, ModContainer modContainer) {
-        modContainer.registerConfig(ModConfig.Type.COMMON, NPConfig.SPEC);
+        modContainer.registerConfig(ModConfig.Type.LOCAL, NPConfig.SPEC, MODID + "-common.toml");
         setupRegistration(modEventBus);
         NPDataGen.setupDataGeneration(REGISTRUM);
         LOGGER.info("Ciallo～(∠・ω< )⌒★");

@@ -61,7 +61,7 @@ public class AnimatedItemDisplayTableRenderer implements BlockEntityRenderer<Ani
         float horizontalScale = state.scale / (float) Math.sqrt(state.stretch);
         double heightOffset = -state.item.getModelBoundingBox().minY * verticalScale;
         poseStack.translate(0.5, (14.0 + 2.0) / 16 + heightOffset, 0.5);
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.rotation));
+        poseStack.rotateDegrees(Axis.YP, state.rotation);
         poseStack.scale(horizontalScale, verticalScale, horizontalScale);
         state.item.submit(poseStack, collector, 15728880, OverlayTexture.NO_OVERLAY, 0);
         poseStack.popPose();

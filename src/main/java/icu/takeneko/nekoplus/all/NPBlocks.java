@@ -31,7 +31,6 @@ import icu.takeneko.nekoplus.block.property.Part3;
 import icu.takeneko.nekoplus.data.NPBlockStateDispatches;
 import icu.takeneko.nekoplus.foundation.block.NPSimpleMultiPartBlock;
 import icu.takeneko.nekoplus.item.NPSimpleMultiPartBlockItem;
-import net.minecraft.advancements.criterion.StatePropertiesPredicate;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -39,6 +38,7 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BlockItemTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.ColorRGBA;
@@ -50,23 +50,17 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.PushReaction;
-import net.minecraft.world.level.storage.loot.LootPool;
-import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.util.DeferredSoundType;
 
 public class NPBlocks {
 
     static {
-        NekoPlus.REGISTRUM.defaultCreativeTab(NPCreativeTabs.TAB.getKey());
+        NekoPlus.REGISTRUM.defaultCreativeTab(NPCreativeTabs.TAB.key());
     }
 
     // The Cat Anvil
@@ -74,17 +68,8 @@ public class NPBlocks {
     public static final BlockEntry<CatAnvilBlock> CAT_ANVIL = NekoPlus.REGISTRUM
         .block("cat_anvil", CatAnvilBlock::new)
         .initialProperties(() -> Blocks.CAKE)
-        .properties(p -> p
-            .sound(new DeferredSoundType(
-                1f,
-                1f,
-                NPSoundEvents.CAT_ANVIL_BREAK,
-                NPSoundEvents.CAT_ANVIL_STEP,
-                NPSoundEvents.CAT_ANVIL_PLACE,
-                NPSoundEvents.CAT_ANVIL_HIT,
-                NPSoundEvents.CAT_ANVIL_FALL
-            ))
-        ).tag(
+        .properties(p -> p.sound(NPSoundEvents.CAT_ANVIL))
+        .tag(
             BlockTags.ANVIL,
             ModBlockTags.CANT_BROKEN_ANVIL,
             BlockTags.MINEABLE_WITH_PICKAXE
@@ -96,20 +81,20 @@ public class NPBlocks {
                 .pattern("ACC")
                 .pattern("ABC")
                 .pattern("AAC")
-                .define('A', Items.YELLOW_DYE)
+                .define('A', Items.DYE.yellow())
                 .define('B', Items.ANVIL)
-                .define('C', Items.WHITE_DYE)
+                .define('C', Items.DYE.white())
                 .unlockedBy(
-                    "has_" + prov.safeName(Items.YELLOW_DYE),
-                    prov.has(Items.YELLOW_DYE)
+                    "has_" + prov.safeName(Items.DYE.yellow()),
+                    prov.has(Items.DYE.yellow())
                 )
                 .unlockedBy(
                     "has_" + prov.safeName(Items.ANVIL),
                     prov.has(Items.ANVIL)
                 )
                 .unlockedBy(
-                    "has_" + prov.safeName(Items.WHITE_DYE),
-                    prov.has(Items.WHITE_DYE)
+                    "has_" + prov.safeName(Items.DYE.white()),
+                    prov.has(Items.DYE.white())
                 )
                 .save(prov);
         })
@@ -261,7 +246,7 @@ public class NPBlocks {
 
     public static final BlockEntry<ProgrammableLogicGateBlock> PROGRAMMABLE_LOGIC_GATE = NekoPlus.REGISTRUM
         .block("programmable_logic_gate", ProgrammableLogicGateBlock::new)
-        .properties(properties -> properties.strength(3.0F, 3.5F).sound(SoundType.STONE).noOcclusion())
+        .properties(properties -> properties.strength(3.0F, 3.5F).sound(BlockSoundSets.STONE).noOcclusion())
         .blockstate(NPBlockStateDispatches::programmableLogicGate)
         .item()
         .recipe((ctx, prov) ->
@@ -298,7 +283,7 @@ public class NPBlocks {
     public static final BlockEntry<BlastCrystalBlock> BLAST_CRYSTAL = NekoPlus.REGISTRUM
         .block("blast_crystal", BlastCrystalBlock::new)
         .initialProperties(() -> Blocks.STONE)
-        .properties(it -> it.noOcclusion().sound(SoundType.GLASS))
+        .properties(it -> it.noOcclusion().sound(BlockSoundSets.GLASS))
         .blockstate(DataGenUtil::onlyState)
         .item()
         .model(DataGenUtil::blockItem)
@@ -308,7 +293,7 @@ public class NPBlocks {
     public static final BlockEntry<BlastCrystalBlock> CRACKED_BLAST_CRYSTAL = NekoPlus.REGISTRUM
         .block("cracked_blast_crystal", it -> new BlastCrystalBlock(it, BlastCrystalBlock.CrackStage.CRACKED))
         .initialProperties(() -> Blocks.STONE)
-        .properties(it -> it.noOcclusion().sound(SoundType.GLASS))
+        .properties(it -> it.noOcclusion().sound(BlockSoundSets.GLASS))
         .blockstate(DataGenUtil::onlyState)
         .item()
         .model(DataGenUtil::blockItem)
@@ -318,7 +303,7 @@ public class NPBlocks {
     public static final BlockEntry<BlastCrystalBlock> DAMAGED_BLAST_CRYSTAL = NekoPlus.REGISTRUM
         .block("damaged_blast_crystal", it -> new BlastCrystalBlock(it, BlastCrystalBlock.CrackStage.DAMAGED))
         .initialProperties(() -> Blocks.STONE)
-        .properties(it -> it.noOcclusion().sound(SoundType.GLASS))
+        .properties(it -> it.noOcclusion().sound(BlockSoundSets.GLASS))
         .blockstate(DataGenUtil::onlyState)
         .item()
         .model(DataGenUtil::blockItem)
@@ -330,9 +315,9 @@ public class NPBlocks {
     public static final BlockEntry<Block> TITANIUM_ALLOY_BLOCK = NekoPlus.REGISTRUM
         .block("titanium_alloy_block", Block::new)
         .initialProperties(() -> Blocks.IRON_BLOCK)
-        .tag(Tags.Blocks.STORAGE_BLOCKS, NPTags.Blocks.STORAGE_BLOCKS_TITANIUM_ALLOY)
+        .tag(Tags.BlockItems.STORAGE_BLOCKS.block(), NPTags.Blocks.STORAGE_BLOCKS_TITANIUM_ALLOY)
         .item()
-        .tag(Tags.Items.STORAGE_BLOCKS, NPTags.Items.STORAGE_BLOCKS_TITANIUM_ALLOY)
+        .tag(Tags.BlockItems.STORAGE_BLOCKS.item(), NPTags.Items.STORAGE_BLOCKS_TITANIUM_ALLOY)
         .build()
         .register();
 
@@ -364,7 +349,7 @@ public class NPBlocks {
         ))
         .tag(BlockTags.SLABS)
         .item()
-        .tag(ItemTags.SLABS)
+        .tag(BlockItemTags.SLABS.item())
         .recipe((ctx, prov) -> {
             SingleItemRecipeBuilder.stonecutting(
                 Ingredient.of(NPBlocks.TITANIUM_ALLOY_BLOCK),
@@ -409,7 +394,7 @@ public class NPBlocks {
         ))
         .tag(BlockTags.STAIRS)
         .item()
-        .tag(ItemTags.STAIRS)
+        .tag(BlockItemTags.STAIRS.item())
         .recipe((ctx, prov) -> {
             SingleItemRecipeBuilder.stonecutting(
                     Ingredient.of(NPBlocks.TITANIUM_ALLOY_BLOCK),
@@ -445,7 +430,7 @@ public class NPBlocks {
     public static final BlockEntry<FatAnvilBlock> TITANIUM_ALLOY_ANVIL = NekoPlus.REGISTRUM
         .block("titanium_alloy_anvil", FatAnvilBlock::new)
         .initialProperties(() -> Blocks.ANVIL)
-        .properties(p -> p.pushReaction(PushReaction.NORMAL))
+        .properties(p -> p.pushReaction(PushReaction.PUSH_PULL))
         .tag(
             ModBlockTags.ANVIL_TIER_0,
             ModBlockTags.ANVIL_TIER_1,
@@ -493,25 +478,25 @@ public class NPBlocks {
         .block("deepslate_nickel_ore", Block::new)
         .initialProperties(() -> Blocks.DEEPSLATE_IRON_ORE)
         .loot((tables, block) -> tables.add(block, tables.createOreDrop(block, NPItems.RAW_NICKEL.get())))
-        .tag(Tags.Blocks.ORES, Tags.Blocks.ORES_IN_GROUND_DEEPSLATE, NPTags.Blocks.ORES_NICKEL)
+        .tag(Tags.BlockItems.ORES.block(), Tags.BlockItems.ORES_IN_GROUND_DEEPSLATE.block(), NPTags.Blocks.ORES_NICKEL)
         .item()
-        .tag(Tags.Items.ORES, Tags.Items.ORES_IN_GROUND_DEEPSLATE, NPTags.Items.ORES_NICKEL)
+        .tag(Tags.BlockItems.ORES.item(), Tags.BlockItems.ORES_IN_GROUND_DEEPSLATE.item(), NPTags.Items.ORES_NICKEL)
         .build()
         .register();
 
     public static final BlockEntry<Block> RAW_NICKEL_BLOCK = NekoPlus.REGISTRUM
         .block("raw_nickel_block", Block::new)
         .initialProperties(() -> Blocks.RAW_IRON_BLOCK)
-        .tag(Tags.Blocks.STORAGE_BLOCKS, NPTags.Blocks.STORAGE_BLOCKS_RAW_NICKEL)
+        .tag(Tags.BlockItems.STORAGE_BLOCKS.block(), NPTags.Blocks.STORAGE_BLOCKS_RAW_NICKEL)
         .item()
-        .tag(Tags.Items.STORAGE_BLOCKS, NPTags.Items.STORAGE_BLOCKS_RAW_NICKEL)
+        .tag(Tags.BlockItems.STORAGE_BLOCKS.item(), NPTags.Items.STORAGE_BLOCKS_RAW_NICKEL)
         .build()
         .register();
 
     public static final BlockEntry<Block> NICKEL_BLOCK = NekoPlus.REGISTRUM
         .block("nickel_block", Block::new)
         .initialProperties(() -> Blocks.IRON_BLOCK)
-        .tag(Tags.Blocks.STORAGE_BLOCKS, NPTags.Blocks.STORAGE_BLOCKS_NICKEL)
+        .tag(Tags.BlockItems.STORAGE_BLOCKS.block(), NPTags.Blocks.STORAGE_BLOCKS_NICKEL)
         .recipe((ctx, prov) ->
             SuperHeatingRecipe.builder()
                 .requires(prov.getItems(), NPTags.Items.STORAGE_BLOCKS_RAW_NICKEL)
@@ -519,7 +504,7 @@ public class NPBlocks {
                 .save(prov, NekoPlus.location("super_heating/metal_block/nickel_block_from_raw_nickel_block"))
         )
         .item()
-        .tag(Tags.Items.STORAGE_BLOCKS, NPTags.Items.STORAGE_BLOCKS_NICKEL)
+        .tag(Tags.BlockItems.STORAGE_BLOCKS.item(), NPTags.Items.STORAGE_BLOCKS_NICKEL)
         .build()
         .register();
 
@@ -530,8 +515,8 @@ public class NPBlocks {
             .instrument(NoteBlockInstrument.BASS)
             .noCollision()
             .strength(0.5F)
-            .pushReaction(PushReaction.DESTROY)
-            .sound(SoundType.METAL))
+            .pushReaction(PushReaction.POPPED)
+            .sound(BlockSoundSets.METAL))
         .tag(BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.PRESSURE_PLATES)
         .blockstate(() -> DataGenUtil.pressurePlateBlock(NekoPlus.location("block/nickel_block")))
         .recipe((ctx, prov) -> {
@@ -586,9 +571,9 @@ public class NPBlocks {
     public static final BlockEntry<StellarEngineBlock> STELLAR_ENGINE = NekoPlus.REGISTRUM
         .block("stellar_engine", StellarEngineBlock::new)
         .initialProperties(() -> Blocks.NETHERITE_BLOCK)
-        .properties(p -> p.sound(SoundType.METAL)
+        .properties(p -> p.sound(BlockSoundSets.METAL)
             .noOcclusion()
-            .emissiveRendering((_, _, _) -> true)
+            .emissiveRendering(_ -> true)
         )
         .blockstate(DataGenUtil::onlyState)
         .item()
@@ -600,32 +585,12 @@ public class NPBlocks {
     public static final BlockEntry<TardisBlock> TARDIS = NekoPlus.REGISTRUM
         .block("tardis", TardisBlock::new)
         .initialProperties(() -> Blocks.NETHERITE_BLOCK)
-        .properties(p -> p.sound(SoundType.METAL)
+        .properties(p -> p.sound(BlockSoundSets.METAL)
             .noOcclusion()
             .explosionResistance(114514)
         )
         .blockstate(DataGenUtil::onlyState)
-        .loot((tab, block) -> tab.add(
-            block,
-            LootTable.lootTable()
-                .withPool(
-                    tab.applyExplosionCondition(
-                        block,
-                        LootPool.lootPool()
-                            .setRolls(ConstantValue.exactly(1.0F))
-                            .add(
-                                LootItem.lootTableItem(block)
-                                    .when(
-                                        LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-                                            .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(
-                                                TardisBlock.PART,
-                                                Part3.BOTTOM
-                                            ))
-                                    )
-                            )
-                    )
-                )
-        ))
+        .loot((tab, block) -> tab.add(block, tab.createSinglePropConditionTable(block, TardisBlock.PART, Part3.BOTTOM)))
         .item()
         .properties(p -> p.rarity(Rarity.EPIC))
         .model(DataGenUtil::onlyInfo)
@@ -637,24 +602,7 @@ public class NPBlocks {
         .initialProperties(() -> Blocks.IRON_BLOCK)
         .loot((tab, block) -> tab.add(
             block,
-            LootTable.lootTable()
-                .withPool(
-                    tab.applyExplosionCondition(
-                        block,
-                        LootPool.lootPool()
-                            .setRolls(ConstantValue.exactly(1.0F))
-                            .add(
-                                LootItem.lootTableItem(block)
-                                    .when(
-                                        LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-                                            .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(
-                                                MineralFountainPressurizerBlock.PART,
-                                                Cube323PartHalf.BOTTOM_CENTER
-                                            ))
-                                    )
-                            )
-                    )
-                )
+            tab.createSinglePropConditionTable(block, MineralFountainPressurizerBlock.PART, Cube323PartHalf.BOTTOM_CENTER)
         ))
         .item()
         .build()

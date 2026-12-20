@@ -1,0 +1,7 @@
+{
+  "break_sound": "nekoplus:block.cat_anvil.break",
+  "fall_sound": "nekoplus:block.cat_anvil.fall",
+  "hit_sound": "nekoplus:block.cat_anvil.hit",
+  "place_sound": "nekoplus:block.cat_anvil.place",
+  "step_sound": "nekoplus:block.cat_anvil.step"
+}

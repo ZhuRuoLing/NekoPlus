@@ -3,18 +3,30 @@ package icu.takeneko.nekoplus.data.provider;
 import icu.takeneko.nekoplus.NekoPlus;
 import icu.takeneko.nekoplus.all.NPSoundEvents;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.neoforged.neoforge.common.data.SoundDefinition;
 import net.neoforged.neoforge.common.data.SoundDefinitionsProvider;
 
 public class NPSounds extends SoundDefinitionsProvider {
     public NPSounds(PackOutput output) {
-        super(output, NekoPlus.MODID);
+        super(output);
     }
 
     private static final int CAT_ANVIL_SOUND_MEOW_WEIGHT = 99 * 3;
     private static final int CAT_ANVIL_SOUND_HISS_WEIGHT = 1 * 4;
     private static final double CAT_ANVIL_SOUND_MEOW_VOLUME = 0.7;
     private static final double CAT_ANVIL_SOUND_HISS_VOLUME = 0.25;
+
+    public static void bootstrapBlockSoundSets(BootstrapContext<BlockSoundSet> context) {
+        context.register(NPSoundEvents.CAT_ANVIL, new BlockSoundSet(
+            NPSoundEvents.CAT_ANVIL_BREAK,
+            NPSoundEvents.CAT_ANVIL_STEP,
+            NPSoundEvents.CAT_ANVIL_PLACE,
+            NPSoundEvents.CAT_ANVIL_HIT,
+            NPSoundEvents.CAT_ANVIL_FALL
+        ));
+    }
 
     @Override
     public void registerSounds() {

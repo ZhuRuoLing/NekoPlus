@@ -4,24 +4,22 @@ import com.lowdragmc.lowdraglib2.LDLib2;
 import com.lowdragmc.lowdraglib2.gui.texture.IGuiTexture;
 import com.lowdragmc.lowdraglib2.gui.ui.ModularUI;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
-import com.lowdragmc.lowdraglib2.gui.ui.elements.ItemSlot;
 import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvent;
 import com.lowdragmc.lowdraglib2.gui.ui.event.UIEvents;
 import com.lowdragmc.lowdraglib2.gui.ui.rendering.GUIContext;
 import com.lowdragmc.lowdraglib2.gui.util.WindowDragHelper;
 import com.lowdragmc.lowdraglib2.integration.xei.jei.LDLibJEIPlugin;
-import dev.anvilcraft.lib.v2.util.DistExecutor;
+import com.mojang.blaze3d.platform.cursor.CursorType;
+import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import dev.dubhe.anvilcraft.api.itemhandler.FilteredItemStackHandler;
 import dev.dubhe.anvilcraft.api.itemhandler.SlotItemHandlerWithFilter;
 import icu.takeneko.nekoplus.foundation.ui.widgets.AncFilteredItemSlot;
 import icu.takeneko.nekoplus.foundation.ui.widgets.ResizeAwareUIElement;
 import lombok.SneakyThrows;
 import mezz.jei.api.constants.VanillaTypes;
-import net.minecraft.client.Minecraft;
-import net.neoforged.api.distmarker.Dist;
-import org.jspecify.annotations.Nullable;
 import org.joml.Vector2f;
-import org.lwjgl.glfw.GLFW;
+import org.jspecify.annotations.Nullable;
+import org.lwjgl.sdl.SDLMouse;
 
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
@@ -32,12 +30,8 @@ import java.util.function.Predicate;
 
 public class NPUIUtils {
 
-    private static long CURSOR_NORMAL;
-    private static long CURSOR_RESIZE_ALL;
-    private static long CURSOR_RESIZE_H;
-    private static long CURSOR_RESIZE_V;
-    private static long CURSOR_RESIZE_TLBR;
-    private static long CURSOR_RESIZE_TRBL;
+    private static CursorType CURSOR_RESIZE_TLBR;
+    private static CursorType CURSOR_RESIZE_TRBL;
 
     private static final MethodHandle MT_MUI_CSAL;
 
@@ -53,20 +47,8 @@ public class NPUIUtils {
     }
 
     public static void clientSetup() {
-        CURSOR_NORMAL = GLFW.glfwCreateStandardCursor(GLFW.GLFW_ARROW_CURSOR);
-        CURSOR_RESIZE_ALL = GLFW.glfwCreateStandardCursor(GLFW.GLFW_RESIZE_ALL_CURSOR);
-        CURSOR_RESIZE_H = GLFW.glfwCreateStandardCursor(GLFW.GLFW_RESIZE_EW_CURSOR);
-        CURSOR_RESIZE_V = GLFW.glfwCreateStandardCursor(GLFW.GLFW_RESIZE_NS_CURSOR);
-
-        CURSOR_RESIZE_TLBR = GLFW.glfwCreateStandardCursor(GLFW.GLFW_RESIZE_NWSE_CURSOR);
-        CURSOR_RESIZE_TRBL = GLFW.glfwCreateStandardCursor(GLFW.GLFW_RESIZE_NESW_CURSOR);
-
-        if (CURSOR_RESIZE_TLBR == 0) {
-            CURSOR_RESIZE_TLBR = CURSOR_NORMAL;
-        }
-        if (CURSOR_RESIZE_TRBL == 0) {
-            CURSOR_RESIZE_TRBL = CURSOR_NORMAL;
-        }
+        CURSOR_RESIZE_TLBR = CursorType.createStandardCursor(SDLMouse.SDL_SYSTEM_CURSOR_NWSE_RESIZE, "resize_nwse", CursorTypes.ARROW);
+        CURSOR_RESIZE_TRBL = CursorType.createStandardCursor(SDLMouse.SDL_SYSTEM_CURSOR_NESW_RESIZE, "resize_nesw", CursorTypes.ARROW);
     }
 
     public static void setDragMove(
@@ -78,7 +60,6 @@ public class NPUIUtils {
         element.addEventListener(
             UIEvents.MOUSE_DOWN, e -> {
                 if ((movePredicate == null || movePredicate.test(e))) {
-                    setCursor(CURSOR_RESIZE_ALL);
                     element.startDrag(
                         new WindowDragHelper.DragMove(target.getLayoutX(), target.getLayoutY()),
                         IGuiTexture.EMPTY
@@ -99,7 +80,6 @@ public class NPUIUtils {
         );
         element.addEventListener(
             UIEvents.DRAG_END, it -> {
-                setCursor(CURSOR_NORMAL);
                 if (onFinish != null) {
                     onFinish.accept(it);
                 }
@@ -122,7 +102,6 @@ public class NPUIUtils {
                 if (resizePredicate != null && !resizePredicate.test(e)) return;
                 var handle = detectResizeHandle(element, e.x, e.y, border);
                 if (handle != null) {
-                    setCursor(mapResizeHandle(handle));
                     element.startDrag(
                         new WindowDragHelper.DragResize(
                             target.getLayoutX(), target.getLayoutY(),
@@ -223,7 +202,6 @@ public class NPUIUtils {
         );
         element.addEventListener(
             UIEvents.DRAG_END, e -> {
-                setCursor(CURSOR_NORMAL);
                 if (onFinish != null) {
                     onFinish.accept(e);
                 }
@@ -231,24 +209,16 @@ public class NPUIUtils {
         );
     }
 
-    private static void setCursor(long cursor) {
-        DistExecutor.run(
-            Dist.CLIENT,
-            () -> () -> GLFW.glfwSetCursor(Minecraft.getInstance().getWindow().handle(), cursor)
-        );
-    }
-
-    public static long mapResizeHandle(WindowDragHelper.ResizeHandle handle) {
+    public static CursorType mapResizeHandle(WindowDragHelper.ResizeHandle handle) {
         return switch (handle) {
-            case LEFT, RIGHT -> CURSOR_RESIZE_H;
-            case TOP, BOTTOM -> CURSOR_RESIZE_V;
+            case LEFT, RIGHT -> CursorTypes.RESIZE_EW;
+            case TOP, BOTTOM -> CursorTypes.RESIZE_NS;
             case TOP_LEFT, BOTTOM_RIGHT -> CURSOR_RESIZE_TLBR;
             case TOP_RIGHT, BOTTOM_LEFT -> CURSOR_RESIZE_TRBL;
         };
     }
 
-
-    public static WindowDragHelper.ResizeHandle detectResizeHandle(
+    public static WindowDragHelper.@Nullable ResizeHandle detectResizeHandle(
         UIElement element,
         float mouseWorldX,
         float mouseWorldY,
@@ -295,19 +265,25 @@ public class NPUIUtils {
         MT_MUI_CSAL.invoke(element.getModularUI());
     }
 
-    public static void drawResizeIcon(GUIContext guiContext, float padding, ResizeAwareUIElement... elements) {
-        WindowDragHelper.ResizeHandle handle = null;
-        for (ResizeAwareUIElement element : elements) {
-            if (handle == null && (element.isSelfOrChildHover() || element.isResizing())) {
-                handle = detectResizeHandle(element, guiContext.mouseX, guiContext.mouseY, padding);
-            }
-        }
-
-        if (handle == null) {
-            setCursor(CURSOR_NORMAL);
+    public static void drawResizeIcon(GUIContext guiContext, ModularUI ui, float padding, ResizeAwareUIElement... elements) {
+        Object drag = ui.getDragHandler().draggingObject;
+        if (drag instanceof WindowDragHelper.DragMove) {
+            guiContext.graphics.requestCursor(CursorTypes.RESIZE_ALL);
             return;
         }
-        setCursor(mapResizeHandle(handle));
+        if (drag instanceof WindowDragHelper.DragResize resize) {
+            guiContext.graphics.requestCursor(mapResizeHandle(resize.handle()));
+            return;
+        }
+        for (ResizeAwareUIElement element : elements) {
+            if (element.isSelfOrChildHover() || element.isResizing()) {
+                var handle = detectResizeHandle(element, guiContext.mouseX, guiContext.mouseY, padding);
+                if (handle != null) {
+                    guiContext.graphics.requestCursor(mapResizeHandle(handle));
+                    return;
+                }
+            }
+        }
     }
 
     private static final class JeiSupport {

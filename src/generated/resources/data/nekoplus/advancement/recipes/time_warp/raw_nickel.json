@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:time_warp/raw_nickel"
+        "recipes": "nekoplus:time_warp/raw_nickel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

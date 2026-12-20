@@ -13,9 +13,8 @@ import lombok.Getter;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jspecify.annotations.Nullable;
 import org.joml.Vector2f;
-import org.lwjgl.glfw.GLFW;
+import org.jspecify.annotations.Nullable;
 
 import java.util.EnumMap;
 import java.util.Optional;
@@ -27,7 +26,7 @@ public class FourDirectionBlockDisplayElement extends UIElement {
     @Getter
     private BlockState blockState = Blocks.FURNACE.defaultBlockState();
     @Getter
-    private BlockEntity blockEntity = null;
+    private @Nullable BlockEntity blockEntity;
     private float yRot0;
 
     public FourDirectionBlockDisplayElement() {
@@ -48,7 +47,7 @@ public class FourDirectionBlockDisplayElement extends UIElement {
         float height = getContentHeight();
         float horizontalCenter = x + width / 2;
         float verticalCenter = y + height / 2;
-        if (uiEvent.button != GLFW.GLFW_MOUSE_BUTTON_LEFT) return;
+        if (uiEvent.button != UIEvent.BUTTON_LEFT) return;
         Vector2f position = new Vector2f(uiEvent.x, uiEvent.y);
         Optional<DirectionEntry> optional = entries.values().stream()
             .filter(it -> position.distance(it.position.x + horizontalCenter, it.position.y + verticalCenter) <= 10).findFirst();

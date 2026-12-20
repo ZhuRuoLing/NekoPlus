@@ -53,7 +53,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:mechanical_heart_module"
+        "recipes": "nekoplus:mechanical_heart_module"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:block_smear/blast_crystal"
+        "recipes": "nekoplus:block_smear/blast_crystal"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,6 +1,5 @@
 package icu.takeneko.nekoplus.recipe;
 
-import com.mojang.logging.annotations.MethodsReturnNonnullByDefault;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -12,7 +11,7 @@ import lombok.Getter;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementRewards;
-import net.minecraft.advancements.criterion.RecipeUnlockedTrigger;
+import net.minecraft.advancements.triggers.RecipeUnlockedTrigger;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -30,24 +29,22 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.dimension.DimensionType;
-import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
-import net.minecraft.world.level.storage.loot.providers.number.NumberProviders;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
+import org.jspecify.annotations.Nullable;
 
-import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
 @Getter
 @Builder
-@ParametersAreNonnullByDefault
-@MethodsReturnNonnullByDefault
 public final class AirCondensingRecipe implements Recipe<SingleRecipeInput<DimensionType>> {
     public static final MapCodec<AirCondensingRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(ins ->
         ins.group(
             DimensionType.CODEC.fieldOf("dimension").forGetter(AirCondensingRecipe::getDimension),
             ItemStackTemplate.CODEC.listOf().fieldOf("results").forGetter(AirCondensingRecipe::getResults),
-            NumberProviders.CODEC.fieldOf("probability").forGetter(AirCondensingRecipe::getProbability),
+            ContextFloatProviders.DIRECT_CODEC.fieldOf("probability").forGetter(AirCondensingRecipe::getProbability),
             Codec.INT.fieldOf("ticks").forGetter(AirCondensingRecipe::getTicks)
         ).apply(ins, AirCondensingRecipe::new)
     );
@@ -57,7 +54,7 @@ public final class AirCondensingRecipe implements Recipe<SingleRecipeInput<Dimen
         AirCondensingRecipe::getDimension,
         ByteBufCodecs.collection(ArrayList::new, ItemStackTemplate.STREAM_CODEC),
         AirCondensingRecipe::getResults,
-        ByteBufCodecs.fromCodec(NumberProviders.CODEC),
+        ByteBufCodecs.fromCodecWithRegistries(ContextFloatProviders.DIRECT_CODEC),
         AirCondensingRecipe::getProbability,
         ByteBufCodecs.INT,
         AirCondensingRecipe::getTicks,
@@ -66,13 +63,13 @@ public final class AirCondensingRecipe implements Recipe<SingleRecipeInput<Dimen
 
     private final Holder<DimensionType> dimension;
     private final List<ItemStackTemplate> results;
-    private final NumberProvider probability;
+    private final ContextFloatProvider probability;
     private final int ticks;
 
     public AirCondensingRecipe(
         Holder<DimensionType> dimension,
         List<ItemStackTemplate> results,
-        NumberProvider probability,
+        ContextFloatProvider probability,
         int ticks
     ) {
         this.dimension = dimension;
@@ -91,7 +88,7 @@ public final class AirCondensingRecipe implements Recipe<SingleRecipeInput<Dimen
     }
 
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(@Nullable Object obj) {
         if (obj == this) return true;
         if (obj == null || obj.getClass() != this.getClass()) return false;
         var that = (AirCondensingRecipe) obj;
@@ -153,8 +150,9 @@ public final class AirCondensingRecipe implements Recipe<SingleRecipeInput<Dimen
 
     public void save(RegistrumRecipeProvider output, Identifier id) {
         ResourceKey<Recipe<?>> resourceKey = ResourceKey.create(Registries.RECIPE, id);
+        Holder<Recipe<?>> recipe = output.lookup(Registries.RECIPE).getOrThrow(resourceKey);
         Advancement.Builder builder = output.advancement()
-            .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(resourceKey))
+            .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(recipe))
             .rewards(AdvancementRewards.Builder.recipe(resourceKey))
             .requirements(AdvancementRequirements.Strategy.OR);
 

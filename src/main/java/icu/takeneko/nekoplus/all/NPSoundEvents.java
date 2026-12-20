@@ -2,7 +2,9 @@ package icu.takeneko.nekoplus.all;
 
 import icu.takeneko.nekoplus.NekoPlus;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -17,6 +19,10 @@ public class NPSoundEvents {
     public static final DeferredHolder<SoundEvent, SoundEvent> INTERRUPT = DR.register(
         "block.interrupt",
         () -> SoundEvent.createVariableRangeEvent(NekoPlus.location("block.interrupt"))
+    );
+
+    public static final ResourceKey<BlockSoundSet> CAT_ANVIL = ResourceKey.create(
+        Registries.BLOCK_SOUND_SET, NekoPlus.location("cat_anvil")
     );
 
     public static final DeferredHolder<SoundEvent, SoundEvent> CAT_ANVIL_BASE = DR.register(

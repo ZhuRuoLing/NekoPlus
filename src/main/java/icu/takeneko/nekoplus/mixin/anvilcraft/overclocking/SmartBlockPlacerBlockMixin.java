@@ -1,6 +1,5 @@
 package icu.takeneko.nekoplus.mixin.anvilcraft.overclocking;
 
-import com.mojang.logging.annotations.MethodsReturnNonnullByDefault;
 import dev.dubhe.anvilcraft.block.power.consumer.SmartBlockPlacerBlock;
 import dev.dubhe.anvilcraft.util.Util;
 import icu.takeneko.nekoplus.all.NPItems;
@@ -16,13 +15,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import org.jspecify.annotations.NullMarked;
 import org.spongepowered.asm.mixin.Mixin;
 
-import javax.annotation.ParametersAreNonnullByDefault;
-
 @Mixin(SmartBlockPlacerBlock.class)
-@ParametersAreNonnullByDefault
-@MethodsReturnNonnullByDefault
+@NullMarked
 public abstract class SmartBlockPlacerBlockMixin extends BaseEntityBlock {
 
     public SmartBlockPlacerBlockMixin(Properties properties) {

@@ -8,7 +8,6 @@ import icu.takeneko.nekoplus.config.NPConfig;
 import icu.takeneko.nekoplus.foundation.block.tile.NPOverclockablePowerConsumer;
 import icu.takeneko.nekoplus.internal.ChargerBlockEntityInternals;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -66,7 +65,7 @@ public abstract class ChargerBlockEntityMixin
         )
     )
     private void handleMinusFeCd(ChargerBlockEntity instance, int value, Operation<Void> original) {
-        original.call(instance, Mth.clamp(this.feCooldown - np$efficency, 0, Integer.MAX_VALUE));
+        original.call(instance, Math.clamp(this.feCooldown - np$efficency, 0, Integer.MAX_VALUE));
     }
 
     @WrapOperation(
@@ -79,7 +78,7 @@ public abstract class ChargerBlockEntityMixin
         )
     )
     private void handleMinusTl(ChargerBlockEntity instance, int value, Operation<Void> original) {
-        original.call(instance, Mth.clamp(this.timeLeft - np$efficency, 0, Integer.MAX_VALUE));
+        original.call(instance, Math.clamp(this.timeLeft - np$efficency, 0, Integer.MAX_VALUE));
     }
 
     @Inject(

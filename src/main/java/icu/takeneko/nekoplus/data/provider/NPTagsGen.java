@@ -3,7 +3,7 @@ package icu.takeneko.nekoplus.data.provider;
 import dev.anvilcraft.lib.v2.registrum.providers.RegistrumTagsProvider;
 import dev.dubhe.anvilcraft.init.block.ModBlockTags;
 import dev.dubhe.anvilcraft.init.block.ModBlocks;
-import icu.takeneko.nekoplus.NekoPlus;
+import dev.dubhe.anvilcraft.init.entity.ModVillagerTradeTags;
 import icu.takeneko.nekoplus.all.NPBlocks;
 import icu.takeneko.nekoplus.all.NPTags;
 import net.minecraft.core.Holder;
@@ -11,12 +11,13 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.KeyTagProvider;
+import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagBuilder;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.trading.VillagerTrade;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -118,22 +119,28 @@ public class NPTagsGen {
     public static void tag(RegistrumTagsProvider<Block> provider, TagKey<Block> tagKey, Holder<Block>... holder) {
         TagBuilder tagBuilder = provider.rawBuilder(tagKey);
         for (Holder<Block> it : holder) {
-            tagBuilder.addElement(it.getKey().identifier());
+            tagBuilder.addElement(it.key().identifier());
         }
     }
 
-    public static class BiomesProvider extends KeyTagProvider<Biome> {
+    public static class VillagerTradesProvider extends TagsProvider<VillagerTrade> {
+        public VillagerTradesProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+            super(output, Registries.VILLAGER_TRADE, lookupProvider);
+        }
+
+        @Override
+        protected void addTags(HolderLookup.@NonNull Provider registries) {
+            this.tag(ModVillagerTradeTags.JEWELER_LEVEL_2).add(NPVillagerTrades.MODULAR_ENHANCEMENT_TEMPLATE);
+        }
+    }
+
+    public static class BiomesProvider extends TagsProvider<Biome> {
 
         public BiomesProvider(
             PackOutput output,
             CompletableFuture<HolderLookup.Provider> lookupProvider
         ) {
-            super(
-                output,
-                Registries.BIOME,
-                lookupProvider,
-                NekoPlus.MODID
-            );
+            super(output, Registries.BIOME, lookupProvider);
         }
 
         @Override

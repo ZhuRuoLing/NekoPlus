@@ -1,11 +1,10 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "A": "#c:plates/silver",
     "B": "anvilcraft:circuit_board",
     "C": "nekoplus:advanced_processor",
-    "D": "anvilcraft:hardend_resin"
+    "D": "anvilcraft:hardened_resin"
   },
   "pattern": [
     "ABB",

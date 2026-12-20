@@ -134,7 +134,7 @@ public class ProgrammableLogicGateUI extends NPUI<ProgrammableLogicGateBlockEnti
     protected void drawBackgroundAdditional(IGUIContext context) {
         super.drawBackgroundAdditional(context);
         if (context instanceof GUIContext guiContext) {
-            NPUIUtils.drawResizeIcon(guiContext, 4, windows);
+            NPUIUtils.drawResizeIcon(guiContext, getModularUI(), 4, windows);
         }
     }
 

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:mineral_fountain/ancient_debris"
+        "recipes": "nekoplus:mineral_fountain/ancient_debris"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

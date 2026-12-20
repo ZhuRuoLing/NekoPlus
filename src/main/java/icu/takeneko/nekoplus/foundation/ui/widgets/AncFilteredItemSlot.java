@@ -13,8 +13,9 @@ import icu.takeneko.nekoplus.ui.NPGuiResources;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 
-/// A re-implementation of [dev.dubhe.anvilcraft.api.itemhandler.SlotItemHandlerWithFilter] using ldlib2
+/// A re-implementation of [SlotItemHandlerWithFilter] using ldlib2
 public class AncFilteredItemSlot extends ItemSlot {
     private static final ColorRectTexture FILTER_MASK = new ColorRectTexture(0x60FFAAAA);
 
@@ -91,14 +92,14 @@ public class AncFilteredItemSlot extends ItemSlot {
         super.onHoverTooltips(event);
     }
 
-    private SlotItemHandlerWithFilter getFilteredSlot() {
+    private @Nullable SlotItemHandlerWithFilter getFilteredSlot() {
         if (getSlot() instanceof SlotItemHandlerWithFilter filterSlot) {
             return filterSlot;
         }
         return null;
     }
 
-    private FilteredItemStackHandler getFilteredHandler(SlotItemHandlerWithFilter filterSlot) {
+    private @Nullable FilteredItemStackHandler getFilteredHandler(SlotItemHandlerWithFilter filterSlot) {
         if (filterSlot.getResourceHandler() instanceof FilteredItemStackHandler handler) {
             return handler;
         }

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:mineral_fountain/deepslate_nickel_ore"
+        "recipes": "nekoplus:mineral_fountain/deepslate_nickel_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

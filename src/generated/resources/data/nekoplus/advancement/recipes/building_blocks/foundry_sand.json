@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:foundry_sand"
+        "recipes": "nekoplus:foundry_sand"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

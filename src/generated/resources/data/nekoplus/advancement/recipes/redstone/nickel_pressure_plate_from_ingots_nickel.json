@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:nickel_pressure_plate_from_ingots_nickel"
+        "recipes": "nekoplus:nickel_pressure_plate_from_ingots_nickel"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

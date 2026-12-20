@@ -1,12 +1,12 @@
 package icu.takeneko.nekoplus.block;
 
-import com.mojang.serialization.MapCodec;
 import icu.takeneko.nekoplus.all.NPBlockEntities;
 import icu.takeneko.nekoplus.block.tile.AnimatedItemDisplayTableBlockEntity;
 import icu.takeneko.nekoplus.util.BlockEntityUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -21,11 +21,11 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.redstone.Orientation;
-import org.jspecify.annotations.Nullable;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jspecify.annotations.Nullable;
 
 public class AnimatedItemDisplayTableBlock extends BaseEntityBlock {
     private static final VoxelShape SHAPE = Shapes.or(
@@ -37,11 +37,6 @@ public class AnimatedItemDisplayTableBlock extends BaseEntityBlock {
 
     public AnimatedItemDisplayTableBlock(Properties properties) {
         super(properties);
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(AnimatedItemDisplayTableBlock::new);
     }
 
     @Override
@@ -117,7 +112,7 @@ public class AnimatedItemDisplayTableBlock extends BaseEntityBlock {
                 ItemStack stack = blockEntity.takeItem();
                 level.playSound(null, pos, SoundEvents.ITEM_FRAME_REMOVE_ITEM, SoundSource.BLOCKS, 1, 1);
                 if (!player.getInventory().add(stack)) {
-                    player.drop(stack, false);
+                    player.drop(stack, false, Prediction.SERVER_ONLY);
                 }
             }
             return InteractionResult.SUCCESS;

@@ -2,28 +2,23 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "block": "nekoplus:tardis",
-              "condition": "minecraft:block_state_property",
-              "properties": {
-                "part": "bottom"
-              }
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "nekoplus:tardis",
+            "state": {
+              "part": "bottom"
             }
-          ],
+          },
           "name": "nekoplus:tardis"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "nekoplus:blocks/tardis"

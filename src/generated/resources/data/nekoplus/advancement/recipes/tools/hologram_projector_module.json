@@ -63,7 +63,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:hologram_projector_module"
+        "recipes": "nekoplus:hologram_projector_module"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

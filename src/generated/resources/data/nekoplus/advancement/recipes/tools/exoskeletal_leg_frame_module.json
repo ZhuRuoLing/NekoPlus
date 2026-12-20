@@ -63,7 +63,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:exoskeletal_leg_frame_module"
+        "recipes": "nekoplus:exoskeletal_leg_frame_module"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

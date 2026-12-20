@@ -112,6 +112,7 @@
   "nekoplus.configuration.overclocking.smartBlockPlacer.maxOverclockRatio": "スマートブロック設置機の最大オーバークロック倍率",
   "nekoplus.configuration.particleStabilizer": "粒子安定化装置",
   "nekoplus.configuration.smartBlockPlacer": "スマートブロック設置機",
+  "subtitles.block.interrupt": "粒子安定化装置: 稼働中断",
   "subtitles.block.particle_stabilizer.working": "粒子安定化装置: 稼働中",
   "tooltip.format.indent": "    %s",
   "tooltip.format.indent_list": "  - %s",

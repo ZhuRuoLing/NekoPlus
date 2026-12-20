@@ -36,8 +36,6 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -153,13 +151,9 @@ public class NPEvents {
     @EventBusSubscriber(Dist.CLIENT)
     public static class Client {
         @SubscribeEvent
-        public static void on(RegisterMenuScreensEvent event) {
-        }
-
-        @SubscribeEvent
         public static void on(ClientTickEvent.Pre event) {
             Minecraft mc = Minecraft.getInstance();
-            if (!(mc.screen instanceof ModularUIScreen screen)) return;
+            if (!(mc.gui.screen() instanceof ModularUIScreen screen)) return;
             UIElement mainGroup = screen.modularUI.ui.rootElement;
             if (mainGroup instanceof Tickable tickable) {
                 tickable.tick();
@@ -168,10 +162,6 @@ public class NPEvents {
 
         @SubscribeEvent
         public static void on(ModelEvent.RegisterStandalone event) {
-        }
-
-        @SubscribeEvent
-        public static void on(RegisterColorHandlersEvent.ItemTintSources event) {
         }
     }
 }

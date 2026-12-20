@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:block_crush/basalt_sand"
+        "recipes": "nekoplus:block_crush/basalt_sand"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

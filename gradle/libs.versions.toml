@@ -1,36 +1,36 @@
 [versions]
-minecraft = "26.1.2"
-anvillib = "2.0.1+snapshot.742"
-anvilcraft = "1.6.1+build.3232"
-curios = "15.0.0-beta.2+26.1.2"
-jei = "29.43.0.106"
-jade = "26.1.11+neoforge"
-geckolib = "5.5.1"
-ldlib2 = "26.1.2.41"
-taffy = "1.1.4"
+minecraft = "26.4.1"
+anvillib = "2.0.1+snapshot.756"
+anvilcraft = "1.6.1+build.3244"
+curios = "18.0.0-beta.2+26.4"
+jei = "32.5.0.18"
+jade = "26.4.3+neoforge"
+geckolib = "5.6"
+ldlib2 = "26.4.2.51"
+taffy = "1.1.5"
 
 [libraries]
 curios = { group = "top.theillusivec4.curios", name = "curios-neoforge", version.ref = "curios" }
 
-jeiCommonApi = { group = "mezz.jei", name = "jei-26.1.2-common-api", version.ref = "jei" }
-jeiForgeApi = { group = "mezz.jei", name = "jei-26.1.2-neoforge-api", version.ref = "jei" }
-jeiForgeImpl = { group = "mezz.jei", name = "jei-26.1.2-neoforge", version.ref = "jei" }
+jeiCommonApi = { group = "mezz.jei", name = "jei-26.4.1-common-api", version.ref = "jei" }
+jeiForgeApi = { group = "mezz.jei", name = "jei-26.4.1-neoforge-api", version.ref = "jei" }
+jeiForgeImpl = { group = "mezz.jei", name = "jei-26.4.1-neoforge", version.ref = "jei" }
 
 jade = { group = "maven.modrinth", name = "jade", version.ref = "jade" }
 
-geckolib = { group = "com.geckolib", name = "geckolib-neoforge-26.1.2", version.ref = "geckolib" }
+geckolib = { group = "com.geckolib", name = "geckolib-neoforge-26.4.1", version.ref = "geckolib" }
 
-anvilcraft = { group = "dev.dubhe", name = "anvilcraft-neoforge-26.1.2", version.ref = "anvilcraft" }
+anvilcraft = { group = "dev.dubhe", name = "anvilcraft-neoforge-26.4.1", version.ref = "anvilcraft" }
 
-ldlib2 = { group = "com.lowdragmc.ldlib2", name = "ldlib2-neoforge-26.1", version.ref = "ldlib2" }
+ldlib2 = { group = "com.lowdragmc.ldlib2", name = "ldlib2-neoforge-26.4", version.ref = "ldlib2" }
 
 taffy = { group = "dev.vfyjxf", name = "taffy", version.ref = "taffy" }
 
-anvillib = { group = "dev.anvilcraft.lib", name = "anvillib-neoforge-26.1", version.ref = "anvillib" }
-anvillibConfig = { group = "dev.anvilcraft.lib", name = "anvillib-config-neoforge-26.1", version.ref = "anvillib" }
-anvillibRecipe = { group = "dev.anvilcraft.lib", name = "anvillib-recipe-neoforge-26.1", version.ref = "anvillib" }
-anvillibMoveableEntityBlock = { group = "dev.anvilcraft.lib", name = "anvillib-moveable-entity-block-neoforge-26.1", version.ref = "anvillib" }
-anvillibIntegration = { group = "dev.anvilcraft.lib", name = "anvillib-integration-neoforge-26.1", version.ref = "anvillib" }
-anvillibRegistrum = { group = "dev.anvilcraft.lib", name = "anvillib-registrum-neoforge-26.1", version.ref = "anvillib" }
-anvillibRendering = { group = "dev.anvilcraft.lib", name = "anvillib-rendering-neoforge-26.1", version.ref = "anvillib" }
-anvillibCube = { group = "dev.anvilcraft.lib", name = "anvillib-cube-neoforge-26.1", version.ref = "anvillib" }
+anvillib = { group = "dev.anvilcraft.lib", name = "anvillib-neoforge-26.4", version.ref = "anvillib" }
+anvillibConfig = { group = "dev.anvilcraft.lib", name = "anvillib-config-neoforge-26.4", version.ref = "anvillib" }
+anvillibRecipe = { group = "dev.anvilcraft.lib", name = "anvillib-recipe-neoforge-26.4", version.ref = "anvillib" }
+anvillibMoveableEntityBlock = { group = "dev.anvilcraft.lib", name = "anvillib-moveable-entity-block-neoforge-26.4", version.ref = "anvillib" }
+anvillibIntegration = { group = "dev.anvilcraft.lib", name = "anvillib-integration-neoforge-26.4", version.ref = "anvillib" }
+anvillibRegistrum = { group = "dev.anvilcraft.lib", name = "anvillib-registrum-neoforge-26.4", version.ref = "anvillib" }
+anvillibRendering = { group = "dev.anvilcraft.lib", name = "anvillib-rendering-neoforge-26.4", version.ref = "anvillib" }
+anvillibCube = { group = "dev.anvilcraft.lib", name = "anvillib-cube-neoforge-26.4", version.ref = "anvillib" }

@@ -3,7 +3,7 @@ package icu.takeneko.nekoplus.all;
 import icu.takeneko.nekoplus.NekoPlus;
 import icu.takeneko.nekoplus.foundation.item.module.NPEnhancementModule;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -11,7 +11,7 @@ import java.util.List;
 
 public class NPDataComponents {
     public static final DeferredRegister<DataComponentType<?>> DR = DeferredRegister.create(
-        BuiltInRegistries.DATA_COMPONENT_TYPE,
+        Registries.DATA_COMPONENT_TYPE,
         NekoPlus.MODID
     );
 

@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:multiblock/huge_battery_item"
+        "recipes": "nekoplus:multiblock/huge_battery_item"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -1,6 +1,5 @@
 package icu.takeneko.nekoplus.block;
 
-import com.mojang.serialization.MapCodec;
 import dev.dubhe.anvilcraft.api.hammer.IHammerChangeable;
 import dev.dubhe.anvilcraft.api.power.IPowerComponent;
 import icu.takeneko.nekoplus.all.NPBlockEntities;
@@ -17,7 +16,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -31,7 +29,6 @@ import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
 
 @ExtensionMethod(VoxelShapeUtils.class)
@@ -87,7 +84,7 @@ public class HighEnergyLaserBlock extends NPTranslucentEntityBlock implements IH
         Level level,
         BlockPos pos,
         Block block,
-        @org.jspecify.annotations.Nullable Orientation orientation,
+        @Nullable Orientation orientation,
         boolean movedByPiston
     ) {
         super.neighborChanged(state, level, pos, block, orientation, movedByPiston);
@@ -106,12 +103,7 @@ public class HighEnergyLaserBlock extends NPTranslucentEntityBlock implements IH
     }
 
     @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(HighEnergyLaserBlock::new);
-    }
-
-    @Override
-    public boolean change(Player player, BlockPos blockPos, @NotNull Level level, ItemStack anvilHammer) {
+    public boolean change(Player player, BlockPos blockPos, Level level, ItemStack anvilHammer) {
         BlockState bs = level.getBlockState(blockPos);
         level.setBlockAndUpdate(blockPos, bs.cycle(FACING));
         return true;

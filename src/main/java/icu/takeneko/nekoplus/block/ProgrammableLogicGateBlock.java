@@ -1,7 +1,6 @@
 package icu.takeneko.nekoplus.block;
 
 import com.lowdragmc.lowdraglib2.gui.factory.BlockUIMenuType;
-import com.mojang.serialization.MapCodec;
 import dev.dubhe.anvilcraft.init.item.ModItems;
 import dev.dubhe.anvilcraft.util.Util;
 import icu.takeneko.nekoplus.all.NPBlockEntities;
@@ -67,7 +66,7 @@ public class ProgrammableLogicGateBlock extends BaseEntityBlock implements NPUIB
     }
 
     @Override
-    public boolean canConnectRedstone(
+    protected boolean shouldRedstoneWireConnectTo(
         BlockState state,
         BlockGetter level,
         BlockPos pos,
@@ -135,7 +134,7 @@ public class ProgrammableLogicGateBlock extends BaseEntityBlock implements NPUIB
         Level level,
         BlockPos pos,
         Block block,
-        @org.jspecify.annotations.Nullable Orientation orientation,
+        @Nullable Orientation orientation,
         boolean movedByPiston
     ) {
         if (level instanceof ServerLevel) {
@@ -162,11 +161,6 @@ public class ProgrammableLogicGateBlock extends BaseEntityBlock implements NPUIB
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection());
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(ProgrammableLogicGateBlock::new);
     }
 
     @Override

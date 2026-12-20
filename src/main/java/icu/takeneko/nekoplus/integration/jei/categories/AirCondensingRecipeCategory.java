@@ -61,7 +61,7 @@ public class AirCondensingRecipeCategory extends NPBaseRecipeCategory<RecipeHold
             Minecraft.getInstance().font,
             Component.translatable(
                 "category.nekoplus.air_condensing.dimension",
-                recipe.value().getDimension().getKey().identifier().toString()
+                recipe.value().getDimension().getRegisteredName()
             ),
             0, 0,
             ARGB.color(255, 16777215)
@@ -76,7 +76,7 @@ public class AirCondensingRecipeCategory extends NPBaseRecipeCategory<RecipeHold
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, RecipeHolder<AirCondensingRecipe> recipe, IFocusGroup focuses) {
         AirCondensingRecipe r = recipe.value();
-        NPJeiSlotUtil.addInputSlots(builder, Collections.singletonList(Ingredient.of(NPItems.AIR_FILTER)));
+        NPJeiSlotUtil.addInputSlots(builder, Collections.singletonList(Ingredient.of(NPItems.AIR_FILTER.get())));
         NPJeiSlotUtil.addOutputSlots(builder, r.getResultsAsItemStack());
     }
 }

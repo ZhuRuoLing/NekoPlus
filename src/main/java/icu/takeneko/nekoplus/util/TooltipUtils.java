@@ -23,11 +23,11 @@ public class TooltipUtils {
     }
 
     public static MutableComponent itemAtlasSprite(Holder<Item> item, int padding) {
-        return atlasSprite(AtlasIds.ITEMS, item.getKey().identifier().withPrefix("item/")).append(" ".repeat(padding));
+        return itemAtlasSprite(item).append(" ".repeat(padding));
     }
 
     public static MutableComponent itemAtlasSprite(Holder<Item> item) {
-        return atlasSprite(AtlasIds.ITEMS, item.getKey().identifier().withPrefix("item/"));
+        return atlasSprite(AtlasIds.ITEMS, item.unwrapKey().orElseThrow().identifier().withPrefix("item/"));
     }
 
     public static MutableComponent itemAtlasSprite(Item item) {

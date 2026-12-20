@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:super_heating/metal_block/nickel_block_from_raw_nickel_block"
+        "recipes": "nekoplus:super_heating/metal_block/nickel_block_from_raw_nickel_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

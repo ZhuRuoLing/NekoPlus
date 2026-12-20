@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:stabilize_powder_superheating"
+        "recipes": "nekoplus:stabilize_powder_superheating"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

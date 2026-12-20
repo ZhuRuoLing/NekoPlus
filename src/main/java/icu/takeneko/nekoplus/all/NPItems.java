@@ -5,7 +5,7 @@ import dev.anvilcraft.lib.v2.registrum.util.DataIngredient;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementRewards;
-import net.minecraft.advancements.criterion.RecipeUnlockedTrigger;
+import net.minecraft.advancements.triggers.RecipeUnlockedTrigger;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -41,14 +41,14 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ConstantValue;
 import net.neoforged.neoforge.common.Tags;
 
 import java.util.List;
 
 public class NPItems {
     static {
-        NekoPlus.REGISTRUM.defaultCreativeTab(NPCreativeTabs.TAB.getKey());
+        NekoPlus.REGISTRUM.defaultCreativeTab(NPCreativeTabs.TAB.key());
     }
 
     // Metals And Ores
@@ -132,7 +132,7 @@ public class NPItems {
                 .spawnItem(0, -1, 0, new ItemStackTemplate(ctx.get()))
                 .build();
             Advancement.Builder advancement = prov.advancement()
-                .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(recipeKey))
+                .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(prov.resolve(recipeKey)))
                 .rewards(AdvancementRewards.Builder.recipe(recipeKey))
                 .requirements(AdvancementRequirements.Strategy.OR);
             prov.accept(recipeKey, recipe, advancement.build(ctx.getId().withPrefix("recipes/laser_etching/")));
@@ -363,7 +363,7 @@ public class NPItems {
             AirCondensingRecipe.builder()
                 .dimension(prov.resolve(BuiltinDimensionTypes.NETHER))
                 .results(List.of(new ItemStackTemplate(ctx.get(), 8), new ItemStackTemplate(DRY_ICE.asItem(), 1)))
-                .probability(ConstantValue.exactly(0.3f))
+                .probability(new ConstantValue(0.3f))
                 .ticks(10)
                 .build()
                 .save(prov, NekoPlus.location("air_condensing/nether"));
@@ -456,7 +456,7 @@ public class NPItems {
             .pattern("CDC")
             .pattern("ABA")
             .pattern(" C ")
-            .define('A', Tags.Items.STORAGE_BLOCKS_COPPER)
+            .define('A', Tags.BlockItems.STORAGE_BLOCKS_COPPER.item())
             .define('B', Blocks.BLUE_ICE)
             .define('C', ModItemTags.GEMS_SAPPHIRE)
             .define('D', ModItems.CIRCUIT_BOARD)
@@ -479,10 +479,10 @@ public class NPItems {
         .recipe((ctx, prov) -> {
             FastCookingRecipe.builder()
                 .requires(Items.DIRT, 16)
-                .requires(Items.RED_DYE, 1)
-                .requires(Items.ORANGE_DYE, 1)
-                .requires(Items.GREEN_DYE, 1)
-                .requires(Items.BLUE_DYE, 1)
+                .requires(Items.DYE.red(), 1)
+                .requires(Items.DYE.orange(), 1)
+                .requires(Items.DYE.green(), 1)
+                .requires(Items.DYE.blue(), 1)
                 .result(ctx.get(), 16)
                 .save(prov, NekoPlus.location(ctx.getName()));
         })
@@ -502,7 +502,7 @@ public class NPItems {
             FastCookingRecipe.builder()
                 .requires(ModItems.RESIN, 2)
                 .requires(Items.SUGAR, 2)
-                .requires(Items.ORANGE_DYE, 1)
+                .requires(Items.DYE.orange(), 1)
                 .result(ctx.get(), 5)
                 .save(prov, NekoPlus.location(ctx.getName()));
         })

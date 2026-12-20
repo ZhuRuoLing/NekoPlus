@@ -24,9 +24,9 @@ UI tools, recipes, and gameplay extensions for the NekoPLUS feature set.
 
 ## Requirements
 
-- Minecraft/NeoForge 26.1.2
+- Minecraft/NeoForge 26.4.1
 - Java 25
-- AnvilCraft 1.6.0 or newer
+- AnvilCraft 1.6.1 or newer
 
 ## Development
 

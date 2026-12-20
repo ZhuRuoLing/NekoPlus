@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:titanium_crystal_module"
+        "recipes": "nekoplus:titanium_crystal_module"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

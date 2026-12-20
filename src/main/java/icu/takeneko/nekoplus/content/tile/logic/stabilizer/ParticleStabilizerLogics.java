@@ -26,7 +26,6 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
-import java.util.Objects;
 import java.util.Optional;
 
 public enum ParticleStabilizerLogics implements ParticleStabilizerLogic {
@@ -45,7 +44,7 @@ public enum ParticleStabilizerLogics implements ParticleStabilizerLogic {
         public void tick(ParticleStabilizerLogicHost host) {
             Holder<DimensionType> holder = host.getLevel().dimensionTypeRegistration();
             AirCondensingRecipe currentRecipe = host.getCurrentRecipe();
-            if (currentRecipe == null || Objects.equals(currentRecipe.getDimension().getKey(), holder.getKey())) {
+            if (currentRecipe == null || currentRecipe.getDimension().unwrapKey().equals(holder.unwrapKey())) {
                 Optional<RecipeHolder<AirCondensingRecipe>> recipe = ServerLifecycleHooks.getCurrentServer().getRecipeManager()
                     .getRecipeFor(
                         NPRecipeTypes.AIR_CONDENSING,

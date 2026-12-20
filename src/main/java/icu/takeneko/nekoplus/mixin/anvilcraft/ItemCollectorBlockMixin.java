@@ -1,7 +1,6 @@
 package icu.takeneko.nekoplus.mixin.anvilcraft;
 
 import com.lowdragmc.lowdraglib2.gui.factory.BlockUIMenuType;
-import com.mojang.logging.annotations.MethodsReturnNonnullByDefault;
 import dev.dubhe.anvilcraft.block.better.BetterBaseEntityBlock;
 import dev.dubhe.anvilcraft.block.entity.ItemCollectorBlockEntity;
 import dev.dubhe.anvilcraft.block.power.consumer.ItemCollectorBlock;
@@ -16,16 +15,14 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+import org.jspecify.annotations.NullMarked;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import javax.annotation.ParametersAreNonnullByDefault;
-
 @Mixin(ItemCollectorBlock.class)
-@ParametersAreNonnullByDefault
-@MethodsReturnNonnullByDefault
+@NullMarked
 public abstract class ItemCollectorBlockMixin extends BetterBaseEntityBlock implements NPUIBlock {
 
     protected ItemCollectorBlockMixin(Properties properties) {

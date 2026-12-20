@@ -38,7 +38,7 @@ public class BlastCrystalBlockEntity extends NPSynedBlockEntity implements Ticka
         }
         float radius = explosion.radius();
         Vec3 center = explosion.center();
-        double distance = pos.getCenter().distanceTo(center);
+        double distance = Vec3.atCenterOf(pos).distanceTo(center);
         double charge = calculateCharge(radius, distance);
         ChargeCollectorManager.charge(
             charge,
@@ -74,7 +74,7 @@ public class BlastCrystalBlockEntity extends NPSynedBlockEntity implements Ticka
         setChanged();
 
         this.detonating = true;
-        Vec3 center = pos.getCenter();
+        Vec3 center = Vec3.atCenterOf(pos);
         level.explode(
             null,
             center.x(),

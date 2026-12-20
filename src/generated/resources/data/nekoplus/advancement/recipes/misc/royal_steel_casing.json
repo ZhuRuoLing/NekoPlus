@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:royal_steel_casing"
+        "recipes": "nekoplus:royal_steel_casing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

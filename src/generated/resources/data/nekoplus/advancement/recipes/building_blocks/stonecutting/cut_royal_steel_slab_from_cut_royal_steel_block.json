@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:stonecutting/cut_royal_steel_slab_from_cut_royal_steel_block"
+        "recipes": "nekoplus:stonecutting/cut_royal_steel_slab_from_cut_royal_steel_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

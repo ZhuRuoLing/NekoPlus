@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:nickel_ingot_from_nickel_block"
+        "recipes": "nekoplus:nickel_ingot_from_nickel_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

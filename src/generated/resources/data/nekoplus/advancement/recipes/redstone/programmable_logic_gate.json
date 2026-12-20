@@ -43,7 +43,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:programmable_logic_gate"
+        "recipes": "nekoplus:programmable_logic_gate"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

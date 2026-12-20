@@ -21,7 +21,6 @@
     "anvilcraft.overclocking.SmartBlockPlacerBlockEntityMixin",
     "anvilcraft.overclocking.SmartBlockPlacerBlockMixin",
     "ldlib2.ItemSlotMixin",
-    "minecraft.AbstractVillagerMixin",
     "minecraft.SmithingMenuMixin"
   ],
   "client": [

@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "A": "nekoplus:titanium_alloy_nugget",
     "B": "nekoplus:nanofiltration_membrane"

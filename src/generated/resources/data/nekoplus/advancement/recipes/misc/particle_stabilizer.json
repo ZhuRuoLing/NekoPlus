@@ -53,7 +53,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:particle_stabilizer"
+        "recipes": "nekoplus:particle_stabilizer"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

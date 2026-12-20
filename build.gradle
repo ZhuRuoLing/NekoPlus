@@ -1,7 +1,7 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.141'
+    id 'net.neoforged.moddev' version '2.0.151'
     id 'idea'
     id 'io.freefair.lombok' version "9.1.0"
 }
@@ -86,7 +86,7 @@ tasks.withType(Jar).configureEach {
     archiveVersion = "${project.version}-${buildSuffix}"
 }
 
-// Mojang ships Java 25 to end users in 26.2.1, so mods should target Java 25.
+// Mojang ships Java 25 to end users in 26.4.1, so mods should target Java 25.
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 neoForge {
@@ -94,9 +94,11 @@ neoForge {
 
     // This line is optional. Access Transformers are automatically detected
     // accessTransformers = project.files('src/main/resources/META-INF/accesstransformer.cfg')
+    def runDir = layout.projectDirectory.dir("run/${project.minecraft_version}")
     runs {
         client {
             client()
+            gameDirectory.set(runDir.dir("client"))
             devLogin = true
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
@@ -107,6 +109,7 @@ neoForge {
 
         clientRenderDoc {
             client()
+            gameDirectory.set(runDir.dir("client"))
             devLogin = true
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
@@ -119,23 +122,26 @@ neoForge {
         server {
             server()
 
-            gameDirectory.set(new File("runServer/"))
+            gameDirectory.set(runDir.dir("server"))
 
             programArgument '--nogui'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
         gameTestServer {
+            gameDirectory.set(runDir.dir("gameTestServer"))
             type = "gameTestServer"
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
         data {
             clientData()
+            gameDirectory.set(runDir.dir("data"))
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
         }
 
         configureEach {
+            gameDirectory.convention(runDir)
             systemProperty 'forge.logging.markers', 'REGISTRIES'
             logLevel = org.slf4j.event.Level.DEBUG
         }
@@ -184,7 +190,8 @@ dependencies {
 
     implementation(libs.geckolib)
 
-    implementation(libs.ldlib2)
+    // implementation(libs.ldlib2)
+    implementation(files('libs/ldlib2-neoforge-26.4-26.4.2.51-patched.jar'))
 
     //turned off for teacon
     //jarJar(libs.ldlib2) { transitive = false }

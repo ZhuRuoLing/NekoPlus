@@ -2,28 +2,23 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ],
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "block": "nekoplus:huge_battery",
-              "condition": "minecraft:block_state_property",
-              "properties": {
-                "part": "mid_center"
-              }
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "nekoplus:huge_battery",
+            "state": {
+              "part": "mid_center"
             }
-          ],
+          },
           "name": "nekoplus:huge_battery"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "nekoplus:blocks/huge_battery"

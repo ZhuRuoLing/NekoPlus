@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:titanium_alloy_ingot_superheating"
+        "recipes": "nekoplus:titanium_alloy_ingot_superheating"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

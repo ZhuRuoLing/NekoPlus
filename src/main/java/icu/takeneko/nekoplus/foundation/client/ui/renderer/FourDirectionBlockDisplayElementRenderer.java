@@ -3,12 +3,7 @@ package icu.takeneko.nekoplus.foundation.client.ui.renderer;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElementRenderer;
 import com.lowdragmc.lowdraglib2.gui.ui.rendering.GUIContext;
 import com.lowdragmc.lowdraglib2.gui.ui.rendering.IGUIContext;
-import com.mojang.blaze3d.vertex.BufferBuilder;
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.MeshData;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.math.Axis;
 import dev.anvilcraft.lib.v2.rendering.gui.GuiRenderExtras;
 import dev.anvilcraft.lib.v2.rendering.sdf.SdfGraphics;
@@ -17,8 +12,6 @@ import icu.takeneko.nekoplus.foundation.client.ui.renderer.states.TinyTriangleRe
 import icu.takeneko.nekoplus.foundation.ui.widgets.FourDirectionBlockDisplayElement;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Matrix3x2f;
@@ -44,7 +37,7 @@ public class FourDirectionBlockDisplayElementRenderer implements UIElementRender
         float horizontalCenter = x + width / 2;
         float verticalCenter = y + height / 2;
         float yRot = guiContext.mc.getCameraEntity().getYRot();
-        float xRot = Mth.clamp(guiContext.mc.getCameraEntity().getXRot(), 38, 90);
+        float xRot = Math.clamp(guiContext.mc.getCameraEntity().getXRot(), 38f, 90f);
 
         element.updateYRot(yRot);
         SdfGraphics sdfGraphics = SdfGraphics.getInstance();
@@ -134,7 +127,7 @@ public class FourDirectionBlockDisplayElementRenderer implements UIElementRender
                 float y1 = size / 2f + gap + ix % numPerLine * offset;
                 float x1 = size / 2f + gap + iy * offset;
                 renderRotatedBlock(
-                    Blocks.MAGENTA_GLAZED_TERRACOTTA.defaultBlockState(),
+                    Blocks.GLAZED_TERRACOTTA.magenta().defaultBlockState(),
                     x1,
                     y1,
                     rotX,
@@ -145,36 +138,6 @@ public class FourDirectionBlockDisplayElementRenderer implements UIElementRender
                 );
             }
         }
-    }
-
-    private void renderIOState(
-        Matrix3x2fStack matrixStack,
-        boolean isOutput,
-        int color
-    ) {
-        Matrix3x2f matrix4f = new Matrix3x2f(matrixStack);
-        Tesselator tesselator = Tesselator.getInstance();
-        BufferBuilder bufferBuilder = tesselator.begin(
-            VertexFormat.Mode.TRIANGLES,
-            DefaultVertexFormat.POSITION_COLOR
-        );
-        if (isOutput) {
-            bufferBuilder.addVertexWith2DPose(matrix4f, 0, 2.5f)
-                .setColor(color);
-            bufferBuilder.addVertexWith2DPose(matrix4f, 2.5f, -2.5f)
-                .setColor(color);
-            bufferBuilder.addVertexWith2DPose(matrix4f, -2.5f, -2.5f)
-                .setColor(color);
-        } else {
-            bufferBuilder.addVertexWith2DPose(matrix4f, 0, -2.5f)
-                .setColor(color);
-            bufferBuilder.addVertexWith2DPose(matrix4f, -2.5f, 2.5f)
-                .setColor(color);
-            bufferBuilder.addVertexWith2DPose(matrix4f, 2.5f, 2.5f)
-                .setColor(color);
-        }
-        MeshData meshData = bufferBuilder.buildOrThrow();
-        RenderTypes.debugTriangleFan().draw(meshData);
     }
 
     private void renderRotatedBlock(
@@ -189,8 +152,8 @@ public class FourDirectionBlockDisplayElementRenderer implements UIElementRender
     ) {
         PoseStack poseStack = new PoseStack();
         poseStack.pushPose();
-        poseStack.mulPose(Axis.XP.rotationDegrees(xRot));
-        poseStack.mulPose(Axis.YP.rotationDegrees(yRot + 180f));
+        poseStack.rotateDegrees(Axis.XP, xRot);
+        poseStack.rotateDegrees(Axis.YP, yRot + 180f);
         // poseStack.translate(0f, (float) -Math.cos(Math.toRadians(xRot)) * blockVisualHeight / 2, 0f);
         poseStack.translate(offset.x, offset.y, offset.z);
 

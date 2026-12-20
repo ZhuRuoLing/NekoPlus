@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:raw_nickel_from_raw_nickel_block"
+        "recipes": "nekoplus:raw_nickel_from_raw_nickel_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

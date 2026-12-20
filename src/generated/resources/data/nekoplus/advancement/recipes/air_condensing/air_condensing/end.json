@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:air_condensing/end"
+        "recipes": "nekoplus:air_condensing/end"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

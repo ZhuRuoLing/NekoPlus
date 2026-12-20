@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_anvilcraft:capacitor_empty": {
+    "has_anvilcraft:empty_capacitor": {
       "conditions": {
         "items": [
           {
-            "items": "anvilcraft:capacitor_empty"
+            "items": "anvilcraft:empty_capacitor"
           }
         ]
       },
@@ -43,7 +43,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:enhancement_module_base"
+        "recipes": "nekoplus:enhancement_module_base"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -54,7 +54,7 @@
       "has_nekoplus:integrated_chip_circuit_board",
       "has_copper_ingot",
       "has_anvilcraft:power_converter_small",
-      "has_anvilcraft:capacitor_empty"
+      "has_anvilcraft:empty_capacitor"
     ]
   ],
   "rewards": {

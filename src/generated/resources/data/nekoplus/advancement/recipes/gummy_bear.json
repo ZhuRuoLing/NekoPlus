@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:gummy_bear"
+        "recipes": "nekoplus:gummy_bear"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

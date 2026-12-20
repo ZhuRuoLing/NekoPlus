@@ -33,7 +33,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:carbon_dioxide_laser_tube"
+        "recipes": "nekoplus:carbon_dioxide_laser_tube"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

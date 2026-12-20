@@ -27,7 +27,7 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ConstantValue;
 
 import java.util.List;
 
@@ -42,7 +42,7 @@ public class NPRecipesGen {
         AirCondensingRecipe.builder()
             .dimension(provider.resolve(BuiltinDimensionTypes.END))
             .results(List.of(new ItemStackTemplate(ModItems.LEVITATION_POWDER.asItem(), 4)))
-            .probability(ConstantValue.exactly(0.8f))
+            .probability(new ConstantValue(0.8f))
             .ticks(10)
             .build()
             .save(provider, NekoPlus.location("air_condensing/end"));
@@ -74,7 +74,7 @@ public class NPRecipesGen {
             .require(
                 new AroundRequirement(
                     BlockStatePredicate.builder()
-                        .of(provider.getRegistries().lookupOrThrow(Registries.BLOCK), NPTags.Blocks.STORAGE_BLOCKS_RAW_NICKEL)
+                        .of(provider.getRegistries().lookup(Registries.BLOCK), NPTags.Blocks.STORAGE_BLOCKS_RAW_NICKEL)
                         .build(),
                     4
                 )

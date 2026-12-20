@@ -22,6 +22,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import java.lang.ref.Reference;
@@ -61,7 +62,7 @@ public class BatteryBlockEntity extends NPSynedBlockEntity implements NPPowerPro
 
     @Override
     public AABB getShape() {
-        return AABB.ofSize(this.getPos().getCenter(), 3, 3, 3);
+        return AABB.ofSize(Vec3.atCenterOf(this.getPos()), 3, 3, 3);
     }
 
     public int dischargeFromGridRequest(int requestedPower) {

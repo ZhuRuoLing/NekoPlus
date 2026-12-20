@@ -1,6 +1,5 @@
 package icu.takeneko.nekoplus.block;
 
-import com.mojang.serialization.MapCodec;
 import icu.takeneko.nekoplus.all.NPBlocks;
 import icu.takeneko.nekoplus.all.NPBlockEntities;
 import icu.takeneko.nekoplus.block.tile.BlastCrystalBlockEntity;
@@ -51,11 +50,6 @@ public class BlastCrystalBlock extends BaseEntityBlock {
     @Override
     protected RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return simpleCodec(BlastCrystalBlock::new);
     }
 
     @Override

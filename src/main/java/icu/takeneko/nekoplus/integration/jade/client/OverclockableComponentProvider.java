@@ -1,12 +1,11 @@
 package icu.takeneko.nekoplus.integration.jade.client;
 
 import icu.takeneko.nekoplus.NekoPlus;
+import icu.takeneko.nekoplus.all.NPGuiPipelines;
 import icu.takeneko.nekoplus.integration.jade.OverclockableDataProvider;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.ITooltip;
@@ -40,14 +39,14 @@ public class OverclockableComponentProvider implements IBlockComponentProvider {
                 ocCurrent = 0;
             }
             Component.translatable("tooltip.nekoplus.overclock.ratio", ocCurrent, ocMax);
-            float progress = Mth.clamp(ocCurrent / (float) ocMax, 0, 1);
+            float progress = Math.clamp(ocCurrent / (float) ocMax, 0.0F, 1.0F);
             iTooltip.add(
                 JadeUI.progress(
                     new ProgressView(
                         ProgressView.Part.of(
                             progress,
                             JadeUI.horizontalTiledSprite(
-                                RenderPipelines.GUI_TEXTURED,
+                                NPGuiPipelines.TEXTURED,
                                 NekoPlus.location("energy_progress"),
                                 16,
                                 16

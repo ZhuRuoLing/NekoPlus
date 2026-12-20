@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:super_heating/raw/nickel_ingot"
+        "recipes": "nekoplus:super_heating/raw/nickel_ingot"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

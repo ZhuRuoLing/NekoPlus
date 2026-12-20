@@ -21,21 +21,21 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "has_anvilcraft:menger_sponge": {
+    "has_anvilcraft:empty_supercapacitor": {
       "conditions": {
         "items": [
           {
-            "items": "anvilcraft:menger_sponge"
+            "items": "anvilcraft:empty_supercapacitor"
           }
         ]
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "has_anvilcraft:supercapacitor_empty": {
+    "has_anvilcraft:menger_sponge": {
       "conditions": {
         "items": [
           {
-            "items": "anvilcraft:supercapacitor_empty"
+            "items": "anvilcraft:menger_sponge"
           }
         ]
       },
@@ -53,7 +53,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:battery"
+        "recipes": "nekoplus:battery"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -64,7 +64,7 @@
       "has_nekoplus:titanium_alloy_ingot",
       "has_anvilcraft:charger",
       "has_anvilcraft:discharger",
-      "has_anvilcraft:supercapacitor_empty",
+      "has_anvilcraft:empty_supercapacitor",
       "has_anvilcraft:menger_sponge"
     ]
   ],

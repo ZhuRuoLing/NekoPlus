@@ -126,6 +126,7 @@
   "nekoplus.configuration.overclocking.smartBlockPlacer.maxOverclockRatio": "Smart Block Placer Maximum Overclock Ratio",
   "nekoplus.configuration.particleStabilizer": "Particle Stabilizer",
   "nekoplus.configuration.smartBlockPlacer": "Smart Block Placer",
+  "subtitles.block.interrupt": "Particle Stabilizer: Interrupted",
   "subtitles.block.particle_stabilizer.working": "Particle Stabilizer: Working",
   "tooltip.format.indent": "    %s",
   "tooltip.format.indent_list": "  %s",

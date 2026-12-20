@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "nekoplus:cat_anvil"
+        "recipes": "nekoplus:cat_anvil"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

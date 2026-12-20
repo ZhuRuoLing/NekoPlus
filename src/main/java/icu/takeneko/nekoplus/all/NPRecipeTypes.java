@@ -4,7 +4,7 @@ import com.mojang.serialization.MapCodec;
 import icu.takeneko.nekoplus.NekoPlus;
 import icu.takeneko.nekoplus.recipe.AirCondensingRecipe;
 import icu.takeneko.nekoplus.recipe.ModuleAssembleRecipe;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.crafting.Recipe;
@@ -14,8 +14,8 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class NPRecipeTypes {
-    public static final DeferredRegister<RecipeType<?>> DR = DeferredRegister.create(BuiltInRegistries.RECIPE_TYPE, NekoPlus.MODID);
-    public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZER_DR = DeferredRegister.create(BuiltInRegistries.RECIPE_SERIALIZER, NekoPlus.MODID);
+    public static final DeferredRegister<RecipeType<?>> DR = DeferredRegister.create(Registries.RECIPE_TYPE, NekoPlus.MODID);
+    public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZER_DR = DeferredRegister.create(Registries.RECIPE_SERIALIZER, NekoPlus.MODID);
 
     public static final RecipeType<AirCondensingRecipe> AIR_CONDENSING = registerType("air_condensing");
     public static final RecipeSerializer<AirCondensingRecipe> AIR_CONDENSING_SERIALIZER = registerSerializer(

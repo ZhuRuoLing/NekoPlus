@@ -6,24 +6,17 @@ import icu.takeneko.nekoplus.data.provider.NPLootTablesProvider;
 import icu.takeneko.nekoplus.data.provider.NPTagsGen;
 import icu.takeneko.nekoplus.data.provider.NPRecipesGen;
 import icu.takeneko.nekoplus.data.provider.NPSounds;
-import icu.takeneko.nekoplus.data.provider.NPTradeSets;
 import icu.takeneko.nekoplus.data.provider.NPTranslations;
 import icu.takeneko.nekoplus.data.provider.NPVillagerTrades;
 import icu.takeneko.nekoplus.data.provider.NPWorldGen;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 
 @EventBusSubscriber
 public class NPDataGen {
-    private static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
-        .add(Registries.VILLAGER_TRADE, NPVillagerTrades::bootstrap)
-        .add(Registries.TRADE_SET, NPTradeSets::bootstrap)
-        .add(Registries.STRUCTURE, NPWorldGen::bootstrapStructures)
-        .add(Registries.STRUCTURE_SET, NPWorldGen::bootstrapStructureSets);
-
     public static void setupDataGeneration(Registrum registrum) {
         registrum.addDataGenerator(ProviderType.BLOCK_TAGS, NPTagsGen::setupBlockTags);
         registrum.addDataGenerator(ProviderType.LANG, NPTranslations::addTranslations);
@@ -31,10 +24,18 @@ public class NPDataGen {
     }
 
     @SubscribeEvent
+    public static void gatherRegistries(GatherDataRegistryEntriesEvent event) {
+        event.add(Registries.BLOCK_SOUND_SET, NPSounds::bootstrapBlockSoundSets)
+            .add(Registries.VILLAGER_TRADE, NPVillagerTrades::bootstrap)
+            .add(Registries.STRUCTURE, NPWorldGen::bootstrapStructures)
+            .add(Registries.STRUCTURE_SET, NPWorldGen::bootstrapStructureSets);
+    }
+
+    @SubscribeEvent
     public static void on(GatherDataEvent.Client event) {
-        event.createProvider(NPSounds::new);
-        event.createDatapackRegistryObjects(BUILDER);
-        event.createProvider(NPLootTablesProvider::new);
-        event.createProvider(NPTagsGen.BiomesProvider::new);
+        event.addProvider(NPSounds::new);
+        event.addProvider(NPLootTablesProvider::new);
+        event.addProvider(NPTagsGen.BiomesProvider::new);
+        event.addProvider(NPTagsGen.VillagerTradesProvider::new);
     }
 }

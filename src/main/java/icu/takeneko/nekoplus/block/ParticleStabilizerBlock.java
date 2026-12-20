@@ -1,7 +1,6 @@
 package icu.takeneko.nekoplus.block;
 
 import com.lowdragmc.lowdraglib2.gui.factory.BlockUIMenuType;
-import com.mojang.serialization.MapCodec;
 import dev.dubhe.anvilcraft.util.Util;
 import icu.takeneko.nekoplus.all.NPBlockEntities;
 import icu.takeneko.nekoplus.all.NPItems;
@@ -45,11 +44,6 @@ public class ParticleStabilizerBlock extends BaseEntityBlock implements NPUIBloc
                 .setValue(COOLING, false)
                 .setValue(OVERLOAD, false)
         );
-    }
-
-    @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
-        return Block.simpleCodec(ParticleStabilizerBlock::new);
     }
 
     @Override
