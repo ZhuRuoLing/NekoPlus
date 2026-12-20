@@ -73,6 +73,19 @@ base {
     archivesName = "anvilcraft-" + mod_id
 }
 
+def ci = providers.environmentVariable('CI').getOrElse('false').toBoolean()
+def commit = providers.environmentVariable('GITHUB_SHA').orNull
+def runId = providers.environmentVariable('GITHUB_RUN_ID').orNull
+def buildSuffix = 'dirty'
+if (ci && commit && runId) {
+    def release = providers.environmentVariable('RELEASE').getOrElse('false').toBoolean()
+    buildSuffix = "${commit.take(7)}-${runId}" + (release ? '-RELEASE' : '')
+}
+
+tasks.withType(Jar).configureEach {
+    archiveVersion = "${project.version}-${buildSuffix}"
+}
+
 // Mojang ships Java 25 to end users in 26.2.1, so mods should target Java 25.
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 

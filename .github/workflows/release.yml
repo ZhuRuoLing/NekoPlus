@@ -26,6 +26,8 @@ jobs:
         uses: gradle/actions/setup-gradle@v4.3.1
 
       - name: Build
+        env:
+          RELEASE: 'true'
         run: ./gradlew build
 
       - name: Read Properties
