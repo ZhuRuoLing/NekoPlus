@@ -29,8 +29,21 @@ jobs:
       - name: Build with Gradle
         run: ./gradlew build
 
+      - name: Get archive name
+        id: archive
+        run: |
+          shopt -s nullglob
+          jars=(build/libs/*-"${GITHUB_RUN_NUMBER}".jar)
+          if (( ${#jars[@]} != 1 )); then
+            echo "Expected one main JAR, found ${#jars[@]}" >&2
+            exit 1
+          fi
+          echo "name=$(basename "${jars[0]}" .jar)" >> "$GITHUB_OUTPUT"
+
       - name: Upload build libs
         uses: actions/upload-artifact@v4
         with:
-          name: build-libs
-          path: build/libs
+          name: ${{ steps.archive.outputs.name }}
+          path: |
+            build/libs/${{ steps.archive.outputs.name }}.jar
+            build/libs/${{ steps.archive.outputs.name }}-sources.jar

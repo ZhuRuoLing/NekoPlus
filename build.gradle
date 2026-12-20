@@ -75,11 +75,11 @@ base {
 
 def ci = providers.environmentVariable('CI').getOrElse('false').toBoolean()
 def commit = providers.environmentVariable('GITHUB_SHA').orNull
-def runId = providers.environmentVariable('GITHUB_RUN_ID').orNull
+def runNumber = providers.environmentVariable('GITHUB_RUN_NUMBER').orNull
 def buildSuffix = 'dirty'
-if (ci && commit && runId) {
+if (ci && commit && runNumber) {
     def release = providers.environmentVariable('RELEASE').getOrElse('false').toBoolean()
-    buildSuffix = "${commit.take(7)}-${runId}" + (release ? '-RELEASE' : '')
+    buildSuffix = "${commit.take(7)}-${runNumber}" + (release ? '-RELEASE' : '')
 }
 
 tasks.withType(Jar).configureEach {
