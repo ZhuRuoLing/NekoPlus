@@ -64,10 +64,14 @@ jobs:
           java: |
             25
 
+          game-versions: |
+            26.4.1
+
+          # The patched LDLib2 26.4.2.51 has no platform version ID; the upstream JAR only accepts 26.4.
           dependencies: |
-            anvilcraft@26.1.2-1.6.0+snapshot.2223(required){modrinth:vuISAWPc}{curseforge:986251}#(ignore:github)
-            ldlib@mc26.1.x-26.1.2.38-neoforge(required){modrinth:B1CBVXHX}{curseforge:626676}#(ignore:github)
-            geckolib@5.5.2(required){modrinth:8BmcQJ2H}{curseforge:388172}#(ignore:github)
+            anvilcraft@26.4.1-1.6.1+build.3244(required){modrinth:vuISAWPc}{curseforge:986251}#(ignore:github)
+            ldlib(required){modrinth:B1CBVXHX}{curseforge:626676}#(ignore:github)
+            geckolib@5.6(required){modrinth:8BmcQJ2H}{curseforge:388172}#(ignore:github)
 
           files: |
             build/libs/anvilcraft-${{ steps.properties.outputs.mod_id }}-${{ steps.var.outputs.version }}.jar
