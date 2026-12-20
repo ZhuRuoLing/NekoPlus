@@ -94,9 +94,11 @@ neoForge {
 
     // This line is optional. Access Transformers are automatically detected
     // accessTransformers = project.files('src/main/resources/META-INF/accesstransformer.cfg')
+    def runDir = layout.projectDirectory.dir("run/${project.minecraft_version}")
     runs {
         client {
             client()
+            gameDirectory.set(runDir.dir("client"))
             devLogin = true
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
@@ -107,6 +109,7 @@ neoForge {
 
         clientRenderDoc {
             client()
+            gameDirectory.set(runDir.dir("client"))
             devLogin = true
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
@@ -119,23 +122,26 @@ neoForge {
         server {
             server()
 
-            gameDirectory.set(new File("runServer/"))
+            gameDirectory.set(runDir.dir("server"))
 
             programArgument '--nogui'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
         gameTestServer {
+            gameDirectory.set(runDir.dir("gameTestServer"))
             type = "gameTestServer"
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
         data {
             clientData()
+            gameDirectory.set(runDir.dir("data"))
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
         }
 
         configureEach {
+            gameDirectory.convention(runDir)
             systemProperty 'forge.logging.markers', 'REGISTRIES'
             logLevel = org.slf4j.event.Level.DEBUG
         }
