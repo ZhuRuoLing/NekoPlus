@@ -17,10 +17,13 @@ import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagBuilder;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.VillagerTrade;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.common.Tags;
 import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
@@ -104,6 +107,14 @@ public class NPTagsGen {
             .addElement(key(Blocks.HONEY_BLOCK))
             .addElement(key(Blocks.SCAFFOLDING))
             .addTag(BlockTags.LEAVES.location());
+
+        provider.rawBuilder(NPTags.Blocks.STORAGE_BLOCKS_SULFUR).addElement(key(Blocks.SULFUR));
+        provider.rawBuilder(Tags.BlockItems.STORAGE_BLOCKS.block()).addTag(NPTags.Blocks.STORAGE_BLOCKS_SULFUR.location());
+    }
+
+    public static void setupItemTags(RegistrumTagsProvider<Item> provider) {
+        provider.rawBuilder(NPTags.Items.STORAGE_BLOCKS_SULFUR).addElement(BuiltInRegistries.ITEM.getKey(Items.SULFUR));
+        provider.rawBuilder(Tags.BlockItems.STORAGE_BLOCKS.item()).addTag(NPTags.Items.STORAGE_BLOCKS_SULFUR.location());
     }
 
     public static void ironPickaxeMineableBlock(RegistrumTagsProvider<Block> provider, Holder<Block>... holder) {

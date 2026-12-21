@@ -19,6 +19,7 @@ import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 public class NPDataGen {
     public static void setupDataGeneration(Registrum registrum) {
         registrum.addDataGenerator(ProviderType.BLOCK_TAGS, NPTagsGen::setupBlockTags);
+        registrum.addDataGenerator(ProviderType.ITEM_TAGS, NPTagsGen::setupItemTags);
         registrum.addDataGenerator(ProviderType.LANG, NPTranslations::addTranslations);
         registrum.addDataGenerator(ProviderType.RECIPE, NPRecipesGen::addRecipes);
     }

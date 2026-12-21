@@ -34,6 +34,7 @@ import icu.takeneko.nekoplus.recipe.AirCondensingRecipe;
 import icu.takeneko.nekoplus.internal.StampingPlatformsInternals;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -367,6 +368,17 @@ public class NPItems {
                 .ticks(10)
                 .build()
                 .save(prov, NekoPlus.location("air_condensing/nether"));
+            ShapedRecipeBuilder.shaped(prov.getItems(), RecipeCategory.BUILDING_BLOCKS, Items.SULFUR)
+                .pattern("XXX")
+                .pattern("XXX")
+                .pattern("XXX")
+                .define('X', NPTags.Items.SULFUR_DUSTS)
+                .unlockedBy("has_sulfur_dust", prov.has(NPTags.Items.SULFUR_DUSTS))
+                .save(prov, ResourceKey.create(Registries.RECIPE, NekoPlus.location("sulfur_block")));
+            ShapelessRecipeBuilder.shapeless(prov.getItems(), RecipeCategory.MISC, ctx.get(), 9)
+                .requires(NPTags.Items.STORAGE_BLOCKS_SULFUR)
+                .unlockedBy("has_sulfur_block", prov.has(NPTags.Items.STORAGE_BLOCKS_SULFUR))
+                .save(prov, ResourceKey.create(Registries.RECIPE, NekoPlus.location("sulfur_from_sulfur_block")));
         })
         .register();
 

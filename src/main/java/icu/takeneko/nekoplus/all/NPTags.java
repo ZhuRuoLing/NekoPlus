@@ -16,6 +16,7 @@ public class NPTags {
         public static final TagKey<Block> ORES_NICKEL = c("ores/nickel");
         public static final TagKey<Block> STORAGE_BLOCKS_RAW_NICKEL = storageBlocks("raw_nickel");
         public static final TagKey<Block> STORAGE_BLOCKS_NICKEL = storageBlocks("nickel");
+        public static final TagKey<Block> STORAGE_BLOCKS_SULFUR = storageBlocks("sulfur");
         public static final TagKey<Block> LIGHTWEIGHT_BLOCK = np("lightweight_block");
         public static final TagKey<Block> NESTED_SHULKER_BLOCK = np("nested_shulker_box");
         
@@ -50,6 +51,7 @@ public class NPTags {
         public static final TagKey<Item> SILICON = c("silicon");
         public static final TagKey<Item> STORAGE_BLOCKS_SILICON = storageBlocks("silicon");
         public static final TagKey<Item> STORAGE_BLOCKS_TITANIUM_ALLOY = storageBlocks("titanium_alloy");
+        public static final TagKey<Item> STORAGE_BLOCKS_SULFUR = storageBlocks("sulfur");
         public static final TagKey<Item> SULFUR_DUSTS = c("dusts/sulfur");
         public static final TagKey<Item> SULFUR = c("sulfur");
         public static final TagKey<Item> DRY_ICES = c("dry_ices");
