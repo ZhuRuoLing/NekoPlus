@@ -41,6 +41,7 @@ public class NPEnhancementModules {
             () -> ExoskeletalLegFrameModule.TYPE
         );
 
+    /*
     public static final DeferredHolder<NPEnhancementModuleType<?>, NPEnhancementModuleType<?>> HOLOGRAM_PROJECTOR =
         DR.register(
             HologramProjectorModule.NAME.getPath(),
@@ -52,4 +53,5 @@ public class NPEnhancementModules {
             PortableBatteryModule.NAME.getPath(),
             () -> PortableBatteryModule.TYPE
         );
+    */
 }

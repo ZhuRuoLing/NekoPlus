@@ -16,6 +16,10 @@ Choose your lookup method strictly based on whether the code is local or an exte
 - Preserve unrelated working-tree changes. Do not revert, clean up, or reformat files outside the requested scope.
 - Do not broaden a file-specific request into a repository-wide refactor unless explicitly asked.
 
+## Commit Messages
+
+- All commit messages must follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/), e.g. `fix(blocks): match laser mining properties to iron blocks`.
+
 ## Code Style
 
 - Do not add a Checkstyle suppression merely to bypass a violation. Fix the code or document a genuinely required

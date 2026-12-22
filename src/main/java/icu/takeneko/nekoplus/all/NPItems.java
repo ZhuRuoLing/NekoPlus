@@ -44,6 +44,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ConstantValue;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 import java.util.List;
 
@@ -230,6 +231,9 @@ public class NPItems {
         })
         .register();
 
+    public static final DeferredItem<EnhancementModuleItem<HologramProjectorModule>> HOLOGRAM_PROJECTOR_MODULE =
+        DeferredItem.createItem(NekoPlus.location("hologram_projector_module"));
+    /*
     public static final ItemEntry<EnhancementModuleItem<HologramProjectorModule>> HOLOGRAM_PROJECTOR_MODULE = NekoPlus.REGISTRUM
         .item("hologram_projector_module", p -> new EnhancementModuleItem<>(p, HologramProjectorModule.TYPE))
         .recipe((ctx, prov) -> {
@@ -270,6 +274,7 @@ public class NPItems {
                 .save(prov);
         })
         .register();
+    */
 
     public static final ItemEntry<EnhancementModuleItem<MechanicalHeartModule>> MECHANICAL_HEART_MODULE = NekoPlus.REGISTRUM
         .item("mechanical_heart_module", p -> new EnhancementModuleItem<>(p, MechanicalHeartModule.TYPE))
@@ -348,9 +353,13 @@ public class NPItems {
         })
         .register();
 
+    public static final DeferredItem<EnhancementModuleItem<PortableBatteryModule>> PORTABLE_BATTERY_MODULE =
+        DeferredItem.createItem(NekoPlus.location("portable_battery_module"));
+    /*
     public static final ItemEntry<EnhancementModuleItem<PortableBatteryModule>> PORTABLE_BATTERY_MODULE = NekoPlus.REGISTRUM
         .item("portable_battery_module", p -> new EnhancementModuleItem<>(p, PortableBatteryModule.TYPE))
         .register();
+    */
 
     public static final ItemEntry<Item> DRY_ICE = NekoPlus.REGISTRUM
         .item("dry_ice", Item::new)
