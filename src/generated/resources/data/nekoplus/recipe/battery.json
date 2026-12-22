@@ -5,7 +5,7 @@
     "A": "nekoplus:titanium_alloy_ingot",
     "B": "anvilcraft:charger",
     "C": "anvilcraft:discharger",
-    "D": "anvilcraft:supercapacitor_empty",
+    "D": "anvilcraft:empty_supercapacitor",
     "E": "anvilcraft:menger_sponge"
   },
   "pattern": [

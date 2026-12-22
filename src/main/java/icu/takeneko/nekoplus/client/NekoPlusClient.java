@@ -17,6 +17,7 @@ import icu.takeneko.nekoplus.foundation.client.ui.renderer.FourDirectionBlockDis
 import icu.takeneko.nekoplus.foundation.ui.widgets.FourDirectionBlockDisplayElement;
 import icu.takeneko.nekoplus.ui.NPGuiResources;
 import lombok.Getter;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.crafting.RecipeMap;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -40,6 +41,8 @@ public class NekoPlusClient {
         NPHammerTooltipProviders.setupRegistration();
 
         CubeSelection.enableNamespace(NekoPlus.MODID);
+        CubeSelection.registerOutlineExclusion(NekoPlus.location("combined_outline"), state ->
+            NekoPlus.MODID.equals(BuiltInRegistries.BLOCK.getKey(state.getBlock()).getNamespace()));
     }
 
     @SubscribeEvent

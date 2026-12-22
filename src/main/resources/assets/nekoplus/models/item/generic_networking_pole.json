@@ -1,0 +1,15 @@
+{
+  "parent": "anvilcraft:block/transmission_pole_overall",
+  "loader": "neoforge:composite",
+  "children": {
+    "pole": "anvilcraft:block/transmission_pole_overall",
+    "bottom": {
+      "parent": "nekoplus:block/generic_networking_pole_bottom",
+      "transform": {"translation": [0, -1, 0]}
+    },
+    "top": {
+      "parent": "nekoplus:block/generic_networking_pole_top",
+      "transform": {"translation": [0, 1, 0]}
+    }
+  }
+}

@@ -5,7 +5,7 @@
     "A": "nekoplus:integrated_chip_circuit_board",
     "B": "minecraft:copper_ingot",
     "C": "anvilcraft:power_converter_small",
-    "D": "anvilcraft:capacitor_empty"
+    "D": "anvilcraft:empty_capacitor"
   },
   "pattern": [
     "DC ",

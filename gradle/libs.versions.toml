@@ -1,13 +1,13 @@
 [versions]
 minecraft = "26.1.2"
-anvillib = "2.0.1+snapshot.742"
-anvilcraft = "1.6.1+build.3232"
+anvillib = "2.0.1+snapshot.772"
+anvilcraft = "1.6.1+build.3290"
 curios = "15.0.0-beta.2+26.1.2"
 jei = "29.43.0.106"
 jade = "26.1.11+neoforge"
 geckolib = "5.5.1"
-ldlib2 = "26.1.2.41"
-taffy = "1.1.4"
+ldlib2 = "26.1.2.53"
+taffy = "1.1.5"
 
 [libraries]
 curios = { group = "top.theillusivec4.curios", name = "curios-neoforge", version.ref = "curios" }
