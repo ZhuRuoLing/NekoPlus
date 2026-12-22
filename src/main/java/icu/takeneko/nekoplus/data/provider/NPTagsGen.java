@@ -58,7 +58,7 @@ public class NPTagsGen {
             NPBlocks.TARDIS,
             NPBlocks.NETHERITE_SCRAP_BLOCK,
             NPBlocks.TITANIUM_ALLOY_ANVIL,
-            NPBlocks.MINERAL_FOUNTAIN_PRESSURIZER,
+//            NPBlocks.MINERAL_FOUNTAIN_PRESSURIZER,
             NPBlocks.CUT_TITANIUM_ALLOY_BLOCK,
             NPBlocks.CUT_TITANIUM_ALLOY_SLAB,
             NPBlocks.CUT_TITANIUM_ALLOY_STAIR,

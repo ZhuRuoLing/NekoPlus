@@ -635,6 +635,7 @@ public class NPBlocks {
         .build()
         .register();
 
+    /*
     public static final BlockEntry<MineralFountainPressurizerBlock> MINERAL_FOUNTAIN_PRESSURIZER = NekoPlus.REGISTRUM
         .block("mineral_fountail_pressurizer", MineralFountainPressurizerBlock::new)
         .initialProperties(() -> Blocks.IRON_BLOCK)
@@ -662,6 +663,7 @@ public class NPBlocks {
         .item()
         .build()
         .register();
+    */
 
     // Decoration Blocks
 
