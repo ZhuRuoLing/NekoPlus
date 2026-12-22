@@ -18,7 +18,13 @@ tasks.named('wrapper', Wrapper).configure {
 version = mod_version
 group = mod_group_id
 
+def patchedLdlib2 = "${libs.ldlib2.get()}-patched"
+
 repositories {
+    exclusiveContent {
+        forRepository { flatDir { dirs 'libs' } }
+        filter { includeVersion(*patchedLdlib2.split(':')) }
+    }
     mavenLocal()
     mavenCentral()
     maven {
@@ -191,7 +197,8 @@ dependencies {
     implementation(libs.geckolib)
 
     // implementation(libs.ldlib2)
-    implementation(files('libs/ldlib2-neoforge-26.4-26.4.2.51-patched.jar'))
+    compileOnly(patchedLdlib2)
+    localRuntime(patchedLdlib2)
 
     //turned off for teacon
     //jarJar(libs.ldlib2) { transitive = false }
