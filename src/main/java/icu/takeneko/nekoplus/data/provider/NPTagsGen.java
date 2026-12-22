@@ -60,7 +60,6 @@ public class NPTagsGen {
             NPBlocks.ROYAL_STEEL_CASING,
             NPBlocks.STELLAR_ENGINE,
             NPBlocks.TARDIS,
-            NPBlocks.HIGH_ENERGY_LASER,
             NPBlocks.NETHERITE_SCRAP_BLOCK,
             NPBlocks.TITANIUM_ALLOY_ANVIL,
             NPBlocks.MINERAL_FOUNTAIN_PRESSURIZER,

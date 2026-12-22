@@ -199,6 +199,9 @@ public class NPBlocks {
 
     public static final BlockEntry<HighEnergyLaserBlock> HIGH_ENERGY_LASER = NekoPlus.REGISTRUM
         .block("high_energy_laser", HighEnergyLaserBlock::new)
+        .initialProperties(() -> Blocks.IRON_BLOCK)
+        .properties(BlockBehaviour.Properties::noOcclusion)
+        .tag(BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_STONE_TOOL)
         .blockstate(NPBlockStateDispatches::highEnergyLaser)
         .item()
         .model(DataGenUtil::blockItem)
