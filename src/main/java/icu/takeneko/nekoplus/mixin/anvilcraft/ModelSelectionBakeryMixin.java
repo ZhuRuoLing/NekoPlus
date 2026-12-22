@@ -1,0 +1,19 @@
+package icu.takeneko.nekoplus.mixin.anvilcraft;
+
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import dev.dubhe.anvilcraft.AnvilCraft;
+import icu.takeneko.nekoplus.NekoPlus;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+@Mixin(targets = "dev.dubhe.anvilcraft.client.selection.ModelSelectionBakery")
+public abstract class ModelSelectionBakeryMixin {
+    @WrapOperation(
+        method = "bake",
+        at = @At(value = "INVOKE", target = "Ljava/lang/String;equals(Ljava/lang/Object;)Z")
+    )
+    private boolean bakeNekoPlusOutlines(String expected, Object namespace, Operation<Boolean> original) {
+        return original.call(expected, namespace) || (AnvilCraft.MOD_ID.equals(expected) && NekoPlus.MODID.equals(namespace));
+    }
+}

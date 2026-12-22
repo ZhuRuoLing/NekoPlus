@@ -3,8 +3,10 @@ package icu.takeneko.nekoplus.all;
 import com.lowdragmc.lowdraglib2.gui.holder.ModularUIScreen;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
 import dev.anvilcraft.lib.v2.recipe.init.recipe.LibRecipeTypes;
+import dev.dubhe.anvilcraft.api.event.AnvilBehaviorRegisterEvent;
 import dev.dubhe.anvilcraft.api.event.AnvilEvent;
 import dev.dubhe.anvilcraft.api.event.LightningBoltStrikeEvent;
+import icu.takeneko.nekoplus.anvil.UpgradeToGenericNetworkingPoleBehavior;
 import icu.takeneko.nekoplus.block.HugeBatteryBlock;
 import icu.takeneko.nekoplus.block.ParticleStabilizerBlock;
 import icu.takeneko.nekoplus.block.tile.BatteryBlockEntity;
@@ -114,6 +116,11 @@ public class NPEvents {
             int charged = Mth.floor(NPConfig.BATTERY_CAPACITY.getAsLong() * multiplier);
             battery.chargeDirect(charged);
         }
+    }
+
+    @SubscribeEvent
+    public static void on(AnvilBehaviorRegisterEvent event) {
+        event.registerBehavior(UpgradeToGenericNetworkingPoleBehavior::matches, new UpgradeToGenericNetworkingPoleBehavior());
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)

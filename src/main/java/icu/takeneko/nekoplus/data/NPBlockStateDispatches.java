@@ -6,10 +6,12 @@ import dev.anvilcraft.lib.v2.registrum.providers.generators.RegistrumBlockModelG
 import dev.anvilcraft.lib.v2.registrum.providers.generators.model.PropertyDispatchWrap;
 import dev.anvilcraft.lib.v2.util.nullness.NonNullBiConsumer;
 import dev.dubhe.anvilcraft.block.state.Cube3x3PartHalf;
+import dev.dubhe.anvilcraft.block.state.Vertical3PartHalf;
 import icu.takeneko.nekoplus.NekoPlus;
 import icu.takeneko.nekoplus.block.AnimatedItemDisplayTableBlock;
 import icu.takeneko.nekoplus.block.BatteryBlock;
 import icu.takeneko.nekoplus.block.CatAnvilBlock;
+import icu.takeneko.nekoplus.block.GenericNetworkingPoleBlock;
 import icu.takeneko.nekoplus.block.HighEnergyLaserBlock;
 import icu.takeneko.nekoplus.block.HugeBatteryBlock;
 import icu.takeneko.nekoplus.block.ParticleStabilizerBlock;
@@ -285,6 +287,26 @@ public class NPBlockStateDispatches {
 
     public static ConditionBuilder condition() {
         return new ConditionBuilder();
+    }
+
+    public static NonNullBiConsumer<DataGenContext<Block, GenericNetworkingPoleBlock>, RegistrumBlockModelGenerator> genericNetworkingPole() {
+        return (ctx, gen) -> {
+            var half = GenericNetworkingPoleBlock.HALF;
+            var base = Identifier.fromNamespaceAndPath("anvilcraft", "block/transmission_pole_base");
+            var mid = Identifier.fromNamespaceAndPath("anvilcraft", "block/transmission_pole_mid");
+            var top = Identifier.fromNamespaceAndPath("anvilcraft", "block/transmission_pole_top");
+            var baseLights = NekoPlus.location("block/generic_networking_pole_bottom");
+            var topLight = NekoPlus.location("block/generic_networking_pole_top");
+
+            gen.blockStateOutput.accept(
+                MultiPartGenerator.multiPart(ctx.get())
+                    .with(condition().term(half, Vertical3PartHalf.BOTTOM), BlockModelGenerators.plainVariant(base))
+                    .with(condition().term(half, Vertical3PartHalf.BOTTOM), BlockModelGenerators.plainVariant(baseLights))
+                    .with(condition().term(half, Vertical3PartHalf.MID), BlockModelGenerators.plainVariant(mid))
+                    .with(condition().term(half, Vertical3PartHalf.TOP), BlockModelGenerators.plainVariant(top))
+                    .with(condition().term(half, Vertical3PartHalf.TOP), BlockModelGenerators.plainVariant(topLight))
+            );
+        };
     }
 
     public static NonNullBiConsumer<DataGenContext<Block, HugeBatteryBlock>, RegistrumBlockModelGenerator> hugeBattery() {

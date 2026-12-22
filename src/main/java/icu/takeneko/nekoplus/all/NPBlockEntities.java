@@ -6,6 +6,7 @@ import icu.takeneko.nekoplus.NekoPlus;
 import icu.takeneko.nekoplus.block.tile.AnimatedItemDisplayTableBlockEntity;
 import icu.takeneko.nekoplus.block.tile.BatteryBlockEntity;
 import icu.takeneko.nekoplus.block.tile.BlastCrystalBlockEntity;
+import icu.takeneko.nekoplus.block.tile.GenericNetworkingPoleBlockEntity;
 import icu.takeneko.nekoplus.block.tile.HighEnergyLaserBlockEntity;
 import icu.takeneko.nekoplus.block.tile.HugeBatteryBlockEntity;
 import icu.takeneko.nekoplus.block.tile.ParticleStabilizerBlockEntity;
@@ -42,6 +43,11 @@ public class NPBlockEntities {
     public static final BlockEntityEntry<HugeBatteryBlockEntity> HUGE_BATTERY = NekoPlus.REGISTRUM
         .blockEntity("huge_battery", HugeBatteryBlockEntity::new)
         .validBlock(NPBlocks.HUGE_BATTERY)
+        .register();
+
+    public static final BlockEntityEntry<GenericNetworkingPoleBlockEntity> GENERIC_NETWORKING_POLE = NekoPlus.REGISTRUM
+        .blockEntity("generic_networking_pole", GenericNetworkingPoleBlockEntity::new)
+        .validBlock(NPBlocks.GENERIC_NETWORKING_POLE)
         .register();
 
     public static final BlockEntityEntry<StellarEngineBlockEntity> STELLAR_ENGINE = NekoPlus.REGISTRUM

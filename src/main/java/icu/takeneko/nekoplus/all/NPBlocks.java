@@ -3,6 +3,7 @@ package icu.takeneko.nekoplus.all;
 import dev.anvilcraft.lib.v2.registrum.util.entry.BlockEntry;
 import dev.dubhe.anvilcraft.block.decoration.InstructBlock;
 import dev.dubhe.anvilcraft.block.state.Cube3x3PartHalf;
+import dev.dubhe.anvilcraft.block.state.Vertical3PartHalf;
 import dev.dubhe.anvilcraft.data.AnvilCraftDatagen;
 import dev.dubhe.anvilcraft.init.block.ModBlockTags;
 import dev.dubhe.anvilcraft.init.block.ModBlocks;
@@ -18,6 +19,7 @@ import icu.takeneko.nekoplus.block.AnimatedItemDisplayTableBlock;
 import icu.takeneko.nekoplus.block.BatteryBlock;
 import icu.takeneko.nekoplus.block.BlastCrystalBlock;
 import icu.takeneko.nekoplus.block.CatAnvilBlock;
+import icu.takeneko.nekoplus.block.GenericNetworkingPoleBlock;
 import icu.takeneko.nekoplus.block.HugeBatteryBlock;
 import icu.takeneko.nekoplus.block.MineralFountainPressurizerBlock;
 import icu.takeneko.nekoplus.block.HighEnergyLaserBlock;
@@ -166,6 +168,18 @@ public class NPBlocks {
         .blockstate(NPBlockStateDispatches::hugeBattery)
         .item(NPSimpleMultiPartBlockItem<Cube3x3PartHalf>::new)
         .model(DataGenUtil::oversizedItem)
+        .build()
+        .register();
+
+    public static final BlockEntry<GenericNetworkingPoleBlock> GENERIC_NETWORKING_POLE = NekoPlus.REGISTRUM
+        .block("generic_networking_pole", GenericNetworkingPoleBlock::new)
+        .initialProperties(() -> Blocks.IRON_BLOCK)
+        .properties(p -> p.isValidSpawn(Blocks::never).noOcclusion())
+        .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+        .loot(NPSimpleMultiPartBlock::loot)
+        .blockstate(NPBlockStateDispatches::genericNetworkingPole)
+        .item(NPSimpleMultiPartBlockItem<Vertical3PartHalf>::new)
+        .model(DataGenUtil::onlyInfo)
         .build()
         .register();
 

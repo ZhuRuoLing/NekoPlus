@@ -25,6 +25,8 @@
   ],
   "client": [
     "anvilcraft.LargeBlockPlacePreviewEventListenerMixin",
+    "anvilcraft.ModelBlockSelectionMixin",
+    "anvilcraft.ModelSelectionBakeryMixin",
     "anvilcraft.laser.LaserCompilerMixin",
     "anvilcraft.laser.client.LaserRenderStateMixin",
     "minecraft.LevelEventHandlerMixin",

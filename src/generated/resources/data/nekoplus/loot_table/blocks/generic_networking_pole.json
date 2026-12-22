@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "nekoplus:generic_networking_pole",
+            "state": {
+              "half": "bottom"
+            }
+          },
+          "name": "nekoplus:generic_networking_pole"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "nekoplus:blocks/generic_networking_pole"
+}

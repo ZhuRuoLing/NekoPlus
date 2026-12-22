@@ -1,0 +1,21 @@
+{
+  "textures": {
+    "particle": "#head",
+    "head": "nekoplus:block/generic_networking_pole_head"
+  },
+  "elements": [
+    {
+      "from": [4.98, 9.98, 4.98],
+      "to": [11.02, 16.02, 11.02],
+      "neoforge_data": {"light_emission": 15, "ambient_occlusion": false},
+      "faces": {
+        "north": {"uv": [0, 0, 6, 6], "texture": "#head"},
+        "east": {"uv": [0, 0, 6, 6], "texture": "#head"},
+        "south": {"uv": [0, 0, 6, 6], "texture": "#head"},
+        "west": {"uv": [0, 0, 6, 6], "texture": "#head"},
+        "up": {"uv": [0, 0, 6, 6], "texture": "#head"},
+        "down": {"uv": [0, 0, 6, 6], "texture": "#head"}
+      }
+    }
+  ]
+}

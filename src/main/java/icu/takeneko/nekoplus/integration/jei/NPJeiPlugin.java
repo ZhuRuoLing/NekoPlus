@@ -3,6 +3,8 @@ package icu.takeneko.nekoplus.integration.jei;
 import dev.anvilcraft.lib.v2.recipe.InWorldRecipe;
 import dev.anvilcraft.lib.v2.recipe.init.recipe.LibRecipeTypes;
 import dev.dubhe.anvilcraft.init.block.ModBlocks;
+import dev.dubhe.anvilcraft.integration.jei.AnvilCraftJeiPlugin;
+import dev.dubhe.anvilcraft.recipe.anvil.wrap.ItemInjectRecipe;
 import icu.takeneko.nekoplus.NekoPlus;
 import icu.takeneko.nekoplus.all.NPBlocks;
 import icu.takeneko.nekoplus.all.NPItems;
@@ -18,7 +20,9 @@ import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
@@ -63,8 +67,15 @@ public class NPJeiPlugin implements IModPlugin {
         registration.addRecipes(
             LASER_ETCHING_TYPE,
             laserEtching
-
         );
+        registration.addRecipes(AnvilCraftJeiPlugin.ITEM_INJECT, List.of(new RecipeHolder<>(
+            ResourceKey.create(Registries.RECIPE, NekoPlus.location("item_inject/generic_networking_pole")),
+            ItemInjectRecipe.builder()
+                .inputBlock(ModBlocks.TRANSMISSION_POLE)
+                .requires(NPItems.ADVANCED_PROCESSOR)
+                .resultBlock(NPBlocks.GENERIC_NETWORKING_POLE)
+                .buildRecipe()
+        )));
     }
 
     @Override
