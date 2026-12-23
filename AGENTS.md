@@ -27,6 +27,7 @@ Choose your lookup method strictly based on whether the code is local or an exte
 - Prefer self-explanatory code and avoid comments that merely restate what the code already makes clear.
 - Keep text files UTF-8 encoded and preserve the existing line-ending style of files being edited.
 - FQCN is strictly prohibited, use import if possible.
+- `var` is strictly prohibited in `java` files, specify types explicitly for variables.
 
 ## Nullness Annotations
 
