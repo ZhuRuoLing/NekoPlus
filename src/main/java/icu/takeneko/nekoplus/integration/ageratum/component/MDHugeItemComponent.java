@@ -1,6 +1,5 @@
-package icu.takeneko.nekoplus.integration.ageratum;
+package icu.takeneko.nekoplus.integration.ageratum.component;
 
-import dev.anvilcraft.lib.v2.rendering.extension.GuiGraphicsExtractorExtension;
 import dev.anvilcraft.lib.v2.util.Lazy;
 import dev.anvilcraft.resource.ageratum.client.feat.markdown.MDExtensionContext;
 import dev.anvilcraft.resource.ageratum.client.feat.markdown.MDRenderContext;
@@ -12,7 +11,7 @@ import net.minecraft.network.chat.FormattedText;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
-final class MDHugeItemComponent extends MDComponent {
+public class MDHugeItemComponent extends MDComponent {
     private static final int BASE_SIZE = 64;
     private final Lazy<ItemStack> stack;
     private final int preferredSize;
@@ -23,7 +22,7 @@ final class MDHugeItemComponent extends MDComponent {
         this.preferredSize = preferredSize;
     }
 
-    static MDComponent parse(MDExtensionContext context) {
+    public static MDComponent parse(MDExtensionContext context) {
         String id = context.params().getOrDefault("id", "");
         Identifier location = Identifier.tryParse(id);
         if (location == null || !BuiltInRegistries.ITEM.containsKey(location)) {

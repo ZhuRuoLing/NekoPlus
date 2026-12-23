@@ -6,6 +6,8 @@ import dev.anvilcraft.lib.v2.integration.IntegrationType;
 import dev.anvilcraft.resource.ageratum.client.feat.markdown.MDExtensionComponentFactory;
 import dev.anvilcraft.resource.ageratum.client.registries.AgeratumRegistries;
 import icu.takeneko.nekoplus.NekoPlus;
+import icu.takeneko.nekoplus.integration.ageratum.component.MDHugeItemComponent;
+import icu.takeneko.nekoplus.integration.ageratum.component.MDInteractiveContentComponent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 @Integration(value = "ageratum", type = IntegrationType.CLIENT)
@@ -14,6 +16,7 @@ public final class AgeratumIntegration {
 
     static {
         MDEX_DR.register("huge_item", () -> MDHugeItemComponent::parse);
+        MDEX_DR.register("ld_interactive_content", () -> MDInteractiveContentComponent::parse);
     }
 
     @SuppressWarnings("unused")
