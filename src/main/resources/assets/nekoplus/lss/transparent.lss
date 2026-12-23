@@ -1,4 +1,4 @@
-.he-ui-container {
+.np-ui-container {
   background: built-in(empty);
   padding-all: 2;
 }

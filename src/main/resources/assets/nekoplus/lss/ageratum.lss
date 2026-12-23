@@ -1,0 +1,89 @@
+* {
+  font: nekoplus:anvillib;
+}
+
+.np-ui-container {
+  background: built-in(npui:ui_background);
+  padding-all: 5;
+  gap-all: 4;
+}
+
+.__inventory_main__, .__inventory_hotbar__ {
+  background: built-in(npui:slot_border);
+}
+
+.bordered {
+  background: built-in(npui:slot_border);
+}
+
+.bordered_slot {
+  background: built-in(npui:slot);
+}
+
+item-slot {
+  background: built-in(npui:slot_unbordered);
+}
+
+text {
+  adaptive-height: true;
+  adaptive-width: true;
+}
+
+button:host > .__white_icon__ { //icon?
+  color: #222;
+}
+
+button.__white_icon__ > .__icon__ { //icon?
+  color: #222;
+}
+
+button:host .__button_text__ {
+  color: #222;
+  text-color: #222;
+  text-shadow: false;
+}
+
+button:host,
+tag-field:host button {
+  base-background: built-in(ui-ore:BTN_DEFAULT);
+  hover-background: built-in(ui-ore:BTN_PRESSED);
+  pressed-background: built-in(ui-ore:BTN_PRESSED) color(#dddddd);
+  padding-all: 2;
+  padding-bottom: 4;
+}
+
+.__confirm-button__ {
+  base-background: built-in(ui-ore:BTN_DEFAULT_GREEN);
+  hover-background: built-in(ui-ore:BTN_PRESSED_GREEN);
+  pressed-background: built-in(ui-ore:BTN_PRESSED_GREEN) color(#dddddd);
+}
+
+.__confirm-button__ text {
+  color: #fff;
+  text-color: #fff;
+}
+
+.__reject-button__ {
+  base-background: built-in(ui-ore:BTN_DEFAULT_RED);
+  hover-background: built-in(ui-ore:BTN_PRESSED_RED);
+  pressed-background: built-in(ui-ore:BTN_PRESSED_RED) color(#dddddd);
+}
+
+.__reject-button__ text {
+  color: #fff;
+  text-color: #fff;
+}
+
+button:disabled:host {
+  base-background: built-in(ui-ore:BTN_DISABLED);
+}
+
+button:disabled:host .__button_text__ {
+  color: #666;
+  text-shadow: false;
+}
+
+text {
+  text-color: #3e3e3e;
+  text-shadow: false;
+}

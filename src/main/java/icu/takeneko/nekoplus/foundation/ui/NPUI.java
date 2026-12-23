@@ -27,7 +27,7 @@ public class NPUI<T extends BlockEntity> extends UIElement {
         super();
         this.blockEntity = blockEntity;
         this.title = title;
-        addClass("he-ui-container");
+        addClass("np-ui-container");
     }
 
     protected void addTitle() {

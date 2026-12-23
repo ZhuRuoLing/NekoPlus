@@ -20,10 +20,10 @@
     "anvilcraft.overclocking.PowerGridMixin",
     "anvilcraft.overclocking.SmartBlockPlacerBlockEntityMixin",
     "anvilcraft.overclocking.SmartBlockPlacerBlockMixin",
-    "ldlib2.ItemSlotMixin",
     "minecraft.SmithingMenuMixin"
   ],
   "client": [
+    "ageratum.GuideScreenMixin",
     "anvilcraft.LargeBlockPlacePreviewEventListenerMixin",
     "anvilcraft.ModelBlockSelectionMixin",
     "anvilcraft.ModelSelectionBakeryMixin",

@@ -1,0 +1,113 @@
+<ldlib2-ui
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Low-Drag-MC/LDLib2/refs/heads/26.2/ldlib2-ui.xsd">
+    <style>
+        * {
+            font: nekoplus:anvillib;
+        }
+
+        .np-ui-container {
+            padding-all: 5;
+            gap-all: 4;
+        }
+
+        text {
+            adaptive-height: true;
+            adaptive-width: true;
+            text-color: #3e3e3e;
+            text-shadow: false;
+        }
+
+        .calc-panel {
+            width: 168;
+            padding-all: 5;
+            gap-all: 2;
+            background: rect(#231E23, 5, 1, #72216F);
+        }
+        .calc-display {
+            height: 36;
+            margin-bottom: 3;
+            padding-horizontal: 4;
+            adaptive-width: false;
+            adaptive-height: false;
+            horizontal-align: right;
+            vertical-align: center;
+            font-size: 18;
+            text-color: #FFFFFF;
+        }
+        .calc-row {
+            flex-direction: row;
+            gap-all: 2;
+        }
+        .calc-column {
+            gap-all: 2;
+        }
+        .calc-actions {
+            justify-content: flex-end;
+        }
+        .calc-key {
+            width: 38;
+            height: 22;
+            base-background: rect(#3B363B, 3);
+            hover-background: rect(#504950, 3);
+            pressed-background: rect(#312C31, 3);
+        }
+        .calc-key > .__button_text__ {
+            adaptive-height: false;
+            horizontal-align: center;
+            vertical-align: center;
+            font-size: 11;
+            text-color: #FFFFFF;
+        }
+        .calc-operator {
+            base-background: rect(#302C30, 3);
+            hover-background: rect(#494349, 3);
+            pressed-background: rect(#292529, 3);
+        }
+        .calc-zero {
+            width: 78;
+        }
+        .calc-equals {
+            height: 70;
+            base-background: rect(#971A90, 3);
+            hover-background: rect(#AE29A6, 3);
+            pressed-background: rect(#7B1675, 3);
+        }
+    </style>
+    <root class="calc-panel">
+        <text id="display" class="calc-display">0</text>
+        <element class="calc-row">
+            <button id="add" class="calc-key calc-operator" text="+"/>
+            <button id="subtract" class="calc-key calc-operator" text="−"/>
+            <button id="multiply" class="calc-key calc-operator" text="×"/>
+            <button id="divide" class="calc-key calc-operator" text="÷"/>
+        </element>
+        <element class="calc-row">
+            <element class="calc-column">
+                <element class="calc-row">
+                    <button id="digit-7" class="calc-key" text="7"/>
+                    <button id="digit-8" class="calc-key" text="8"/>
+                    <button id="digit-9" class="calc-key" text="9"/>
+                </element>
+                <element class="calc-row">
+                    <button id="digit-4" class="calc-key" text="4"/>
+                    <button id="digit-5" class="calc-key" text="5"/>
+                    <button id="digit-6" class="calc-key" text="6"/>
+                </element>
+                <element class="calc-row">
+                    <button id="digit-1" class="calc-key" text="1"/>
+                    <button id="digit-2" class="calc-key" text="2"/>
+                    <button id="digit-3" class="calc-key" text="3"/>
+                </element>
+                <element class="calc-row">
+                    <button id="digit-0" class="calc-key calc-zero" text="0"/>
+                    <button id="decimal" class="calc-key" text="."/>
+                </element>
+            </element>
+            <element class="calc-column calc-actions">
+                <button id="clear" class="calc-key calc-operator" text="C"/>
+                <button id="equals" class="calc-key calc-equals" text="="/>
+            </element>
+        </element>
+    </root>
+</ldlib2-ui>
