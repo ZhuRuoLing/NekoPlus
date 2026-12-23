@@ -1,3 +1,7 @@
+* {
+  font: nekoplus:anvillib;
+}
+
 .np-ui-root-container {
   background: built-in(npui:ui_background);
   padding-all: 5;

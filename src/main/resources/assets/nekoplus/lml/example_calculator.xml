@@ -2,6 +2,10 @@
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Low-Drag-MC/LDLib2/refs/heads/26.2/ldlib2-ui.xsd">
     <style>
+        * {
+            font: nekoplus:anvillib;
+        }
+
         .np-ui-root-container {
             padding-all: 5;
             gap-all: 4;

@@ -31,6 +31,9 @@
     "anvilcraft.SubmitGeometryEventListenerMixin",
     "anvilcraft.laser.LaserCompilerMixin",
     "anvilcraft.laser.client.LaserRenderStateMixin",
+    "ldlib2.LDFontManagerMixin",
+    "ldlib2.LDGlyphRenderStateMixin",
+    "minecraft.GuiRendererMixin",
     "minecraft.LevelEventHandlerMixin",
     "minecraft.MinecraftMixin"
   ],
