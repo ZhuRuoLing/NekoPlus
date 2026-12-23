@@ -1,3 +1,7 @@
+* {
+  font: nekoplus:anvillib;
+}
+
 .he-ui-container {
   background: built-in(heui:ui_background);
   padding-all: 5;

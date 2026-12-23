@@ -179,6 +179,7 @@ configurations {
 dependencies {
     runtimeOnly(libs.anvillib)
     compileOnly(libs.anvillibConfig)
+    compileOnly(libs.anvillibFont)
     compileOnly(libs.anvillibRecipe)
     compileOnly(libs.anvillibMoveableEntityBlock)
     compileOnly(libs.anvillibIntegration)
