@@ -8,7 +8,7 @@ items:
 
 # Dry Ice
 
-<item id="nekoplus:dry_ice"/>
+<nekoplus:huge_item id="nekoplus:dry_ice" size="2"/>
 
 Solid carbon dioxide, obtained from the <ref item="nekoplus:particle_stabilizer"/>.
 

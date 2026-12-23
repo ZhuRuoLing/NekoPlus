@@ -8,7 +8,7 @@ items:
 
 # Blast Crystal
 
-<item id="nekoplus:blast_crystal"/>
+<nekoplus:huge_item id="nekoplus:blast_crystal" size="2"/>
 
 The Blast Crystal is a crystal that turns explosion impact into charge. It does not work on its own; it must be hit by an explosion, then it converts that explosion into charge that AnvilCraft charge collectors can receive.
 
@@ -24,7 +24,7 @@ This charge is sent directly to the charge collector system, and it is also adde
 
 ## Detonation and Cracking
 
-A Blast Crystal remembers its internal accumulated charge. When the accumulated charge reaches the detonation threshold for its current stage, the crystal starts a short countdown. With the default config, the countdown is set to `15 - random 1~6 ticks`; it then decreases on server ticks and detonates when the countdown reaches 1.
+A Blast Crystal stores the charge it generates. When the stored charge reaches the detonation threshold for its current stage, the crystal starts a short countdown. By default, the countdown starts at `15 - (a random number from 1 to 6)` ticks and decreases each tick. The crystal detonates when the countdown reaches 1.
 
 The detonation creates a TNT-type explosion with power 6 at the crystal center, and clears the accumulated charge. After the detonation condition has been reached, later charge decay does not cancel the countdown.
 

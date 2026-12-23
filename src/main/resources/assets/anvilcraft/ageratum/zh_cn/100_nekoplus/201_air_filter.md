@@ -8,7 +8,7 @@ items:
 
 # 空气过滤
 
-<item id="nekoplus:air_filter"/>
+<nekoplus:huge_item id="nekoplus:air_filter" size="2"/>
 
 可用于 <ref item="nekoplus:particle_stabilizer"/> 的空气滤网，用来从空气中提取资源。
 

@@ -8,7 +8,7 @@ items:
 
 # 集成电路电路板
 
-<item id="nekoplus:integrated_chip_circuit_board"/>
+<nekoplus:huge_item id="nekoplus:integrated_chip_circuit_board" size="2"/>
 
 集成电路电路板可用于制造一些高级机器。
 

@@ -8,7 +8,7 @@ items:
 
 # 粒子稳定器
 
-<item id="nekoplus:particle_stabilizer"/>
+<nekoplus:huge_item id="nekoplus:particle_stabilizer" size="2"/>
 
 用于稳定粒子，或者从空气中提取资源。
 

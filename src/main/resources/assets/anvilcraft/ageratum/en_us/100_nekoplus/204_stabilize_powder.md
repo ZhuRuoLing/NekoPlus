@@ -8,7 +8,7 @@ items:
 
 # Stabilize Powder
 
-<item id="nekoplus:stabilize_powder"/>
+<nekoplus:huge_item id="nekoplus:stabilize_powder" size="2"/>
 
 Stabilize Powder can be used to craft enhancement modules.
 

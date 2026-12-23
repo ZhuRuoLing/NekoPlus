@@ -8,7 +8,7 @@ items:
 
 # 充能漂浮粉
 
-<item id="nekoplus:charged_levitation_powder"/>
+<nekoplus:huge_item id="nekoplus:charged_levitation_powder" size="2"/>
 
 > 粉末上附带的电荷与地面产生吸引力，从而不再漂浮。
 
