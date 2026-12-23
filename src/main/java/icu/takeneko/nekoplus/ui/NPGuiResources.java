@@ -155,14 +155,20 @@ public class NPGuiResources {
         ).setSprite(0, 16, 16, 16)
         .setBorder(1, 1, 1, 1);
 
-    public static final Stylesheet STYLESHEET = StylesheetManager.INSTANCE.getStylesheetSafe(NekoPlus.location(
-        StylesheetManager.PATH + "/he.lss"));
+    public static final Stylesheet STYLESHEET = StylesheetManager.INSTANCE.getStylesheetSafe(
+        NekoPlus.location(StylesheetManager.PATH + "/nekoplus.lss")
+    );
 
-    public static final Stylesheet TRANSPARENT_STYLESHEET = StylesheetManager.INSTANCE.getStylesheetSafe(NekoPlus.location(
-        StylesheetManager.PATH + "/transparent.lss"));
+    public static final Stylesheet AGERATUM = StylesheetManager.INSTANCE.getStylesheetSafe(
+        NekoPlus.location(StylesheetManager.PATH + "/ageratum.lss")
+    );
+
+    public static final Stylesheet TRANSPARENT_STYLESHEET = StylesheetManager.INSTANCE.getStylesheetSafe(
+        NekoPlus.location(StylesheetManager.PATH + "/transparent.lss")
+    );
 
     public static void setupRegistration(ResourceInstance<IGuiTexture> resourceInstance) {
-        BuiltinResourceProvider<IGuiTexture> provider = new BuiltinResourceProvider<>("heui", resourceInstance);
+        BuiltinResourceProvider<IGuiTexture> provider = new BuiltinResourceProvider<>("npui", resourceInstance);
         provider.addResource("ui_background", UI_BACKGROUND);
         provider.addResource("slot", ITEM_SLOT);
         provider.addResource("slot_border", INVENTORY_SLOT_BORDER);

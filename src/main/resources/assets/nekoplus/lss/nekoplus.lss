@@ -1,23 +1,23 @@
-.he-ui-container {
-  background: built-in(heui:ui_background);
+.np-ui-container {
+  background: built-in(npui:ui_background);
   padding-all: 5;
   gap-all: 4;
 }
 
 .__inventory_main__, .__inventory_hotbar__ {
-  background: built-in(heui:slot_border);
+  background: built-in(npui:slot_border);
 }
 
 .bordered {
-  background: built-in(heui:slot_border);
+  background: built-in(npui:slot_border);
 }
 
 .bordered_slot {
-  background: built-in(heui:slot);
+  background: built-in(npui:slot);
 }
 
 item-slot {
-  background: built-in(heui:slot_unbordered);
+  background: built-in(npui:slot_unbordered);
 }
 
 text {

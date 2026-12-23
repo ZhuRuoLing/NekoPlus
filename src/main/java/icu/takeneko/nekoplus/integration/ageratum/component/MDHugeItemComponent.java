@@ -6,10 +6,12 @@ import dev.anvilcraft.resource.ageratum.client.feat.markdown.MDRenderContext;
 import dev.anvilcraft.resource.ageratum.client.feat.markdown.component.MDComponent;
 import dev.anvilcraft.resource.ageratum.client.feat.markdown.component.MDTextComponent;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
+import org.joml.Matrix3x2fStack;
 
 public class MDHugeItemComponent extends MDComponent {
     private static final int BASE_SIZE = 64;
@@ -60,8 +62,8 @@ public class MDHugeItemComponent extends MDComponent {
         int size = getPreferredWidth(context.minecraft(), context.maxX(), context.maxY());
         if (size == 0 || stack.get().isEmpty()) return;
 
-        var graphics = context.graphics();
-        var pose = graphics.pose();
+        GuiGraphicsExtractor graphics = context.graphics();
+        Matrix3x2fStack pose = graphics.pose();
         pose.pushMatrix();
         try {
             pose.scale(size / 16.0f);
