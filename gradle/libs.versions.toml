@@ -2,6 +2,7 @@
 minecraft = "26.4.1"
 anvillib = "2.0.1+snapshot.764"
 anvilcraft = "1.6.1+build.3256"
+ageratum = "1.0.1+build.177"
 curios = "18.0.0-beta.2+26.4"
 jei = "32.5.0.18"
 jade = "26.4.3+neoforge"
@@ -21,6 +22,7 @@ jade = { group = "maven.modrinth", name = "jade", version.ref = "jade" }
 geckolib = { group = "com.geckolib", name = "geckolib-neoforge-26.4.1", version.ref = "geckolib" }
 
 anvilcraft = { group = "dev.dubhe", name = "anvilcraft-neoforge-26.4.1", version.ref = "anvilcraft" }
+ageratum = { group = "dev.anvilcraft.resource", name = "ageratum-neoforge-26.4.1", version.ref = "ageratum" }
 
 ldlib2 = { group = "com.lowdragmc.ldlib2", name = "ldlib2-neoforge-26.4", version.ref = "ldlib2" }
 

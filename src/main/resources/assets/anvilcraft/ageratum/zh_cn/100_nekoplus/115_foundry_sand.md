@@ -9,7 +9,7 @@ items:
 
 # 铸造砂
 
-<item id="nekoplus:foundry_sand"/>
+<nekoplus:huge_item id="nekoplus:foundry_sand" size="2"/>
 
 一种用于精密铸造的标准型砂。橄榄石砂本身具有优异的耐火度与隔热性能；当它直接贴合在高温方块周围时，能为目标方块提供稳定的保温效果，大幅减缓其降温与冷却速度。
 

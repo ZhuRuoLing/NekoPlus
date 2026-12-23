@@ -8,7 +8,7 @@ items:
 
 # 硫磺
 
-<item id="nekoplus:sulfur"/>
+<nekoplus:huge_item id="nekoplus:sulfur" size="2"/>
 
 硫粉，由 <ref item="nekoplus:particle_stabilizer"/> 获取。
 

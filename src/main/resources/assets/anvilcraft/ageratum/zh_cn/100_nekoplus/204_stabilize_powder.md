@@ -8,7 +8,7 @@ items:
 
 # 稳定粉
 
-<item id="nekoplus:stabilize_powder"/>
+<nekoplus:huge_item id="nekoplus:stabilize_powder" size="2"/>
 
 稳定粉可用于合成增强模块。
 

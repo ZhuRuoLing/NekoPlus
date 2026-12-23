@@ -6,8 +6,9 @@ import com.lowdragmc.lowdraglib2.editor.resource.TexturesResource;
 import com.lowdragmc.lowdraglib2.gui.texture.IGuiTexture;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElementRendererRegistry;
 import dev.anvilcraft.lib.v2.cube.client.CubeSelection;
+import dev.anvilcraft.lib.v2.integration.IntegrationHook;
+import dev.anvilcraft.lib.v2.integration.IntegrationManager;
 import dev.anvilcraft.lib.v2.rendering.cachedber.renderer.CachedBlockEntityRenderDispatcher;
-import dev.dubhe.anvilcraft.AnvilCraft;
 import dev.dubhe.anvilcraft.client.renderer.laser.CachedLaserBlockEntityRenderer;
 import icu.takeneko.nekoplus.NekoPlus;
 import icu.takeneko.nekoplus.all.NPBlockEntities;
@@ -20,6 +21,7 @@ import lombok.Getter;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.crafting.RecipeMap;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -35,9 +37,17 @@ public class NekoPlusClient {
     @Getter
     private static RecipeMap syncedRecipes;
 
-    public NekoPlusClient(ModContainer container) {
+    public NekoPlusClient(ModContainer container, IEventBus modEventBus) {
+        IntegrationHook.setModEventBus(modEventBus);
+        IntegrationHook.setModContainer(container);
+        NekoPlus.INTEGRATION_MANAGER.loadAllClientIntegrations();
+
+        this.setupRegistration(modEventBus, container);
+    }
+
+    private void setupRegistration(IEventBus modEventBus, ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
-        //container.registerExtensionPoint(IClientItemExtensions.class, new HEClientExtension());
+
         NPHammerTooltipProviders.setupRegistration();
 
         CubeSelection.enableNamespace(NekoPlus.MODID);

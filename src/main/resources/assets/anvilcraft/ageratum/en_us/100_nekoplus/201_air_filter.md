@@ -8,7 +8,7 @@ items:
 
 # Air Filter
 
-<item id="nekoplus:air_filter"/>
+<nekoplus:huge_item id="nekoplus:air_filter" size="2"/>
 
 An air filter for the <ref item="nekoplus:particle_stabilizer"/>. It is used to extract resources from air.
 

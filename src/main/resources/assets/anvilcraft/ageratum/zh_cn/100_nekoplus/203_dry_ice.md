@@ -8,7 +8,7 @@ items:
 
 # 干冰
 
-<item id="nekoplus:dry_ice"/>
+<nekoplus:huge_item id="nekoplus:dry_ice" size="2"/>
 
 固态二氧化碳，由 <ref item="nekoplus:particle_stabilizer"/> 获取。
 

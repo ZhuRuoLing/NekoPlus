@@ -8,7 +8,7 @@ items:
 
 # Particle Stabilizer
 
-<item id="nekoplus:particle_stabilizer"/>
+<nekoplus:huge_item id="nekoplus:particle_stabilizer" size="2"/>
 
 Used to stabilize particles, or to extract resources from air.
 

@@ -8,24 +8,37 @@ items:
 
 # Overclocking
 
-<item id="minecraft:soul_torch"/>
+<nekoplus:huge_item id="minecraft:soul_torch" size="2"/>
 
-When the power grid has enough spare power for 1x overclocking and a machine **is in an overclockable state**, that machine will overclock. Overclocking is lossless.
+## When Overclocking Starts
 
-Each overclocking level uses one additional share of the machine's current power cost and reduces the work time to half of the previous duration, rounded down. Work-time reductions from overclocking levels can stack.
+A machine automatically overclocks when both conditions are met:
 
-The overclocking calculator makes every overclockable machine overclock as much as possible.
+- The grid has enough spare power for 1x overclocking.
+- The machine **is in a state that allows overclocking**. See the list below for each machine's requirements.
 
-> Some machines, such as the Charger, support using <ref item="nekoplus:charged_levitation_powder"/> to toggle overclocking.
+The overclocking calculator raises each eligible machine's multiplier as high as the grid's spare power allows.
+
+## Power Draw and Processing Time
+
+Overclocking is lossless. For each additional level:
+
+- Power draw increases by the machine's base power draw in its current state.
+- Processing time drops to 1/2 of the previous level's duration, rounded down. These reductions stack.
+
+## Toggling Overclocking
+
+On machines with a manual toggle, such as the Charger, use <ref item="nekoplus:charged_levitation_powder"/> to turn overclocking on or off.
 
 ## Machines That Support Overclocking
 
 - <ref item="anvilcraft:charger"/>
-  - Overclocks while charging items
-  - Maximum overclocking multiplier: 100x
+  - Trigger: Charging an item
+  - Maximum multiplier: 100x
 - <ref item="nekoplus:particle_stabilizer"/>
-  - Overclocks while in the *cooling down* state
-  - Maximum overclocking multiplier: 100x
+  - Trigger: Status is *Cooling*
+  - Maximum multiplier: 100x
 - <ref item="anvilcraft:smart_block_placer"/>
-  - Supports overclocking while placing blocks. Each overclocking point shortens the placement cooldown by 1 tick
-  - Maximum overclocking multiplier: 20x
+  - Trigger: Placing a block
+  - Placement cooldown: Each overclocking point reduces the cooldown by 1 tick
+  - Maximum multiplier: 20x

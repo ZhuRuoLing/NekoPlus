@@ -31,6 +31,7 @@ repositories {
         url = "https://server.cjsah.net:1002/maven/releases"
         content {
             includeGroup "dev.anvilcraft.lib"
+            includeGroup "dev.anvilcraft.resource"
             includeGroup "dev.dubhe"
         }
     }
@@ -186,6 +187,7 @@ dependencies {
     compileOnly(libs.anvillibCube)
 
     implementation(libs.anvilcraft) { transitive = false }
+    compileOnly(libs.ageratum) { transitive = false }
 //    implementation(libs.curios)
 
     compileOnly(libs.jeiCommonApi)

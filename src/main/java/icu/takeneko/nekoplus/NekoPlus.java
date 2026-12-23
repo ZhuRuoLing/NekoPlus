@@ -1,5 +1,6 @@
 package icu.takeneko.nekoplus;
 
+import dev.anvilcraft.lib.v2.integration.IntegrationManager;
 import dev.anvilcraft.lib.v2.registrum.Registrum;
 import dev.dubhe.anvilcraft.AnvilCraft;
 import icu.takeneko.nekoplus.all.NPBlockEntities;
@@ -29,6 +30,7 @@ public class NekoPlus {
     public static final String MODID = "nekoplus";
     public static final Logger LOGGER = LogUtils.getLogger();
     public static final Registrum REGISTRUM = Registrum.create(MODID);
+    public static final IntegrationManager INTEGRATION_MANAGER = new IntegrationManager(NekoPlus.MODID);
 
     public NekoPlus(IEventBus modEventBus, ModContainer modContainer) {
         modContainer.registerConfig(ModConfig.Type.LOCAL, NPConfig.SPEC, MODID + "-common.toml");
@@ -50,6 +52,7 @@ public class NekoPlus {
         NPEnhancementModules.DR.register(modEventBus);
         NPStructureTypes.DR.register(modEventBus);
         NPStructurePieces.DR.register(modEventBus);
+        INTEGRATION_MANAGER.compileContent();
     }
 
     public static Identifier location(String path) {

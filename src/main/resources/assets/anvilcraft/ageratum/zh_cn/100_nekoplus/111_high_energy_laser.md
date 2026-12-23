@@ -8,7 +8,7 @@ items:
 
 # 高能激光器
 
-<item id="nekoplus:high_energy_laser"/>
+<nekoplus:huge_item id="nekoplus:high_energy_laser" size="2"/>
 
 高能激光器是一种几乎在任何方面都比 <ref item="anvilcraft:ruby_laser"/> 强的激光器，它发射一种紫色的高能激光束。
 

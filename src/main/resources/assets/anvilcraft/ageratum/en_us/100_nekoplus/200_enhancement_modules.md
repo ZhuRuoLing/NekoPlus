@@ -6,34 +6,63 @@ items:
   - nekoplus:modular_enhancement_template
   - nekoplus:enhancement_module_base
   - nekoplus:anti_gravity_module
+  - nekoplus:titanium_crystal_module
+  - nekoplus:mechanical_heart_module
+  - nekoplus:exoskeletal_leg_frame_module
 ---
 
 # Enhancement Modules
 
-<item id="nekoplus:modular_enhancement_template"/>
+## Installing Modules
 
-Gives equipment the ability to install enhancement modules. Use it together with an <ref item="nekoplus:advanced_processor"/>.
+<nekoplus:huge_item id="nekoplus:modular_enhancement_template" size="2"/>
 
-<item id="nekoplus:enhancement_module_base"/>
+**Step 1: Prepare the item at a smithing table (once per item)**
 
-The Enhancement Module Base is the base material for every craftable enhancement module.
+From left to right, place a <ref item="nekoplus:modular_enhancement_template"/>, the item you want to enhance, and an <ref item="nekoplus:advanced_processor"/> in the smithing table.
 
-<item id="nekoplus:anti_gravity_module"/>
+Take the item out. When its tooltip reads "No enhancement module installed", it's ready for modules.
 
-When installed, provides creative flight.
+**Step 2: Install or add modules**
 
-<item id="nekoplus:titanium_crystal_module"/>
+Place the prepared item and one or more compatible modules in a crafting table. **Put each module in a separate slot.** The arrangement doesn't matter. Take the item out and check its tooltip to see which modules are installed.
 
-When installed, each module increases the original attack damage by 30%. Stacks with multiple modules.
+To add more modules, just repeat Step 2. Each item has a separate limit for each module type. Installed modules count toward that limit.
 
-<item id="nekoplus:hologram_projector_module"/>
+For example, if a chestplate already has 3 copies of the <ref item="nekoplus:mechanical_heart_module"/>, you can add 2 more and 1 <ref item="nekoplus:anti_gravity_module"/> at the same time.
 
-Not finished.
+## Removing Modules
 
-<item id="nekoplus:mechanical_heart_module"/>
+In this version, **you can't remove or recover installed modules**.
 
-When installed, each module increases the original maximum health by 30%. Stacks with multiple modules.
+Adding new modules leaves the existing ones in place. Using another Modular Enhancement Template won't remove them either. Before taking the crafting result, double-check the item and the type and number of modules.
 
-<item id="nekoplus:exoskeletal_leg_frame_module"/>
+## Compatible Equipment and Installation Limits
 
-When installed, each module increases the original movement speed by 20%. Stacks with multiple modules. It also adds 0.5 blocks of step height and 30% jump height, which do not stack.
+<nekoplus:huge_item id="nekoplus:enhancement_module_base" size="4"/>
+
+Use the Enhancement Module Base to craft enhancement modules. You can't install the base itself on equipment.
+
+<nekoplus:huge_item id="nekoplus:anti_gravity_module" size="4"/>
+
+Applies to: Chestplates or elytra (up to 1 per item)
+
+Wear the item to fly as you would in Creative mode.
+
+<nekoplus:huge_item id="nekoplus:titanium_crystal_module" size="4"/>
+
+Applies to: Weapons or tools (up to 4 per item)
+
+Each module increases attack damage by 30%. The bonuses stack.
+
+<nekoplus:huge_item id="nekoplus:mechanical_heart_module" size="4"/>
+
+Applies to: Chestplates or elytra (up to 5 per item)
+
+Each module increases maximum health by 30%. The bonuses stack.
+
+<nekoplus:huge_item id="nekoplus:exoskeletal_leg_frame_module" size="4"/>
+
+Applies to: Leggings (up to 3 per pair)
+
+Movement speed bonuses stack. Regardless of how many modules you install, step height increases by only 0.5 blocks and jump strength by only 30%.

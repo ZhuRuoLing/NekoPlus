@@ -8,9 +8,9 @@ items:
 
 # Charged Levitation Powder
 
-<item id="nekoplus:charged_levitation_powder"/>
+<nekoplus:huge_item id="nekoplus:charged_levitation_powder" size="2"/>
 
-> The charge attached to the powder attracts the ground, so it no longer levitates.
+> The electric charge on the powder pulls it toward the ground, so it no longer floats.
 
 ## Crafting
 

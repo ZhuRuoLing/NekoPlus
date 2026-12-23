@@ -9,7 +9,7 @@ items:
 
 # 蓄电池与大号蓄电池
 
-<item id="nekoplus:battery"/>
+<nekoplus:huge_item id="nekoplus:battery" size="2"/>
 
 当电网中有空余功率时，蓄电池将进行充电，充电不占用电网功率，空余功率数量决定充电速率。
 

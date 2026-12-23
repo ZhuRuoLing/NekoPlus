@@ -9,7 +9,7 @@ items:
 
 # Battery and Huge Battery
 
-<item id="nekoplus:battery"/>
+<nekoplus:huge_item id="nekoplus:battery" size="2"/>
 
 When the power grid has spare power, the Battery charges. Charging does not occupy grid power; the amount of spare power determines the charging rate.
 

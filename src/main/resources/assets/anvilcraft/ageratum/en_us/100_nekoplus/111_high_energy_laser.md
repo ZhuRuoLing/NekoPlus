@@ -8,7 +8,7 @@ items:
 
 # High Energy Laser
 
-<item id="nekoplus:high_energy_laser"/>
+<nekoplus:huge_item id="nekoplus:high_energy_laser" size="2"/>
 
 The High Energy Laser is stronger than the <ref item="anvilcraft:ruby_laser"/> in almost every way. It emits a purple high-energy laser beam.
 

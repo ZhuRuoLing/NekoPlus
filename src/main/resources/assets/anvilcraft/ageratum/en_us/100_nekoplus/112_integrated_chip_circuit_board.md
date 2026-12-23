@@ -8,7 +8,7 @@ items:
 
 # Integrated Chip Circuit Board
 
-<item id="nekoplus:integrated_chip_circuit_board"/>
+<nekoplus:huge_item id="nekoplus:integrated_chip_circuit_board" size="2"/>
 
 Integrated Chip Circuit Boards can be used to craft some advanced machines.
 
