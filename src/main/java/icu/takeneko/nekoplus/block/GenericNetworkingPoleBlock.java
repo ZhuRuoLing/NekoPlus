@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -23,16 +24,19 @@ import org.jspecify.annotations.Nullable;
 
 public class GenericNetworkingPoleBlock extends NPSimpleMultiPartBlock<Vertical3PartHalf> implements EntityBlock {
     public static final EnumProperty<Vertical3PartHalf> HALF = TransmissionPoleBlock.HALF;
+    public static final BooleanProperty OVERLOAD = TransmissionPoleBlock.OVERLOAD;
 
     public GenericNetworkingPoleBlock(Properties properties) {
         super(properties);
-        registerDefaultState(getStateDefinition().any().setValue(HALF, Vertical3PartHalf.BOTTOM));
+        registerDefaultState(getStateDefinition().any()
+            .setValue(HALF, Vertical3PartHalf.BOTTOM)
+            .setValue(OVERLOAD, true));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(HALF);
+        builder.add(HALF, OVERLOAD);
     }
 
     @Override
@@ -67,9 +71,8 @@ public class GenericNetworkingPoleBlock extends NPSimpleMultiPartBlock<Vertical3
         Player player,
         BlockHitResult hitResult
     ) {
-        if (!isMainPart(state)) return InteractionResult.PASS;
         if (level instanceof ServerLevel && player instanceof ServerPlayer serverPlayer) {
-            BlockUIMenuType.openUI(serverPlayer, pos);
+            BlockUIMenuType.openUI(serverPlayer, getMainPartPos(pos, state));
             return InteractionResult.SUCCESS_SERVER;
         }
         return InteractionResult.SUCCESS;

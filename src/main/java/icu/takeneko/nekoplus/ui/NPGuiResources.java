@@ -18,14 +18,22 @@ public class NPGuiResources {
     public static final SpriteTexture UI_BACKGROUND = SpriteTexture.of(NekoPlus.location("textures/gui/background.png"))
         .setSpriteSize(Size.of(16, 16))
         .setBorder(4, 4, 4, 4);
+
+    public static final SpriteTexture UI_BACKGROUND_FLAT = SpriteTexture.of(NekoPlus.location(
+            "textures/gui/background_flat.png"))
+        .setSpriteSize(Size.of(16, 16))
+        .setBorder(4, 4, 4, 4);
+
     public static final SpriteTexture TEXT_AREA_BACKGROUND = SpriteTexture.of(
             NekoPlus.location("textures/gui/text_area_background.png")
         ).setSpriteSize(Size.of(16, 16))
         .setBorder(4, 4, 4, 4);
+
     public static final SpriteTexture BUTTON_HOVERED = SpriteTexture.of(
             NekoPlus.location("textures/gui/button_hovered.png")
         ).setSpriteSize(Size.of(16, 16))
         .setBorder(4, 4, 4, 4);
+
     public static final SpriteTexture BUTTON_PRESSED = SpriteTexture.of(
             NekoPlus.location("textures/gui/button_pressed.png")
         ).setSpriteSize(Size.of(16, 16))
@@ -34,13 +42,16 @@ public class NPGuiResources {
     public final static SpriteTexture ITEM_SLOT = SpriteTexture.of(NekoPlus.location("textures/gui/slot.png"))
         .setSpriteSize(Size.of(18, 18))
         .setBorder(1, 1, 1, 1);
+
     public final static SpriteTexture ITEM_SLOT_WEAK = SpriteTexture.of(NekoPlus.location("textures/gui/slot_weak.png"))
         .setSpriteSize(Size.of(18, 18))
         .setBorder(1, 1, 1, 1);
+
     public final static SpriteTexture ITEM_SLOT_UNBORDERED = SpriteTexture.of(
             NekoPlus.location("textures/gui/slot_unbordered.png")
         ).setSpriteSize(Size.of(18, 18))
         .setBorder(1, 1, 1, 1);
+
     public final static SpriteTexture INVENTORY_SLOT_BORDER = SpriteTexture.of(
             NekoPlus.location("textures/gui/slot_inventory_border.png")
         ).setSpriteSize(Size.of(18, 18))
@@ -50,6 +61,7 @@ public class NPGuiResources {
             NekoPlus.location("textures/gui/progress_bar_arrow.png")
         )
         .setSprite(0, 0, 20, 20);
+
     public static final SpriteTexture PROGRESS_ARROW_FG = SpriteTexture.of(
             NekoPlus.location("textures/gui/progress_bar_arrow.png")
         ).setSprite(0, 20, 20, 20)
@@ -112,22 +124,34 @@ public class NPGuiResources {
         ).setSprite(0, 0, 176, 166)
         .setBorder(1, 1, 1, 1);
 
-    public static final SpriteTexture ADD_BUTTON = SpriteTexture.of(
+    public static final SpriteTexture ADD_BUTTON = stepperSprite(0, 0);
+    public static final SpriteTexture ADD_BUTTON_HOVERED = stepperSprite(0, 10);
+    public static final SpriteTexture ADD_BUTTON_PRESSED = stepperSprite(0, 20);
+    public static final SpriteTexture MINUS_BUTTON = stepperSprite(10, 0);
+    public static final SpriteTexture MINUS_BUTTON_HOVERED = stepperSprite(10, 10);
+    public static final SpriteTexture MINUS_BUTTON_PRESSED = stepperSprite(10, 20);
+
+    private static SpriteTexture stepperSprite(int x, int y) {
+        return SpriteTexture.of(NekoPlus.location("textures/gui/stepper_sprites.png"))
+            .setSprite(x, y, 10, 10);
+    }
+
+    public static final SpriteTexture ADD_BUTTON_SHARED = SpriteTexture.of(
             SharedTextures.textureGui("machine/item_collector/button_add")
         ).setSprite(0, 0, 10, 10)
         .setBorder(1, 1, 1, 1);
 
-    public static final SpriteTexture ADD_BUTTON_HOVERED = SpriteTexture.of(
+    public static final SpriteTexture ADD_BUTTON_HOVERED_SHARED = SpriteTexture.of(
             SharedTextures.textureGui("machine/item_collector/button_add")
         ).setSprite(0, 10, 10, 10)
         .setBorder(1, 1, 1, 1);
 
-    public static final SpriteTexture MINUS_BUTTON = SpriteTexture.of(
+    public static final SpriteTexture MINUS_BUTTON_SHARED = SpriteTexture.of(
             SharedTextures.textureGui("machine/item_collector/button_minus")
         ).setSprite(0, 0, 10, 10)
         .setBorder(1, 1, 1, 1);
 
-    public static final SpriteTexture MINUS_BUTTON_HOVERED = SpriteTexture.of(
+    public static final SpriteTexture MINUS_BUTTON_HOVERED_SHARED = SpriteTexture.of(
             SharedTextures.textureGui("machine/item_collector/button_minus")
         ).setSprite(0, 10, 10, 10)
         .setBorder(1, 1, 1, 1);
@@ -139,11 +163,11 @@ public class NPGuiResources {
 
     public static final SpriteTexture FILTER_ON = SpriteTexture.of(
         NekoPlus.location("textures/gui/toggle_filter_on.png")
-        ).setSprite(0, 0, 16, 16);
+    ).setSprite(0, 0, 16, 16);
 
     public static final SpriteTexture FILTER_OFF = SpriteTexture.of(
         NekoPlus.location("textures/gui/toggle_filter_off.png")
-        ).setSprite(0, 0, 16, 16);
+    ).setSprite(0, 0, 16, 16);
 
     public static final SpriteTexture BUTTON_DARK = SpriteTexture.of(
             NekoPlus.location("textures/gui/button_dark.png")
@@ -159,6 +183,8 @@ public class NPGuiResources {
         NekoPlus.location(StylesheetManager.PATH + "/nekoplus.lss")
     );
 
+    public static final Stylesheet STYLESHEET_ORE = StylesheetManager.INSTANCE.getStylesheetSafe(StylesheetManager.ORE);
+
     public static final Stylesheet AGERATUM = StylesheetManager.INSTANCE.getStylesheetSafe(
         NekoPlus.location(StylesheetManager.PATH + "/ageratum.lss")
     );
@@ -170,6 +196,7 @@ public class NPGuiResources {
     public static void setupRegistration(ResourceInstance<IGuiTexture> resourceInstance) {
         BuiltinResourceProvider<IGuiTexture> provider = new BuiltinResourceProvider<>("npui", resourceInstance);
         provider.addResource("ui_background", UI_BACKGROUND);
+        provider.addResource("ui_background_flat", UI_BACKGROUND_FLAT);
         provider.addResource("slot", ITEM_SLOT);
         provider.addResource("slot_border", INVENTORY_SLOT_BORDER);
         provider.addResource("slot_weak", ITEM_SLOT_WEAK);

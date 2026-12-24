@@ -202,8 +202,8 @@ public class ItemCollectorUI extends NPUI<ItemCollectorBlockEntity> {
 
     private Button plusButton() {
         return button(
-            NPGuiResources.ADD_BUTTON,
-            NPGuiResources.ADD_BUTTON_HOVERED,
+            NPGuiResources.ADD_BUTTON_SHARED,
+            NPGuiResources.ADD_BUTTON_HOVERED_SHARED,
             10,
             1
         );
@@ -211,8 +211,8 @@ public class ItemCollectorUI extends NPUI<ItemCollectorBlockEntity> {
 
     private Button minusButton() {
         return button(
-            NPGuiResources.MINUS_BUTTON,
-            NPGuiResources.MINUS_BUTTON_HOVERED,
+            NPGuiResources.MINUS_BUTTON_SHARED,
+            NPGuiResources.MINUS_BUTTON_HOVERED_SHARED,
             10,
             1
         );

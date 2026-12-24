@@ -38,7 +38,7 @@ public class NPUI<T extends BlockEntity> extends UIRootContainer {
     }
 
     public static <T extends BlockEntity> ModularUI of(NPUI<T> ui, BlockUIMenuType.BlockUIHolder holder) {
-        return new ModularUI(UI.of(ui, NPGuiResources.STYLESHEET), holder.player);
+        return new ModularUI(UI.of(ui, NPGuiResources.STYLESHEET_ORE, NPGuiResources.STYLESHEET), holder.player);
     }
 
     public static <T extends BlockEntity> ModularUI ofTransparent(NPUI<T> ui, BlockUIMenuType.BlockUIHolder holder) {

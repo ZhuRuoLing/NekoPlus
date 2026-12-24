@@ -30,6 +30,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.AnvilBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 
 import java.util.Optional;
 
@@ -291,17 +292,26 @@ public class NPBlockStateDispatches {
 
     public static NonNullBiConsumer<DataGenContext<Block, GenericNetworkingPoleBlock>, RegistrumBlockModelGenerator> genericNetworkingPole() {
         return (ctx, gen) -> {
-            var half = GenericNetworkingPoleBlock.HALF;
-            var base = Identifier.fromNamespaceAndPath("anvilcraft", "block/transmission_pole_base");
-            var mid = Identifier.fromNamespaceAndPath("anvilcraft", "block/transmission_pole_mid");
-            var top = Identifier.fromNamespaceAndPath("anvilcraft", "block/transmission_pole_top");
-            var baseLights = NekoPlus.location("block/generic_networking_pole_bottom");
-            var topLight = NekoPlus.location("block/generic_networking_pole_top");
+            EnumProperty<Vertical3PartHalf> half = GenericNetworkingPoleBlock.HALF;
+            BooleanProperty overload = GenericNetworkingPoleBlock.OVERLOAD;
+            Identifier base = Identifier.fromNamespaceAndPath("anvilcraft", "block/transmission_pole_base");
+            Identifier mid = Identifier.fromNamespaceAndPath("anvilcraft", "block/transmission_pole_mid");
+            Identifier top = Identifier.fromNamespaceAndPath("anvilcraft", "block/transmission_pole_top");
+            Identifier baseLights = NekoPlus.location("block/generic_networking_pole_bottom");
+            Identifier topLight = NekoPlus.location("block/generic_networking_pole_top");
+            TextureSlot lights = TextureSlot.create("lights");
+            Identifier overloadLights = gen.withParent(new ModelTemplate(Optional.of(baseLights), Optional.empty(), lights))
+                .suffix("_bottom_overload")
+                .texture(lights, NekoPlus.location("block/battery_lights_overload"))
+                .build(ctx.get());
 
             gen.blockStateOutput.accept(
                 MultiPartGenerator.multiPart(ctx.get())
                     .with(condition().term(half, Vertical3PartHalf.BOTTOM), BlockModelGenerators.plainVariant(base))
-                    .with(condition().term(half, Vertical3PartHalf.BOTTOM), BlockModelGenerators.plainVariant(baseLights))
+                    .with(condition().term(half, Vertical3PartHalf.BOTTOM).term(overload, false),
+                        BlockModelGenerators.plainVariant(baseLights))
+                    .with(condition().term(half, Vertical3PartHalf.BOTTOM).term(overload, true),
+                        BlockModelGenerators.plainVariant(overloadLights))
                     .with(condition().term(half, Vertical3PartHalf.MID), BlockModelGenerators.plainVariant(mid))
                     .with(condition().term(half, Vertical3PartHalf.TOP), BlockModelGenerators.plainVariant(top))
                     .with(condition().term(half, Vertical3PartHalf.TOP), BlockModelGenerators.plainVariant(topLight))
