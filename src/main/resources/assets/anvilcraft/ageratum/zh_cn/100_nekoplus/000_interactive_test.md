@@ -4,45 +4,12 @@ navigation:
   icon: "anvilcraft:big_red_button"
 ---
 
-# 可交互手册
+## 可交互手册
 
-<nekoplus:huge_item id="anvilcraft:big_red_button" size="2"/>
+<nekoplus:huge_item id="anvilcraft:big_red_button" size="3"/>
 
-## 内嵌 XML
+铁砧工艺：猫+！的部分手册页面采用可交互设计。
 
-```xml
-<nekoplus:ld_interactive_content behavior="icu.takeneko.nekoplus.integration.ageratum.interactive.content.InteractiveDemo">
-    <ldlib2-ui>
-        <stylesheet location="nekoplus:lss/ageratum.lss"/>
-        <root>
-            <text>Root container size is adaptive!</text>
-            <element style="flex-direction: row; gap-all: 2; justify-content: space-between; align-items: center;">
-                <text id="count">0</text>
-                <button id="increment" style="adaptive-height: true; adaptive-width: true;" text="+1"/>
-            </element>
-        </root>
-    </ldlib2-ui>
-</nekoplus:ld_interactive_content>
-```
-
-<nekoplus:ld_interactive_content behavior="icu.takeneko.nekoplus.integration.ageratum.interactive.content.InteractiveDemo">
-    <ldlib2-ui>
-        <stylesheet location="nekoplus:lss/ageratum.lss"/>
-            <root>
-            <text>Root container size is adaptive!</text>
-            <element style="flex-direction: row; gap-all: 2; justify-content: space-between; align-items: center;">
-                <text id="count">0</text>
-                <button id="increment" style="adaptive-height: true; adaptive-width: true;" text="+1"/>
-            </element>
-        </root>
-    </ldlib2-ui>
-</nekoplus:ld_interactive_content>
-
-
-## 引用外部 XML
-
-```xml
-<nekoplus:ld_interactive_content behavior="icu.takeneko.nekoplus.integration.ageratum.interactive.content.CalculatorDemo" include="nekoplus:lml/example_calculator.xml"/>
-```
+比如这是一个计算器：
 
 <nekoplus:ld_interactive_content behavior="icu.takeneko.nekoplus.integration.ageratum.interactive.content.CalculatorDemo" include="nekoplus:lml/example_calculator.xml"/>

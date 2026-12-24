@@ -74,6 +74,9 @@ public final class InteractiveContentWidget {
             try {
                 pose.scale(this.scale);
                 pose.translate(-this.ui.getLeftPos(), -this.ui.getTopPos());
+                if (!pose.equals(this.ui.getLastDrawPose(), 0f)) {
+                    this.ui.ui.rootElement.clearPoseCache();
+                }
                 if (hovered) {
                     this.widget.extractRenderState(graphics, mouseX, mouseY, partialTick);
                 } else {

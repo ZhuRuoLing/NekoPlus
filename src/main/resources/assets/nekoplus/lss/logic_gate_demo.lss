@@ -1,0 +1,46 @@
+.np-ui-container {
+  width: 184;
+}
+
+.gate-row {
+  flex-direction: row;
+  gap-all: 3;
+}
+
+.gate-row > button {
+  width: 56;
+  height: 18;
+  padding-bottom: 2;
+  align-items: center;
+}
+
+.gate-row > button > .__button_text__ {
+  adaptive-height: false;
+  vertical-align: center;
+}
+
+#r {
+  overlay: border(1, #F35C5B);
+}
+
+#g {
+  overlay: border(1, #5CF35B);
+}
+
+#b {
+  overlay: border(1, #5CF3F2);
+}
+
+text-area {
+  height: 39;
+}
+
+.gate-output {
+  overlay: border(1, #F3F3F2);
+  width: 115;
+  height: 18;
+  adaptive-width: false;
+  adaptive-height: false;
+  horizontal-align: center;
+  vertical-align: center;
+}
