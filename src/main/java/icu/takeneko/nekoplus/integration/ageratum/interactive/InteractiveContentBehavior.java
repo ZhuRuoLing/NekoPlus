@@ -1,10 +1,9 @@
 package icu.takeneko.nekoplus.integration.ageratum.interactive;
 
-import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
 import com.lowdragmc.lowdraglib2.gui.ui.style.Stylesheet;
 import com.lowdragmc.lowdraglib2.gui.ui.style.StylesheetManager;
 import com.lowdragmc.lowdraglib2.utils.XmlUtils;
-import dev.vfyjxf.taffy.style.FlexDirection;
+import icu.takeneko.nekoplus.foundation.ui.UIRootContainer;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 import org.w3c.dom.Document;
@@ -14,12 +13,11 @@ import org.w3c.dom.NodeList;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
-public abstract class InteractiveContentBehavior extends UIElement {
+public abstract class InteractiveContentBehavior extends UIRootContainer {
 
     protected InteractiveContentBehavior() {
-        addClass("np-ui-container");
+        super();
     }
 
     public abstract void onMount();
@@ -61,29 +59,5 @@ public abstract class InteractiveContentBehavior extends UIElement {
         }
         this.onMount();
         return stylesheets;
-    }
-
-    protected <T> Optional<T> selectElement(String id, Class<T> type) {
-        return this.selectId(id, type).findFirst();
-    }
-
-    public static UIElement div(
-        UIElement... children
-    ) {
-        UIElement e = new UIElement();
-        e.addChildren(children);
-        return e;
-    }
-
-    public static UIElement column(
-        UIElement... children
-    ) {
-        return div(children);
-    }
-
-    public static UIElement row(
-        UIElement... children
-    ) {
-        return div(children).layout(l -> l.flexDirection(FlexDirection.ROW));
     }
 }

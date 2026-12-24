@@ -1,4 +1,4 @@
-.np-ui-container {
+.np-ui-root-container {
   width: 184;
 }
 
