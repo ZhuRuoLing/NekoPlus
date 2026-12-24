@@ -1,0 +1,6 @@
+{
+  "parent": "nekoplus:block/generic_networking_pole_bottom",
+  "textures": {
+    "lights": "nekoplus:block/battery_lights_overload"
+  }
+}

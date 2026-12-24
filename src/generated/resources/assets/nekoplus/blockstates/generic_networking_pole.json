@@ -13,7 +13,17 @@
         "model": "nekoplus:block/generic_networking_pole_bottom"
       },
       "when": {
-        "half": "bottom"
+        "half": "bottom",
+        "overload": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "nekoplus:block/generic_networking_pole_bottom_overload"
+      },
+      "when": {
+        "half": "bottom",
+        "overload": "true"
       }
     },
     {

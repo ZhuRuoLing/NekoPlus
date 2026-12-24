@@ -28,6 +28,7 @@
     "anvilcraft.LargeBlockPlacePreviewEventListenerMixin",
     "anvilcraft.ModelBlockSelectionMixin",
     "anvilcraft.ModelSelectionBakeryMixin",
+    "anvilcraft.SubmitGeometryEventListenerMixin",
     "anvilcraft.laser.LaserCompilerMixin",
     "anvilcraft.laser.client.LaserRenderStateMixin",
     "ldlib2.LDFontManagerMixin",

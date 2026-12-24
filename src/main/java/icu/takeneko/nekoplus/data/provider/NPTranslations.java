@@ -57,7 +57,11 @@ public class NPTranslations {
         provider.add("category.nekoplus.laser_etching", "Laser Etching");
         provider.add("category.nekoplus.laser_etching.laser_requirement", "Requires Laser Strength >= 64");
 
-        provider.add("ui.generic_networking_pole.wip", "Work in Progress (WIP)");
+        provider.add("ui.generic_networking_pole.power", "Power Settings");
+        provider.add("ui.generic_networking_pole.network", "Network Settings");
+        provider.add("ui.generic_networking_pole.range", "Range Settings");
+        provider.add("ui.generic_networking_pole.radius", "Rad");
+        provider.add("ui.generic_networking_pole.offset", "Off");
         provider.add("ui.programmable_logic_gate.red", "Configure Pin: Red");
         provider.add("ui.programmable_logic_gate.green", "Configure Pin: Green");
         provider.add("ui.programmable_logic_gate.blue", "Configure Pin: Blue");
