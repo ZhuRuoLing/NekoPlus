@@ -229,12 +229,11 @@ public class ProgrammableLogicGateUI extends NPUI<ProgrammableLogicGateBlockEnti
         );
         root.addChildren(titleBar);
         TextArea codeEditor = new TextArea();
-        codeEditor.contentView.style(s -> s.background(IGuiTexture.EMPTY));
+        NPGuiResources.setupLogicGateEditor(codeEditor);
         IBinding<String> expressionBinding = DataBindingBuilder
             .create(state::getPinExpression, state::setPinExpression)
             .syncType(String.class)
             .build();
-        NPGuiResources.setupScrollerTexture(codeEditor);
         expressionBinding.setRemoteDataSource(new IDataSource<>() {
             @Override
             public String getValue() {
@@ -263,17 +262,14 @@ public class ProgrammableLogicGateUI extends NPUI<ProgrammableLogicGateBlockEnti
         });
         UIElement expression = row(
             new TextElement().setText(Component.translatable("ui.programmable_logic_gate.expression")),
-            codeEditor
-                .textAreaStyle(ts -> ts.focusOverlay(IGuiTexture.EMPTY))
-                .layout(l ->
-                    l.alignSelf(AlignItems.END)
-                        .height(20)
-                        .minHeight(20)
-                        .flexGrow(1)
-                        .heightPercent(100)
-                        .paddingVertical(2)
-                        .justifySelf(AlignItems.END)
-                ).style(s -> s.background(NPGuiResources.TEXT_AREA_BACKGROUND))
+            codeEditor.layout(l ->
+                l.alignSelf(AlignItems.END)
+                    .height(20)
+                    .minHeight(20)
+                    .flexGrow(1)
+                    .heightPercent(100)
+                    .justifySelf(AlignItems.END)
+            )
         ).layout(l ->
             l.alignItems(AlignItems.CENTER)
                 .justifyContent(AlignContent.SPACE_BETWEEN)

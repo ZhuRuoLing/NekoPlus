@@ -177,6 +177,14 @@ public class NPGuiResources {
         resourceInstance.addBuiltinProvider(provider);
     }
 
+    public static void setupLogicGateEditor(TextArea editor) {
+        editor.contentView.style(s -> s.background(IGuiTexture.EMPTY));
+        editor.textAreaStyle(s -> s.focusOverlay(IGuiTexture.EMPTY));
+        editor.style(s -> s.background(TEXT_AREA_BACKGROUND));
+        editor.layout(l -> l.paddingVertical(2));
+        setupScrollerTexture(editor);
+    }
+
     public static void setupScrollerTexture(TextArea textArea) {
         setupScrollerTexture(textArea.horizontalScroller);
         setupScrollerTexture(textArea.verticalScroller);
