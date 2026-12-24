@@ -12,7 +12,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 @SuppressWarnings({"UnusedReturnValue", "SameParameterValue", "unused"})
-public class NPUI<T extends BlockEntity> extends UIElement {
+public class NPUI<T extends BlockEntity> extends UIRootContainer {
     @Getter
     protected final T blockEntity;
     @Getter
@@ -27,7 +27,6 @@ public class NPUI<T extends BlockEntity> extends UIElement {
         super();
         this.blockEntity = blockEntity;
         this.title = title;
-        addClass("np-ui-container");
     }
 
     protected void addTitle() {
@@ -46,23 +45,4 @@ public class NPUI<T extends BlockEntity> extends UIElement {
         return new ModularUI(UI.of(ui, NPGuiResources.TRANSPARENT_STYLESHEET), holder.player);
     }
 
-    public static UIElement div(
-        UIElement... children
-    ) {
-        UIElement e = new UIElement();
-        e.addChildren(children);
-        return e;
-    }
-
-    public static UIElement column(
-        UIElement... children
-    ) {
-        return div(children);
-    }
-
-    public static UIElement row(
-        UIElement... children
-    ) {
-        return div(children).layout(l -> l.flexDirection(FlexDirection.ROW));
-    }
 }
