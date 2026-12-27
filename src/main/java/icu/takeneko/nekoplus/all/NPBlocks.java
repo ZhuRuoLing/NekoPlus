@@ -498,6 +498,7 @@ public class NPBlocks {
 
     public static final BlockEntry<Block> NETHERITE_SCRAP_BLOCK = NekoPlus.REGISTRUM
         .block("netherite_scrap_block", Block::new)
+        .initialProperties(() -> Blocks.RAW_IRON_BLOCK)
         .defaultBlockstate()
         .item()
         .recipe((ctx, prov) -> {
