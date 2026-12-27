@@ -26,8 +26,6 @@ public class HighEnergyLaserBlockEntity extends BaseLaserBlockEntity implements 
     @Setter
     private PowerGrid grid;
 
-    private boolean switchedOn = false;
-
     public HighEnergyLaserBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState blockState) {
         super(type, pos, blockState);
     }
@@ -47,10 +45,6 @@ public class HighEnergyLaserBlockEntity extends BaseLaserBlockEntity implements 
     public void tick(Level level) {
         this.resetState();
         flushState();
-        this.switchedOn = !level.hasNeighborSignal(getBlockPos());
-        if (level.hasNeighborSignal(getBlockPos()) == !getPoweredState()) {
-            setPoweredState(this.switchedOn, 2);
-        }
         if (isSwitchedOn()) {
             emitLaser(getFacing());
         } else {
@@ -87,7 +81,7 @@ public class HighEnergyLaserBlockEntity extends BaseLaserBlockEntity implements 
 
     @Override
     public int getInputPower() {
-        return switchedOn ? 1024 : 0;
+        return getPoweredState() ? 0 : 1024;
     }
 
     @Override
@@ -98,17 +92,6 @@ public class HighEnergyLaserBlockEntity extends BaseLaserBlockEntity implements 
     @Override
     public boolean isOverload() {
         return getBlockState().getValue(HighEnergyLaserBlock.OVERLOAD);
-    }
-
-    public void setPoweredState(boolean value, int flags) {
-        level.setBlock(
-            getPos(),
-            getBlockState().setValue(
-                HighEnergyLaserBlock.POWERED,
-                value
-            ),
-            flags
-        );
     }
 
     public void onIrradiated(BaseLaserBlockEntity baseLaserBlockEntity) {
