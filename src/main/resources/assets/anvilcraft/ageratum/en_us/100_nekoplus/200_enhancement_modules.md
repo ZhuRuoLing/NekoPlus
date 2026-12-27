@@ -24,7 +24,9 @@ items:
 
 **Step 1: Prepare the item at a smithing table (once per item)**
 
-From left to right, place a <ref item="nekoplus:modular_enhancement_template"/>, the item you want to enhance, and an <ref item="nekoplus:advanced_processor"/> in the smithing table.
+At a vanilla smithing table or a <ref item="anvilcraft:royal_smithing_table"/>, place a <ref item="nekoplus:modular_enhancement_template"/>, the item you want to enhance, and an <ref item="nekoplus:advanced_processor"/> from left to right. The Royal Smithing Table preserves the template.
+
+At a <ref item="anvilcraft:transcendence_smithing_table"/>, select the Modular Enhancement Template from the list, then insert your equipment and the Advanced Processor. You don't need a template in your inventory.
 
 Take the item out. When its tooltip reads "No enhancement module installed", it's ready for modules.
 

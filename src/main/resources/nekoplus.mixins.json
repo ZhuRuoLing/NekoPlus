@@ -19,8 +19,7 @@
     "anvilcraft.overclocking.ChargerBlockMixin",
     "anvilcraft.overclocking.PowerGridMixin",
     "anvilcraft.overclocking.SmartBlockPlacerBlockEntityMixin",
-    "anvilcraft.overclocking.SmartBlockPlacerBlockMixin",
-    "minecraft.SmithingMenuMixin"
+    "anvilcraft.overclocking.SmartBlockPlacerBlockMixin"
   ],
   "client": [
     "ageratum.GuideScreenMixin",

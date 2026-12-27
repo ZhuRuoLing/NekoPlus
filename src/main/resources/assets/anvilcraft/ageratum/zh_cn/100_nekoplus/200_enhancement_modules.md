@@ -24,7 +24,9 @@ items:
 
 **第一步：首次锻造（每件装备只需一次）**
 
-打开锻造台，从左到右依次放入 <ref item="nekoplus:modular_enhancement_template"/>、要强化的装备和 <ref item="nekoplus:advanced_processor"/>。
+在原版锻造台或 <ref item="anvilcraft:royal_smithing_table"/> 中，从左到右依次放入 <ref item="nekoplus:modular_enhancement_template"/>、要强化的装备和 <ref item="nekoplus:advanced_processor"/>。皇家锻造台会保留模板。
+
+使用 <ref item="anvilcraft:transcendence_smithing_table"/> 时，直接在模板列表中选择增强模块模板，再放入装备和高级处理器即可，无需携带模板。
 
 取出装备。物品提示中出现“未安装增强模块”时，就可以安装模块了。
 
