@@ -13,9 +13,14 @@ items:
 
 # 增强模块
 
-## 安装模块
+## 获取增强模块模板
 
 <nekoplus:huge_item id="nekoplus:modular_enhancement_template" size="2"/>
+
+- 在主世界探索**工坊废墟**时，打开箱子有机会获得增强模块模板。
+- **珠宝匠**升到学徒级（2 级）时可能解锁模板交易。按基础价格，用 4 个 <ref item="minecraft:emerald"/> 和 8 个 <ref item="anvilcraft:processor"/> 可换取 4 个模板。
+
+## 安装模块
 
 **第一步：首次锻造（每件装备只需一次）**
 

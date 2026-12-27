@@ -103,7 +103,7 @@ public class ParticleStabilizerBlock extends BaseEntityBlock implements NPUIBloc
         InteractionHand hand,
         BlockHitResult hitResult
     ) {
-        if (stack.is(NPItems.CHARGED_LEVITATION_POWDER)) {
+        if (stack.is(NPItems.STABILIZE_POWDER)) {
             if (level.isClientSide()) {
                 level.playSound(player, pos, SoundEvents.STONE_BUTTON_CLICK_ON, SoundSource.BLOCKS);
                 return Util.sidedSuccess(level);

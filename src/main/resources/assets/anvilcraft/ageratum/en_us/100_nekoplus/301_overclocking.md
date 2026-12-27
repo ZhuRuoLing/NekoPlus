@@ -10,35 +10,27 @@ items:
 
 <nekoplus:huge_item id="minecraft:soul_torch" size="2"/>
 
-## When Overclocking Starts
-
-A machine automatically overclocks when both conditions are met:
-
-- The grid has enough spare power for 1x overclocking.
-- The machine **is in a state that allows overclocking**. See the list below for each machine's requirements.
-
-The overclocking calculator raises each eligible machine's multiplier as high as the grid's spare power allows.
-
-## Power Draw and Processing Time
-
-Overclocking is lossless. For each additional level:
-
-- Power draw increases by the machine's base power draw in its current state.
-- Processing time drops to 1/2 of the previous level's duration, rounded down. These reductions stack.
-
 ## Toggling Overclocking
 
-On machines with a manual toggle, such as the Charger, use <ref item="nekoplus:charged_levitation_powder"/> to turn overclocking on or off.
+Overclocking is **off by default** on all three machines. Right-click a machine with <ref item="nekoplus:stabilize_powder"/> to turn overclocking on. Right-click it again with the powder to turn it off.
 
-## Machines That Support Overclocking
+- The <ref item="anvilcraft:charger"/> and <ref item="anvilcraft:smart_block_placer"/> consume 1 Stabilize Powder each time you toggle overclocking.
+- The <ref item="nekoplus:particle_stabilizer"/> does not consume the powder.
 
-- <ref item="anvilcraft:charger"/>
-  - Trigger: Charging an item
-  - Maximum multiplier: 100x
-- <ref item="nekoplus:particle_stabilizer"/>
-  - Trigger: Status is *Cooling*
-  - Maximum multiplier: 100x
-- <ref item="anvilcraft:smart_block_placer"/>
-  - Trigger: Placing a block
-  - Placement cooldown: Each overclocking point reduces the cooldown by 1 tick
-  - Maximum multiplier: 20x
+## When Overclocking Starts
+
+Once you enable overclocking, the grid covers the base power draw of all machines first. It then uses spare power to raise each eligible machine's multiplier by one per round until there is too little power for another increase or all machines reach their limits.
+
+- The <ref item="anvilcraft:charger"/> qualifies only while the grid is working, an item is charging, and the charger receives no redstone signal.
+- The <ref item="nekoplus:particle_stabilizer"/> qualifies only in the **Cooling** state.
+- The <ref item="anvilcraft:smart_block_placer"/> qualifies as soon as you enable overclocking. It can draw extra power even while idle.
+
+## Power Draw and Speed
+
+A multiplier of 1x gives normal speed. At 3x, each game tick advances charging, cooling, or block placement by 3 ticks.
+
+With the default settings, power draw and maximum multipliers are as follows.
+
+- The <ref item="anvilcraft:charger"/> draws its base charging power times the multiplier, up to 100x.
+- The <ref item="nekoplus:particle_stabilizer"/> draws 32 kW times the multiplier while overclocking, up to 100x.
+- The <ref item="anvilcraft:smart_block_placer"/> draws its current mode's base power plus 4 kW times the multiplier, up to 20x.
