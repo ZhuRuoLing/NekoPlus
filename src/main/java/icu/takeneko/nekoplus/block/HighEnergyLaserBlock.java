@@ -3,6 +3,7 @@ package icu.takeneko.nekoplus.block;
 import com.mojang.serialization.MapCodec;
 import dev.dubhe.anvilcraft.api.hammer.IHammerChangeable;
 import dev.dubhe.anvilcraft.api.power.IPowerComponent;
+import dev.dubhe.anvilcraft.api.power.PowerGrid;
 import icu.takeneko.nekoplus.all.NPBlockEntities;
 import icu.takeneko.nekoplus.block.tile.HighEnergyLaserBlockEntity;
 import icu.takeneko.nekoplus.foundation.block.NPTranslucentEntityBlock;
@@ -91,8 +92,14 @@ public class HighEnergyLaserBlock extends NPTranslucentEntityBlock implements IH
         boolean movedByPiston
     ) {
         super.neighborChanged(state, level, pos, block, orientation, movedByPiston);
+        if (level.isClientSide()) return;
         boolean signal = level.hasNeighborSignal(pos);
+        if (signal == state.getValue(POWERED)) return;
         level.setBlockAndUpdate(pos, state.setValue(POWERED, signal));
+        if (!signal && level.getBlockEntity(pos) instanceof HighEnergyLaserBlockEntity laser) {
+            PowerGrid grid = laser.getGrid();
+            if (grid != null) grid.flush();
+        }
     }
 
     @Override
