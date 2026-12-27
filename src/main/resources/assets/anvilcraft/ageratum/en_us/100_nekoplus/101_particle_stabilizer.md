@@ -14,11 +14,9 @@ Used to stabilize particles, or to extract resources from air.
 
 ## Power Use and Overclocking
 
-The Particle Stabilizer consumes 32 kW while cooling down, and also consumes 32 kW after cooling is complete.
+The Particle Stabilizer has a base power draw of 16 kW and a base cooldown of 30 seconds (600 ticks). The actual cooldown varies by recipe.
 
-The Particle Stabilizer supports [overclocking](301_overclocking).
-
-Without overclocking, the Particle Stabilizer takes 30 seconds (6000 ticks) to finish cooling. It can only be overclocked while cooling down. Each overclocking level consumes an additional 32 kW and doubles the cooling speed.
+Right-click the Particle Stabilizer with <ref item="nekoplus:stabilize_powder"/> to toggle [overclocking](301_overclocking). It is off by default. Once enabled, it applies only during cooldown. For example, at 2x the machine cools twice as fast and draws 64 kW.
 
 ## Resource Extraction
 

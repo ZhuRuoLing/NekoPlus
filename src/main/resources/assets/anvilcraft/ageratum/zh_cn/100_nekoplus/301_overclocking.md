@@ -10,36 +10,27 @@ items:
 
 <nekoplus:huge_item id="minecraft:soul_torch" size="2"/>
 
-## 触发条件
-
-同时满足以下两个条件时，机器会自动超频：
-
-- 电网的剩余功率足以支持 1 倍超频。
-- 机器**处于可超频状态**，具体条件见下方列表。
-
-超频计算器会在电网剩余功率允许的范围内，尽可能提高每台可超频机器的超频倍率。
-
-## 功耗与工作时长
-
-超频是无损的。超频等级每提高 1 级：
-
-- 功耗增加一份，增量等于机器在当前状态下的基础功耗。
-- 工作时长缩短为上一级的 1/2，向下取整。多级超频的缩短效果可叠加。
-
 ## 超频开关
 
-在充电器等支持手动切换的机器上，使用 <ref item="nekoplus:charged_levitation_powder"/> 即可开启或关闭超频。
+三种机器的超频开关**默认关闭**。手持 <ref item="nekoplus:stabilize_powder"/> 右击机器即可开启超频，再次右击即可关闭。
 
-## 支持超频的机器
+- <ref item="anvilcraft:charger"/> 和 <ref item="anvilcraft:smart_block_placer"/> 每次切换消耗 1 份稳定粉。
+- <ref item="nekoplus:particle_stabilizer"/> 切换时不消耗稳定粉。
 
-- <ref item="anvilcraft:charger"/>
-  - 触发条件：正在为物品充电
-  - 超频上限：100 倍
-- <ref item="nekoplus:particle_stabilizer"/>
-  - 触发条件：处于 *冷却中* 状态
-  - 超频上限：100 倍
-- <ref item="anvilcraft:smart_block_placer"/>
-  - 触发条件：正在放置方块
-  - 放置冷却：超频点数每增加 1 点，冷却时间缩短 1 tick
-  - 超频上限：20 倍
+## 触发条件
 
+开启超频后，电网先满足所有机器的基础功耗，再用剩余功率为符合条件的机器轮流提高倍率。每轮每台机器的倍率最多加 1，直到剩余功率不足或所有机器都达到上限。
+
+- <ref item="anvilcraft:charger"/> 仅在电网正常工作、正在为物品充电且未收到红石信号时参与超频。
+- <ref item="nekoplus:particle_stabilizer"/> 仅在**冷却中**状态参与超频。
+- <ref item="anvilcraft:smart_block_placer"/> 开启后即参与超频，空闲时也可能额外耗电。
+
+## 功耗与速度
+
+1 倍为正常速度。以 3 倍为例，每 tick 推进 3 tick 的充电、冷却或放置进度。
+
+默认配置下，各机器的功耗和倍率上限如下。
+
+- <ref item="anvilcraft:charger"/> 的功耗为基础充电功率乘以倍率，上限为 100 倍。
+- <ref item="nekoplus:particle_stabilizer"/> 超频时的功耗为 32 kW 乘以倍率，上限为 100 倍。
+- <ref item="anvilcraft:smart_block_placer"/> 的功耗为当前模式的基础功耗加上 4 kW × 倍率，上限为 20 倍。

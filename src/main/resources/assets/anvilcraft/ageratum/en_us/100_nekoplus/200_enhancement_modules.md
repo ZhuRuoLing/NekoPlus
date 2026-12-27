@@ -13,9 +13,14 @@ items:
 
 # Enhancement Modules
 
-## Installing Modules
+## Obtaining Modular Enhancement Templates
 
 <nekoplus:huge_item id="nekoplus:modular_enhancement_template" size="2"/>
+
+- Chests in the Overworld’s **workshop ruins** may contain Modular Enhancement Templates.
+- An **Apprentice Jeweler** (level 2) may offer 4 templates for a base price of 4 <ref item="minecraft:emerald"/> and 8 <ref item="anvilcraft:processor"/>.
+
+## Installing Modules
 
 **Step 1: Prepare the item at a smithing table (once per item)**
 
