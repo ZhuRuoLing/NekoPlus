@@ -19,15 +19,20 @@ import icu.takeneko.nekoplus.all.NPItems;
 import icu.takeneko.nekoplus.all.NPTags;
 import icu.takeneko.nekoplus.block.HugeBatteryBlock;
 import icu.takeneko.nekoplus.recipe.AirCondensingRecipe;
+import icu.takeneko.nekoplus.recipe.ModularEnhancementSmithingRecipe;
 import icu.takeneko.nekoplus.recipe.ModuleAssembleRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.crafting.CompoundIngredient;
 
 import java.util.List;
 
@@ -52,6 +57,17 @@ public class NPRecipesGen {
             .input(ModBlocks.PIEZOELECTRIC_CRYSTAL.get())
             .result(NPBlocks.BLAST_CRYSTAL.get())
             .save(provider, NekoPlus.location("block_smear/blast_crystal"));
+
+        SpecialRecipeBuilder.special(() -> new ModularEnhancementSmithingRecipe(
+            new Recipe.CommonInfo(false),
+            Ingredient.of(NPItems.MODULAR_ENHANCEMENT_TEMPLATE.get()),
+            CompoundIngredient.of(
+                Ingredient.of(provider.getItems().getOrThrow(Tags.Items.TOOLS)),
+                Ingredient.of(provider.getItems().getOrThrow(Tags.Items.ARMORS)),
+                Ingredient.of(Items.ELYTRA)
+            ),
+            Ingredient.of(NPItems.ADVANCED_PROCESSOR.get())
+        )).save(provider, ResourceKey.create(Registries.RECIPE, NekoPlus.location("smithing/modular_enhancement")));
 
         SpecialRecipeBuilder.special(() -> ModuleAssembleRecipe.INSTANCE)
             .save(provider, ResourceKey.create(Registries.RECIPE, NekoPlus.location("crafting/module_assemble")));

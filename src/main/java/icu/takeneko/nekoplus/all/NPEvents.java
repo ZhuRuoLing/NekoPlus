@@ -23,6 +23,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.WeatheringLightningRodBlock;
@@ -66,6 +67,7 @@ public class NPEvents {
     public static void on(OnDatapackSyncEvent event) {
         event.sendRecipes(LibRecipeTypes.IN_WORLD_RECIPE.get());
         event.sendRecipes(NPRecipeTypes.AIR_CONDENSING);
+        event.sendRecipes(RecipeType.SMITHING);
     }
 
     @SubscribeEvent

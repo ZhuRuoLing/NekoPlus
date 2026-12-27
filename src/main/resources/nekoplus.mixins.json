@@ -20,8 +20,7 @@
     "anvilcraft.overclocking.PowerGridMixin",
     "anvilcraft.overclocking.SmartBlockPlacerBlockEntityMixin",
     "anvilcraft.overclocking.SmartBlockPlacerBlockMixin",
-    "minecraft.AbstractVillagerMixin",
-    "minecraft.SmithingMenuMixin"
+    "minecraft.AbstractVillagerMixin"
   ],
   "client": [
     "ageratum.GuideScreenMixin",
