@@ -15,6 +15,7 @@ import icu.takeneko.nekoplus.all.NPStructurePieces;
 import icu.takeneko.nekoplus.all.NPStructureTypes;
 import icu.takeneko.nekoplus.config.NPConfig;
 import icu.takeneko.nekoplus.data.NPDataGen;
+import icu.takeneko.nekoplus.gametest.NPGameTests;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 
@@ -35,6 +36,7 @@ public class NekoPlus {
     public NekoPlus(IEventBus modEventBus, ModContainer modContainer) {
         modContainer.registerConfig(ModConfig.Type.LOCAL, NPConfig.SPEC, MODID + "-common.toml");
         setupRegistration(modEventBus);
+        NPGameTests.setupRegistration(modEventBus, MODID);
         NPDataGen.setupDataGeneration(REGISTRUM);
         LOGGER.info("Ciallo～(∠・ω< )⌒★");
     }

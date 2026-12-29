@@ -16,6 +16,12 @@ Choose your lookup method strictly based on whether the code is local or an exte
 - Preserve unrelated working-tree changes. Do not revert, clean up, or reformat files outside the requested scope.
 - Do not broaden a file-specific request into a repository-wide refactor unless explicitly asked.
 
+## Dependency Versions
+
+- Do not change dependency version numbers in `.github/workflows/release.yml`,
+  `src/main/templates/META-INF/neoforge.mods.toml`, or `gradle.properties` unless the user explicitly requests the change.
+- NeoForge and Minecraft versions are exempt from this rule.
+
 ## Commit Messages
 
 - All commit messages must follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/), e.g. `fix(blocks): match laser mining properties to iron blocks`.
@@ -39,14 +45,14 @@ Choose your lookup method strictly based on whether the code is local or an exte
 - Existing legacy annotations are not precedent for new code. Do not migrate unrelated existing code unless the task
   explicitly requests it.
 
-## Test Authoring
+## Testing
 
-- Do not add or expand automated tests unless the user explicitly requests them or a regression cannot be verified otherwise.
-  Prefer compilation and focused manual validation.
+- Do not add, modify, or run automated tests unless the user explicitly requests the action.
+- Leave manual verification of behavior and visual results to the user.
 
 ## Verification
 
-- Run focused checks that cover the changed behavior before broader validation.
+- Run applicable build and consistency checks, starting with checks focused on the change.
 - For Java source changes, run `./gradlew.bat compileJava --console=plain` on Windows.
 - When generated data or assets change, run `./gradlew.bat runData --console=plain` when applicable and inspect the
   generated diff.

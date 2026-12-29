@@ -90,8 +90,13 @@ tasks.withType(Jar).configureEach {
 // Mojang ships Java 25 to end users in 26.4.1, so mods should target Java 25.
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
+sourceSets {
+    gameTest
+}
+
 neoForge {
     version = project.neo_version
+    addModdingDependenciesTo sourceSets.gameTest
 
     // This line is optional. Access Transformers are automatically detected
     // accessTransformers = project.files('src/main/resources/META-INF/accesstransformer.cfg')
@@ -132,7 +137,7 @@ neoForge {
         gameTestServer {
             gameDirectory.set(runDir.dir("gameTestServer"))
             type = "gameTestServer"
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            programArguments.addAll '--tests', "${project.mod_id}:*"
         }
 
         data {
@@ -154,6 +159,7 @@ neoForge {
         // multi mod projects should define one per mod
         "${mod_id}" {
             sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gameTest)
         }
     }
 }
@@ -171,6 +177,10 @@ configurations {
 }
 
 dependencies {
+    implementation(sourceSets.gameTest.output)
+    gameTestCompileOnly(libs.anvilcraft) { transitive = false }
+    gameTestCompileOnly(libs.anvillibRegistrum)
+
     runtimeOnly(libs.anvillib)
     compileOnly(libs.anvillibConfig)
     compileOnly(libs.anvillibFont)
@@ -195,6 +205,10 @@ dependencies {
 
     implementation(libs.ldlib2) { transitive = false }
     compileOnly(libs.taffy)
+}
+
+tasks.named('jar', Jar) {
+    from(sourceSets.gameTest.output)
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
@@ -240,6 +254,10 @@ publishing {
 
 java {
     withSourcesJar()
+}
+
+tasks.named('sourcesJar', Jar) {
+    from(sourceSets.gameTest.allSource)
 }
 
 tasks.withType(JavaCompile).configureEach {
