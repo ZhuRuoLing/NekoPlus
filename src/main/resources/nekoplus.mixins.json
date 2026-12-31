@@ -22,7 +22,6 @@
     "anvilcraft.overclocking.SmartBlockPlacerBlockMixin"
   ],
   "client": [
-    "ageratum.GuideScreenMixin",
     "ageratum.MDNBTStructureComponentAccessor",
     "anvilcraft.LargeBlockPlacePreviewEventListenerMixin",
     "anvilcraft.ModelBlockSelectionMixin",
