@@ -1,8 +1,8 @@
 [versions]
 minecraft = "26.1.2"
-anvillib = "2.0.1+snapshot.772"
-anvilcraft = "1.6.1+build.3290"
-ageratum = "1.0.1+build.187"
+anvillib = "2.0.1+snapshot.828"
+anvilcraft = "1.6.1+build.3420"
+ageratum = "1.0.1+build.230"
 curios = "15.0.0-beta.2+26.1.2"
 jei = "29.43.0.106"
 jade = "26.1.11+neoforge"

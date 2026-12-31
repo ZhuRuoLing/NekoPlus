@@ -6,18 +6,26 @@ import com.lowdragmc.lowdraglib2.gui.ui.ModularUIWidget;
 import com.lowdragmc.lowdraglib2.gui.ui.UI;
 import com.lowdragmc.lowdraglib2.gui.ui.rendering.GUIContext;
 import dev.anvilcraft.resource.ageratum.client.feat.markdown.MDRenderContext;
-import net.minecraft.client.Minecraft;
+import dev.anvilcraft.resource.ageratum.client.feat.markdown.component.MDComponentHost;
+import dev.anvilcraft.resource.ageratum.client.feat.markdown.component.MDComponentHost.ScreenPoint;
+import dev.anvilcraft.resource.ageratum.client.feat.markdown.component.MDInteractiveComponent;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
+import net.minecraft.client.input.CharacterEvent;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.PreeditEvent;
 import org.joml.Matrix3x2fStack;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-public final class InteractiveContentWidget {
+@NullMarked
+public final class InteractiveContentWidget implements MDInteractiveComponent {
+    private final MDComponentHost host;
     private final ModularUI ui;
     private final ModularUIWidget widget;
-    private int layoutWidth;
-    private int layoutHeight;
+    private float measuredWidth;
+    private float measuredHeight;
     private int width;
     private int height;
     private float scale = 1;
@@ -25,50 +33,52 @@ public final class InteractiveContentWidget {
     private double lastMouseY = Double.NaN;
     private @Nullable MouseButtonEvent pressed;
 
-    InteractiveContentWidget(UI content) {
+    public InteractiveContentWidget(MDComponentHost host, UI content) {
+        this.host = host;
         this.ui = new ModularUI(content);
-        this.ui.setTickWhileRending(true);
+        this.ui.setTickWhileRending(false);
         this.ui.setAllowDebugMode(false);
         this.widget = ModularUIClientAccess.getWidget(this.ui);
     }
 
-    void layout(int availableWidth, int availableHeight) {
-        if (this.layoutWidth == availableWidth && this.layoutHeight == availableHeight) return;
-        this.ui.init(availableWidth, availableHeight);
-        this.layoutWidth = availableWidth;
-        this.layoutHeight = availableHeight;
-        float uiWidth = this.ui.getWidth();
-        float uiHeight = this.ui.getHeight();
-        this.scale = uiWidth > availableWidth ? availableWidth / uiWidth : 1;
-        this.width = Math.min(availableWidth, (int) Math.ceil(uiWidth * this.scale));
-        this.height = (int) Math.ceil(uiHeight * this.scale);
-
+    @Override
+    public void tick() {
+        this.ui.tick();
     }
 
-    public int width() {
+    @Override
+    public int getPreferredWidth(int availableWidth, int viewportHeight) {
+        this.ui.init(availableWidth, viewportHeight);
+        this.measuredWidth = this.ui.ui.rootElement.getSizeWidth();
+        this.measuredHeight = this.ui.ui.rootElement.getSizeHeight();
+        this.width = Math.min(availableWidth, (int) Math.ceil(this.measuredWidth));
         return this.width;
     }
 
-    public int height() {
+    @Override
+    public int getHeight(int availableWidth, int viewportHeight) {
+        this.scale = this.measuredWidth > availableWidth ? availableWidth / this.measuredWidth : 1;
+        this.height = (int) Math.ceil(this.measuredHeight * this.scale);
         return this.height;
     }
 
-    public void extractRenderState(MDRenderContext context) {
+    @Override
+    public void extractRenderState(GuiGraphicsExtractor graphics, int localMouseX, int localMouseY, float ignoredPartialTick) {
         if (this.width <= 0 || this.height <= 0) return;
-        GuiGraphicsExtractor graphics = context.graphics();
-        Minecraft minecraft = context.minecraft();
-        int mouseX = (int) minecraft.mouseHandler.getScaledXPos(minecraft.getWindow());
-        int mouseY = (int) minecraft.mouseHandler.getScaledYPos(minecraft.getWindow());
-        float partialTick = minecraft.getDeltaTracker().getGameTimeDeltaPartialTick(false);
+        MDRenderContext context = this.host.renderContext();
+        ScreenPoint point = this.host.toScreen(context.mouseX(), context.mouseY());
+        int mouseX = (int) Math.round(point.x());
+        int mouseY = (int) Math.round(point.y());
+        float partialTick = context.minecraft().getDeltaTracker().getGameTimeDeltaPartialTick(false);
         GUIContext clipContext = GUIContext.of(graphics, mouseX, mouseY, partialTick);
         clipContext.enableScissor(0, 0, this.width, this.height);
         try {
             ScreenRectangle clip = clipContext.peekScissor();
             if (clip != null && (clip.width() == 0 || clip.height() == 0)) {
-                this.updateHover(0, 0, mouseX, mouseY, false);
+                this.clearHover();
                 return;
             }
-            boolean hovered = this.contains(context.mouseX(), context.mouseY()) && graphics.containsPointInScissor(mouseX, mouseY);
+            boolean hovered = this.isMouseOver(context.mouseX(), context.mouseY()) && graphics.containsPointInScissor(mouseX, mouseY);
             Matrix3x2fStack pose = graphics.pose();
             pose.pushMatrix();
             try {
@@ -85,54 +95,86 @@ public final class InteractiveContentWidget {
             } finally {
                 pose.popMatrix();
             }
+            if (this.measuredWidth != this.ui.ui.rootElement.getSizeWidth()
+                || this.measuredHeight != this.ui.ui.rootElement.getSizeHeight()) {
+                this.host.invalidateLayout();
+            }
             this.dispatchMouseMove(mouseX, mouseY);
         } finally {
             clipContext.disableScissor();
         }
     }
 
-    public boolean mouseClicked(double x, double y, MouseButtonEvent event, boolean doubleClick) {
-        if (this.pressed != null) return false;
-        this.updateHover(x, y, event.x(), event.y(), true);
-        if (!this.widget.mouseClicked(event, doubleClick)) return false;
-        this.pressed = event;
-        return true;
+    @Override
+    public boolean isMouseOver(double x, double y) {
+        return x >= 0 && y >= 0 && x < this.width && y < this.height && this.host.isInsideViewport(x, y);
     }
 
-    public boolean mouseDragged(double x, double y, MouseButtonEvent event, double dragX, double dragY, boolean overContent) {
+    @Override
+    public void mouseMoved(double x, double y) {
+        this.updatePointer(x, y);
+    }
+
+    @Override
+    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        if (this.pressed != null || !this.isMouseOver(event.x(), event.y())) return false;
+        MouseButtonEvent screenEvent = this.screenEvent(event);
+        boolean consumed = this.widget.mouseClicked(screenEvent, doubleClick);
+        if (consumed) this.pressed = screenEvent;
+        if (!consumed && this.shouldTakeFocusAfterInteraction()) this.host.requestFocus();
+        return consumed;
+    }
+
+    @Override
+    public boolean shouldTakeFocusAfterInteraction() {
+        return this.ui.getFocusedElement() != null;
+    }
+
+    @Override
+    public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
         if (this.pressed == null || this.pressed.button() != event.button()) return false;
-        this.updateHover(x, y, event.x(), event.y(), overContent);
-        this.widget.mouseDragged(event, dragX, dragY);
+        MouseButtonEvent current = this.screenEvent(event);
+        ScreenPoint previous = this.host.toScreen(event.x() - dragX, event.y() - dragY);
+        this.widget.mouseDragged(current, current.x() - previous.x(), current.y() - previous.y());
         return true;
     }
 
-    public boolean mouseReleased(double x, double y, MouseButtonEvent event, boolean overContent) {
+    @Override
+    public boolean mouseReleased(MouseButtonEvent event) {
         if (this.pressed == null || this.pressed.button() != event.button()) return false;
         this.pressed = null;
-        this.updateHover(x, y, event.x(), event.y(), overContent);
-        this.widget.mouseReleased(event);
+        this.widget.mouseReleased(this.screenEvent(event));
         return true;
     }
 
-    public boolean mouseScrolled(double x, double y, double screenX, double screenY, double delta) {
-        if (!this.contains(x, y)) return false;
-        this.updateHover(x, y, screenX, screenY, true);
-        return this.widget.mouseScrolled(screenX, screenY, 0, delta);
+    @Override
+    public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
+        if (!this.isMouseOver(x, y)) return false;
+        ScreenPoint point = this.updatePointer(x, y);
+        return this.widget.mouseScrolled(point.x(), point.y(), scrollX, scrollY);
     }
 
-    private boolean contains(double x, double y) {
-        return x >= 0 && y >= 0 && x < this.width && y < this.height;
+    private MouseButtonEvent screenEvent(MouseButtonEvent event) {
+        ScreenPoint point = this.updatePointer(event.x(), event.y());
+        return new MouseButtonEvent(point.x(), point.y(), event.buttonInfo());
     }
 
-    private void updateHover(double x, double y, double screenX, double screenY, boolean overContent) {
-        if (overContent && this.contains(x, y)) {
+    private ScreenPoint updatePointer(double x, double y) {
+        ScreenPoint point = this.host.toScreen(x, y);
+        if (this.isMouseOver(x, y)) {
             this.ui.refreshHoveredElement(
                 (float) (x / this.scale + this.ui.getLeftPos()), (float) (y / this.scale + this.ui.getTopPos())
             );
         } else {
             this.ui.refreshHoveredElement(Float.MAX_VALUE, Float.MAX_VALUE);
         }
-        this.dispatchMouseMove(screenX, screenY);
+        this.dispatchMouseMove(point.x(), point.y());
+        return point;
+    }
+
+    private void clearHover() {
+        this.ui.refreshHoveredElement(Float.MAX_VALUE, Float.MAX_VALUE);
+        this.dispatchMouseMove(this.lastMouseX, this.lastMouseY);
     }
 
     private void dispatchMouseMove(double x, double y) {
@@ -143,25 +185,52 @@ public final class InteractiveContentWidget {
         }
     }
 
-    @Nullable ModularUIWidget keyboardListener() {
-        return this.ui.getFocusedElement() == null ? null : this.widget;
+    @Override
+    public void mouseCaptureLost() {
+        MouseButtonEvent event = this.pressed;
+        this.pressed = null;
+        this.clearHover();
+        if (event != null) this.widget.mouseReleased(event);
     }
 
-    void clearKeyboardFocus() {
-        this.ui.clearFocus();
+    @Override
+    public void setFocused(boolean focused) {
+        this.widget.setFocused(focused);
+        if (!focused) this.ui.clearFocus();
     }
 
-    void cancelInput() {
-        this.updateHover(0, 0, this.lastMouseX, this.lastMouseY, false);
-        if (this.pressed != null) {
-            this.widget.mouseReleased(this.pressed);
-            this.pressed = null;
+    @Override
+    public boolean isFocused() {
+        return this.widget.isFocused();
+    }
+
+    @Override
+    public boolean keyPressed(KeyEvent event) {
+        return this.widget.keyPressed(event);
+    }
+
+    @Override
+    public boolean keyReleased(KeyEvent event) {
+        return this.widget.keyReleased(event);
+    }
+
+    @Override
+    public boolean charTyped(CharacterEvent event) {
+        return this.widget.charTyped(event);
+    }
+
+    @Override
+    public boolean preeditUpdated(@Nullable PreeditEvent event) {
+        return this.widget.preeditUpdated(event);
+    }
+
+    @Override
+    public void removed() {
+        try {
+            this.mouseCaptureLost();
+            this.ui.clearFocus();
+        } finally {
+            this.ui.onRemoved();
         }
-        this.clearKeyboardFocus();
-    }
-
-    void remove() {
-        this.cancelInput();
-        this.ui.onRemoved();
     }
 }
