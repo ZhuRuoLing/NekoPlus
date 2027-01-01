@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "nekoplus:titanium_alloy_ingot"
+    },
+    "B": {
+      "item": "anvilcraft:charger"
+    },
+    "C": {
+      "item": "anvilcraft:discharger"
+    },
+    "D": {
+      "item": "anvilcraft:empty_supercapacitor"
+    },
+    "E": {
+      "item": "anvilcraft:menger_sponge"
+    }
+  },
+  "pattern": [
+    "ABA",
+    "DED",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nekoplus:battery"
+  }
+}

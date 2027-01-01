@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "nekoplus:enhancement_module_base"
+    },
+    "B": {
+      "item": "nekoplus:titanium_alloy_block"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "B B",
+    "BAB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nekoplus:titanium_crystal_module"
+  }
+}

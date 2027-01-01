@@ -1,0 +1,321 @@
+{
+  "type": "anvilcraft:multiblock_conversion",
+  "inputPattern": {
+    "grid": [
+      [
+        "000",
+        "0 0",
+        "000"
+      ],
+      [
+        "0 0",
+        " A ",
+        "0 0"
+      ],
+      [
+        "000",
+        "0 0",
+        "000"
+      ]
+    ],
+    "mapping": {
+      "0": {
+        "blocks": "anvilcraft:menger_sponge"
+      },
+      "A": {
+        "blocks": "nekoplus:battery"
+      }
+    }
+  },
+  "outputPattern": {
+    "grid": [
+      [
+        "0AB",
+        "CDE",
+        "FGH"
+      ],
+      [
+        "IJK",
+        "LMN",
+        "OPQ"
+      ],
+      [
+        "RST",
+        "UVW",
+        "XYZ"
+      ]
+    ],
+    "mapping": {
+      "0": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "bottom_wn"
+          }
+        ]
+      },
+      "A": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "bottom_n"
+          }
+        ]
+      },
+      "B": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "bottom_en"
+          }
+        ]
+      },
+      "C": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "bottom_w"
+          }
+        ]
+      },
+      "D": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "bottom_center"
+          }
+        ]
+      },
+      "E": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "bottom_e"
+          }
+        ]
+      },
+      "F": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "bottom_ws"
+          }
+        ]
+      },
+      "G": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "bottom_s"
+          }
+        ]
+      },
+      "H": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "bottom_es"
+          }
+        ]
+      },
+      "I": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "mid_wn"
+          }
+        ]
+      },
+      "J": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "mid_n"
+          }
+        ]
+      },
+      "K": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "mid_en"
+          }
+        ]
+      },
+      "L": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "mid_w"
+          }
+        ]
+      },
+      "M": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "mid_center"
+          }
+        ]
+      },
+      "N": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "mid_e"
+          }
+        ]
+      },
+      "O": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "mid_ws"
+          }
+        ]
+      },
+      "P": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "mid_s"
+          }
+        ]
+      },
+      "Q": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "mid_es"
+          }
+        ]
+      },
+      "R": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "top_wn"
+          }
+        ]
+      },
+      "S": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "top_n"
+          }
+        ]
+      },
+      "T": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "top_en"
+          }
+        ]
+      },
+      "U": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "top_w"
+          }
+        ]
+      },
+      "V": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "top_center"
+          }
+        ]
+      },
+      "W": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "top_e"
+          }
+        ]
+      },
+      "X": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "top_ws"
+          }
+        ]
+      },
+      "Y": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "top_s"
+          }
+        ]
+      },
+      "Z": {
+        "blocks": "nekoplus:huge_battery",
+        "properties": [
+          {
+            "discharging": "false",
+            "overload": "true",
+            "part": "top_es"
+          }
+        ]
+      }
+    }
+  }
+}

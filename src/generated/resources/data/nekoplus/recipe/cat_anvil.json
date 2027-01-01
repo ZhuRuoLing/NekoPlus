@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:yellow_dye"
+    },
+    "B": {
+      "item": "minecraft:anvil"
+    },
+    "C": {
+      "item": "minecraft:white_dye"
+    }
+  },
+  "pattern": [
+    "ACC",
+    "ABC",
+    "AAC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nekoplus:cat_anvil"
+  }
+}

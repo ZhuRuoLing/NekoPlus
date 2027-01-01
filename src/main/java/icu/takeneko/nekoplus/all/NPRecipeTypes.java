@@ -2,18 +2,18 @@ package icu.takeneko.nekoplus.all;
 
 import com.mojang.serialization.MapCodec;
 import icu.takeneko.nekoplus.NekoPlus;
-import icu.takeneko.nekoplus.foundation.recipes.RecipeSerializerImpl;
 import icu.takeneko.nekoplus.recipe.AirCondensingRecipe;
-import icu.takeneko.nekoplus.recipe.LaserEtchingRecipe;
+import icu.takeneko.nekoplus.recipe.ModularEnhancementSmithingRecipe;
+import icu.takeneko.nekoplus.recipe.ModuleAssembleRecipe;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-@SuppressWarnings({"unchecked", "rawtypes"})
 public class NPRecipeTypes {
     public static final DeferredRegister<RecipeType<?>> DR = DeferredRegister.create(BuiltInRegistries.RECIPE_TYPE, NekoPlus.MODID);
     public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZER_DR = DeferredRegister.create(BuiltInRegistries.RECIPE_SERIALIZER, NekoPlus.MODID);
@@ -25,11 +25,15 @@ public class NPRecipeTypes {
         AirCondensingRecipe.STREAM_CODEC
     );
 
-    public static final RecipeType<LaserEtchingRecipe> LASER_ETCHING = registerType("laser_etching");
-    public static final RecipeSerializer<LaserEtchingRecipe> LASER_ETCHING_SERIALIZER = registerSerializer(
-        "laser_etching",
-        LaserEtchingRecipe.MAP_CODEC,
-        LaserEtchingRecipe.STREAM_CODEC
+    public static final RecipeSerializer<ModularEnhancementSmithingRecipe> MODULAR_ENHANCEMENT_SERIALIZER = registerSerializer(
+        "smithing_modular_enhancement",
+        ModularEnhancementSmithingRecipe.MAP_CODEC,
+        ModularEnhancementSmithingRecipe.STREAM_CODEC
+    );
+
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ModuleAssembleRecipe>> MODULE_ASSEMBLE_SERIALIZER = RECIPE_SERIALIZER_DR.register(
+        ModuleAssembleRecipe.NAME.getPath(),
+        () -> ModuleAssembleRecipe.SERIALIZER
     );
 
     private static <T extends Recipe<?>> RecipeType<T> registerType(String name) {
@@ -38,8 +42,22 @@ public class NPRecipeTypes {
         return type;
     }
 
-    private static <T extends Recipe<?>> RecipeSerializer<T> registerSerializer(String name, MapCodec<T> codec, StreamCodec<RegistryFriendlyByteBuf, T> streamCodec) {
-        RecipeSerializer<T> serializer = new RecipeSerializerImpl(codec, streamCodec);
+    private static <T extends Recipe<?>> RecipeSerializer<T> registerSerializer(
+        String name,
+        MapCodec<T> codec,
+        StreamCodec<RegistryFriendlyByteBuf, T> streamCodec
+    ) {
+        RecipeSerializer<T> serializer = new RecipeSerializer<>() {
+            @Override
+            public MapCodec<T> codec() {
+                return codec;
+            }
+
+            @Override
+            public StreamCodec<RegistryFriendlyByteBuf, T> streamCodec() {
+                return streamCodec;
+            }
+        };
         RECIPE_SERIALIZER_DR.register(name, () -> serializer);
         return serializer;
     }

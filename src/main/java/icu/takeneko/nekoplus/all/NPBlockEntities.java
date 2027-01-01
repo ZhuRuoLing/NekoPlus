@@ -1,38 +1,53 @@
 package icu.takeneko.nekoplus.all;
 
 import dev.anvilcraft.lib.v2.registrum.util.entry.BlockEntityEntry;
-import dev.anvilcraft.lib.v2.registrum.util.entry.BlockEntry;
 import dev.dubhe.anvilcraft.client.renderer.blockentity.LaserBlockRenderer;
-import dev.dubhe.anvilcraft.init.block.ModBlocks;
 import icu.takeneko.nekoplus.NekoPlus;
-import icu.takeneko.nekoplus.block.NPHatchBlock;
-import icu.takeneko.nekoplus.block.tile.NPHatchBlockEntity;
+import icu.takeneko.nekoplus.block.tile.AnimatedItemDisplayTableBlockEntity;
+import icu.takeneko.nekoplus.block.tile.BatteryBlockEntity;
+import icu.takeneko.nekoplus.block.tile.BlastCrystalBlockEntity;
+import icu.takeneko.nekoplus.block.tile.GenericNetworkingPoleBlockEntity;
 import icu.takeneko.nekoplus.block.tile.HighEnergyLaserBlockEntity;
+import icu.takeneko.nekoplus.block.tile.HugeBatteryBlockEntity;
 import icu.takeneko.nekoplus.block.tile.ParticleStabilizerBlockEntity;
 import icu.takeneko.nekoplus.block.tile.ProgrammableLogicGateBlockEntity;
-import icu.takeneko.nekoplus.block.tile.StampingPlatformBlockEntity;
 import icu.takeneko.nekoplus.block.tile.StellarEngineBlockEntity;
 import icu.takeneko.nekoplus.block.tile.TardisBlockEntity;
-import icu.takeneko.nekoplus.foundation.block.tile.hatch.NPHatchTypes;
-import icu.takeneko.nekoplus.foundation.block.tile.hatch.HatchType;
-import net.neoforged.neoforge.energy.IEnergyStorage;
-import net.neoforged.neoforge.items.IItemHandler;
+import icu.takeneko.nekoplus.client.renderer.tesr.AnimatedItemDisplayTableRenderer;
+import icu.takeneko.nekoplus.client.renderer.tesr.StellarEngineRenderer;
+import icu.takeneko.nekoplus.client.renderer.tesr.TardisRenderer;
 
 public class NPBlockEntities {
-//    public static final BlockEntityEntry<AnvilonEmitterBlockEntity> ANVILION_EMITTER = NekoPlus.REGISTRUM
-//        .blockEntity("anvilon_emitter", AnvilonEmitterBlockEntity::new)
-//        .validBlock(NPBlocks.ANVILON_EMITTER_BLOCK::get)
-//        .renderer(() -> AnvilonEmitterBlockEntityRenderer::new)
-//        .register();
-
     public static final BlockEntityEntry<ParticleStabilizerBlockEntity> PARTICLE_STABILIZER = NekoPlus.REGISTRUM
         .blockEntity("particle_stabilizer", ParticleStabilizerBlockEntity::new)
         .validBlock(NPBlocks.PARTICLE_STABILIZER)
         .register();
 
+    public static final BlockEntityEntry<AnimatedItemDisplayTableBlockEntity> ANIMATED_ITEM_DISPLAY_TABLE = NekoPlus.REGISTRUM
+        .blockEntity("animated_item_display_table", AnimatedItemDisplayTableBlockEntity::new)
+        .validBlock(NPBlocks.ANIMATED_ITEM_DISPLAY_TABLE)
+        .renderer(() -> AnimatedItemDisplayTableRenderer::new)
+        .register();
+
+    public static final BlockEntityEntry<BatteryBlockEntity> BATTERY = NekoPlus.REGISTRUM
+        .blockEntity("battery", BatteryBlockEntity::new)
+        .validBlock(NPBlocks.BATTERY)
+        .register();
+
+    public static final BlockEntityEntry<HugeBatteryBlockEntity> HUGE_BATTERY = NekoPlus.REGISTRUM
+        .blockEntity("huge_battery", HugeBatteryBlockEntity::new)
+        .validBlock(NPBlocks.HUGE_BATTERY)
+        .register();
+
+    public static final BlockEntityEntry<GenericNetworkingPoleBlockEntity> GENERIC_NETWORKING_POLE = NekoPlus.REGISTRUM
+        .blockEntity("generic_networking_pole", GenericNetworkingPoleBlockEntity::new)
+        .validBlock(NPBlocks.GENERIC_NETWORKING_POLE)
+        .register();
+
     public static final BlockEntityEntry<StellarEngineBlockEntity> STELLAR_ENGINE = NekoPlus.REGISTRUM
         .blockEntity("stellar_engine", StellarEngineBlockEntity::new)
         .validBlock(NPBlocks.STELLAR_ENGINE)
+        .renderer(() -> StellarEngineRenderer::new)
         .register();
 
     public static final BlockEntityEntry<ProgrammableLogicGateBlockEntity> PROGRAMMABLE_LOGIC_GATE = NekoPlus.REGISTRUM
@@ -43,6 +58,7 @@ public class NPBlockEntities {
     public static final BlockEntityEntry<TardisBlockEntity> TARDIS = NekoPlus.REGISTRUM
         .blockEntity("tardis", TardisBlockEntity::new)
         .validBlock(NPBlocks.TARDIS)
+        .renderer(() -> TardisRenderer::new)
         .register();
 
     public static final BlockEntityEntry<HighEnergyLaserBlockEntity> HIGH_ENERGY_LASER = NekoPlus.REGISTRUM
@@ -51,31 +67,10 @@ public class NPBlockEntities {
         .renderer(() -> LaserBlockRenderer::new)
         .register();
 
-    public static final BlockEntityEntry<StampingPlatformBlockEntity> STAMPING_PLATFORM = NekoPlus.REGISTRUM
-        .blockEntity("stamping_platform", StampingPlatformBlockEntity::new)
-        .validBlock(ModBlocks.STAMPING_PLATFORM)
+    public static final BlockEntityEntry<BlastCrystalBlockEntity> BLAST_CRYSTAL = NekoPlus.REGISTRUM
+        .blockEntity("blast_crystal", BlastCrystalBlockEntity::new)
+        .validBlocks(NPBlocks.BLAST_CRYSTAL, NPBlocks.CRACKED_BLAST_CRYSTAL, NPBlocks.DAMAGED_BLAST_CRYSTAL)
         .register();
-
-    public static BlockEntityEntry<NPHatchBlockEntity<IItemHandler>> ITEM_INPUT_HATCH = hatch(NPHatchTypes.ITEM, true, NPBlocks.ITEM_INPUT_HATCH);
-
-    public static BlockEntityEntry<NPHatchBlockEntity<IItemHandler>> ITEM_OUTPUT_HATCH = hatch(NPHatchTypes.ITEM, false, NPBlocks.ITEM_OUTPUT_HATCH);
-
-    public static BlockEntityEntry<NPHatchBlockEntity<IEnergyStorage>> ENERGY_OUTPUT_HATCH = hatch(NPHatchTypes.ENERGY, false, NPBlocks.ENERGY_OUTPUT_HATCH);
-
-    public static <C> BlockEntityEntry<NPHatchBlockEntity<C>> hatch(
-        HatchType<C> type,
-        boolean isInput,
-        BlockEntry<NPHatchBlock> blockEntry
-    ) {
-        String id = type.getSerializedName() + (isInput ? "_input" : "_output") + "_hatch";
-        return NekoPlus.REGISTRUM
-            .<NPHatchBlockEntity<C>>blockEntity(
-                id,
-                (ty, pos, state) -> new NPHatchBlockEntity<>(ty, pos, state, type, isInput)
-            )
-            .validBlock(blockEntry)
-            .register();
-    }
 
     public static void setupRegistration() {
     }

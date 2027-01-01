@@ -8,19 +8,14 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-import java.util.concurrent.locks.ReentrantLock;
-
 public abstract class NPSynedBlockEntity
     extends BlockEntity
-    implements ISyncPersistRPCBlockEntity
-{
+    implements ISyncPersistRPCBlockEntity {
     public NPSynedBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState blockState) {
         super(type, pos, blockState);
     }
 
-    private final ReentrantLock lock = new ReentrantLock();
     private final FieldManagedStorage syncStorage = new FieldManagedStorage(this);
-
 
     @Override
     public IManagedStorage getSyncStorage() {

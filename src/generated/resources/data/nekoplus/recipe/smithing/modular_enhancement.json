@@ -1,0 +1,20 @@
+{
+  "type": "nekoplus:smithing_modular_enhancement",
+  "addition": {
+    "item": "nekoplus:advanced_processor"
+  },
+  "base": [
+    {
+      "tag": "c:tools"
+    },
+    {
+      "tag": "c:armors"
+    },
+    {
+      "item": "minecraft:elytra"
+    }
+  ],
+  "template": {
+    "item": "nekoplus:modular_enhancement_template"
+  }
+}

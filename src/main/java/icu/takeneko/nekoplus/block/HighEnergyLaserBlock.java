@@ -3,6 +3,7 @@ package icu.takeneko.nekoplus.block;
 import com.mojang.serialization.MapCodec;
 import dev.dubhe.anvilcraft.api.hammer.IHammerChangeable;
 import dev.dubhe.anvilcraft.api.power.IPowerComponent;
+import dev.dubhe.anvilcraft.api.power.PowerGrid;
 import icu.takeneko.nekoplus.all.NPBlockEntities;
 import icu.takeneko.nekoplus.block.tile.HighEnergyLaserBlockEntity;
 import icu.takeneko.nekoplus.foundation.block.NPTranslucentEntityBlock;
@@ -26,34 +27,33 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 @ExtensionMethod(VoxelShapeUtils.class)
 public class HighEnergyLaserBlock extends NPTranslucentEntityBlock implements IHammerChangeable {
-    public static final DirectionProperty FACING = BlockStateProperties.FACING;
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     public static final BooleanProperty OVERLOAD = IPowerComponent.OVERLOAD;
-
-    public static final VoxelShape UP_SHAPE = VoxelShapeUtils.combine(
-        Block.box(2, 0, 2, 14, 2, 14),
-        Block.box(5, 2, 5, 11, 14, 11),
-        Block.box(3, 2, 3, 13, 10, 13)
-    );
 
     public static final VoxelShape[] SHAPES = new VoxelShape[6];
 
     static {
+        VoxelShape upShape = VoxelShapeUtils.combine(
+            Block.box(2, 0, 2, 14, 2, 14),
+            Block.box(5, 2, 5, 11, 14, 11),
+            Block.box(3, 2, 3, 13, 10, 13)
+        );
+
         for (Direction value : Direction.values()) {
             if (value == Direction.UP) {
-                SHAPES[value.ordinal()] = UP_SHAPE;
+                SHAPES[value.ordinal()] = upShape;
                 continue;
             }
-            VoxelShape rotated = UP_SHAPE.rotate(value.getOpposite());
+            VoxelShape rotated = upShape.rotate(value.getOpposite());
             SHAPES[value.ordinal()] = rotated;
         }
     }
@@ -65,7 +65,7 @@ public class HighEnergyLaserBlock extends NPTranslucentEntityBlock implements IH
                 .any()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(POWERED, false)
-                .setValue(OVERLOAD, false)
+                .setValue(OVERLOAD, true)
         );
     }
 
@@ -81,10 +81,23 @@ public class HighEnergyLaserBlock extends NPTranslucentEntityBlock implements IH
     }
 
     @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston) {
+    protected void neighborChanged(
+        BlockState state,
+        Level level,
+        BlockPos pos,
+        Block neighborBlock,
+        BlockPos neighborPos,
+        boolean movedByPiston
+    ) {
         super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
+        if (level.isClientSide) return;
         boolean signal = level.hasNeighborSignal(pos);
+        if (signal == state.getValue(POWERED)) return;
         level.setBlockAndUpdate(pos, state.setValue(POWERED, signal));
+        if (!signal && level.getBlockEntity(pos) instanceof HighEnergyLaserBlockEntity laser) {
+            PowerGrid grid = laser.getGrid();
+            if (grid != null) grid.flush();
+        }
     }
 
     @Override
@@ -103,7 +116,7 @@ public class HighEnergyLaserBlock extends NPTranslucentEntityBlock implements IH
     }
 
     @Override
-    public boolean change(Player player, BlockPos blockPos, @NotNull Level level, ItemStack anvilHammer) {
+    public boolean change(Player player, BlockPos blockPos, Level level, ItemStack anvilHammer) {
         BlockState bs = level.getBlockState(blockPos);
         level.setBlockAndUpdate(blockPos, bs.cycle(FACING));
         return true;
@@ -115,7 +128,12 @@ public class HighEnergyLaserBlock extends NPTranslucentEntityBlock implements IH
     }
 
     @Override
-    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
+    @SuppressWarnings("unchecked")
+    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(
+        Level level,
+        BlockState state,
+        BlockEntityType<T> blockEntityType
+    ) {
         if (level instanceof ServerLevel) {
             return (BlockEntityTicker<T>) BlockEntityUtil.<HighEnergyLaserBlockEntity>createTicker();
         }

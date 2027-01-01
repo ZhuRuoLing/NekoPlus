@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "nekoplus:integrated_chip_circuit_board"
+    },
+    "B": {
+      "item": "minecraft:copper_ingot"
+    },
+    "C": {
+      "item": "anvilcraft:power_converter_small"
+    },
+    "D": {
+      "item": "anvilcraft:empty_capacitor"
+    }
+  },
+  "pattern": [
+    "DC ",
+    "BAB"
+  ],
+  "result": {
+    "count": 16,
+    "id": "nekoplus:enhancement_module_base"
+  }
+}
