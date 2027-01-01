@@ -139,6 +139,7 @@ public class FourDirectionBlockDisplayElement extends UIElement {
         managedDraw(guiContext);
     }
 
+    @OnlyIn(Dist.CLIENT)
     private void managedDraw(GUIContext guiContext) {
         Entity cameraEntity = guiContext.mc.getCameraEntity();
         if (cameraEntity == null) {
@@ -227,6 +228,7 @@ public class FourDirectionBlockDisplayElement extends UIElement {
         });
     }
 
+    @OnlyIn(Dist.CLIENT)
     private void renderIOState(
         PoseStack poseStack,
         boolean isOutput,
@@ -348,6 +350,7 @@ public class FourDirectionBlockDisplayElement extends UIElement {
         poseStack.popPose();
     }
 
+    @OnlyIn(Dist.CLIENT)
     public static void renderRing(
         GuiGraphics guiGraphics,
         float centerX,

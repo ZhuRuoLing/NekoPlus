@@ -68,13 +68,14 @@ public class LaserEmitPacketMixin implements LaserRendererInternals.PacketAccess
         method = "handleOnClient",
         at = @At(
             value = "INVOKE",
-            target = "Ldev/dubhe/anvilcraft/block/entity/BaseLaserBlockEntity;clientUpdate(Lnet/minecraft/core/BlockPos;I)V"
+            target = "Ldev/dubhe/anvilcraft/block/entity/BaseLaserBlockEntity;clientUpdateComponents(IZ)V",
+            shift = At.Shift.AFTER
         )
     )
     private void handleClientUpdate(
         Player player,
         CallbackInfo ci,
-        @Local BaseLaserBlockEntity be
+        @Local(ordinal = 0) BaseLaserBlockEntity be
     ) {
         be.setOrCreateComponent(
             NPLaserComponents.PURE_HIGH_ENERGY,

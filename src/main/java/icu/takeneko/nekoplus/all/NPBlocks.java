@@ -39,7 +39,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.ColorRGBA;
@@ -696,10 +695,6 @@ public class NPBlocks {
         DataGenContext<Item, T> ctx,
         RegistrumItemModelProvider prov
     ) {
-    }
-
-    public static ResourceLocation recipeLocation(String path) {
-        return NekoPlus.location(path);
     }
 
     public static void setupRegistration() {

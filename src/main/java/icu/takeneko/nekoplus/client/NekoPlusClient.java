@@ -35,6 +35,7 @@ public class NekoPlusClient {
 
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         NPHammerTooltipProviders.setupRegistration();
+        NPMolangValues.register();
 
         CubeSelection.enableNamespace(NekoPlus.MODID);
         CubeSelection.registerOutlineExclusion(
@@ -50,7 +51,6 @@ public class NekoPlusClient {
                 NPBlockEntities.HIGH_ENERGY_LASER.get(),
                 new LaserRenderer()
             );
-            NPMolangValues.register();
         });
     }
 

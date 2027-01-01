@@ -1431,16 +1431,16 @@
 			"bones": {
 				"ring_0": {
 					"rotation": [
-						"-math.mod(nekoplus_globals.anim_time * 135 * -prop.rotating.speed, 360)",
+						"-math.mod(nekoplus_globals.anim_time * 135 * -stellar_engine.rotating_speed, 360)",
 						0,
-						"math.mod(nekoplus_globals.anim_time * 90 * -prop.rotating.speed, 360)"
+						"math.mod(nekoplus_globals.anim_time * 90 * -stellar_engine.rotating_speed, 360)"
 					]
 				},
 				"ring_1": {
 					"rotation": [
 						0,
 						0,
-						"math.mod(nekoplus_globals.anim_time * 90 * -prop.rotating.speed, 360)"
+						"math.mod(nekoplus_globals.anim_time * 90 * -stellar_engine.rotating_speed, 360)"
 					]
 				},
 				"sun": {

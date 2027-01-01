@@ -15,7 +15,6 @@ import icu.takeneko.nekoplus.all.NPStructurePieces;
 import icu.takeneko.nekoplus.all.NPStructureTypes;
 import icu.takeneko.nekoplus.config.NPConfig;
 import icu.takeneko.nekoplus.data.NPDataGen;
-import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -55,9 +54,5 @@ public class NekoPlus {
 
     public static ResourceLocation location(String path) {
         return ResourceLocation.fromNamespaceAndPath(MODID, path);
-    }
-
-    public static ModelResourceLocation modelLocation(String path) {
-        return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath(MODID, path));
     }
 }
