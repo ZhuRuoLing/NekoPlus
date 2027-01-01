@@ -30,31 +30,52 @@ import icu.takeneko.nekoplus.util.NPUIUtils;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2f;
+import org.jspecify.annotations.Nullable;
 
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Objects;
 
 public class ProgrammableLogicGateUI extends NPUI<ProgrammableLogicGateBlockEntity> {
-    private static final EnumMap<FourDirectionBlockDisplayElement.ColorDirection, WindowPosition> WINDOW_POSITION_CACHE = new EnumMap<>(FourDirectionBlockDisplayElement.ColorDirection.class);
+    private static final EnumMap<FourDirectionBlockDisplayElement.ColorDirection, WindowPosition> WINDOW_POSITION_CACHE =
+        new EnumMap<>(FourDirectionBlockDisplayElement.ColorDirection.class);
     private final ResizeAwareUIElement[] windows = new ResizeAwareUIElement[4];
-
 
     public ProgrammableLogicGateUI(ProgrammableLogicGateBlockEntity blockEntity) {
         super(blockEntity, Component.translatable("block.nekoplus.programmable_logic_gate"));
-        BlockState state = blockEntity.getBlockState();
-        Direction direction = state.getValue(ProgrammableLogicGateBlock.FACING);
-        int yRot = (((int) direction.toYRot() + 180) % 360) - (direction.getAxis() == Direction.Axis.X ? -180 : 0);
-        ResizeAwareUIElement redWindow = createPinWindow(blockEntity.getPinR(), "ui.programmable_logic_gate.red", FourDirectionBlockDisplayElement.ColorDirection.RED.color(), FourDirectionBlockDisplayElement.ColorDirection.RED);
-        ResizeAwareUIElement greenWindow = createPinWindow(blockEntity.getPinG(), "ui.programmable_logic_gate.green", FourDirectionBlockDisplayElement.ColorDirection.GREEN.color(), FourDirectionBlockDisplayElement.ColorDirection.GREEN);
-        ResizeAwareUIElement blueWindow = createPinWindow(blockEntity.getPinB(), "ui.programmable_logic_gate.blue", FourDirectionBlockDisplayElement.ColorDirection.BLUE.color(), FourDirectionBlockDisplayElement.ColorDirection.BLUE);
-        ResizeAwareUIElement whiteWindow = createPinWindow(blockEntity.getPinW(), "ui.programmable_logic_gate.white", FourDirectionBlockDisplayElement.ColorDirection.WHITE.color(), FourDirectionBlockDisplayElement.ColorDirection.WHITE);
+        addTitle();
+        ResizeAwareUIElement redWindow = createPinWindow(
+            blockEntity.getPinR(),
+            "ui.programmable_logic_gate.red",
+            FourDirectionBlockDisplayElement.ColorDirection.RED.color(),
+            FourDirectionBlockDisplayElement.ColorDirection.RED
+        );
+        ResizeAwareUIElement greenWindow = createPinWindow(
+            blockEntity.getPinG(),
+            "ui.programmable_logic_gate.green",
+            FourDirectionBlockDisplayElement.ColorDirection.GREEN.color(),
+            FourDirectionBlockDisplayElement.ColorDirection.GREEN
+        );
+        ResizeAwareUIElement blueWindow = createPinWindow(
+            blockEntity.getPinB(),
+            "ui.programmable_logic_gate.blue",
+            FourDirectionBlockDisplayElement.ColorDirection.BLUE.color(),
+            FourDirectionBlockDisplayElement.ColorDirection.BLUE
+        );
+        ResizeAwareUIElement whiteWindow = createPinWindow(
+            blockEntity.getPinW(),
+            "ui.programmable_logic_gate.white",
+            FourDirectionBlockDisplayElement.ColorDirection.WHITE.color(),
+            FourDirectionBlockDisplayElement.ColorDirection.WHITE
+        );
         windows[0] = redWindow;
         windows[1] = greenWindow;
         windows[2] = blueWindow;
         windows[3] = whiteWindow;
+        BlockState state = blockEntity.getBlockState();
+        Direction direction = state.getValue(ProgrammableLogicGateBlock.FACING);
+        int yRot = (((int) direction.toYRot() + 180) % 360) - (direction.getAxis() == Direction.Axis.X ? -180 : 0);
         addChildren(
             new FourDirectionBlockDisplayElement()
                 .block(state, blockEntity)
@@ -72,26 +93,38 @@ public class ProgrammableLogicGateUI extends NPUI<ProgrammableLogicGateBlockEnti
                     FourDirectionBlockDisplayElement.ColorDirection.WHITE,
                     DataBindingBuilder.enumValS2C(PinMode.class, blockEntity.getPinW()::getMode).build()
                 )
-                .setOnClickListener(FourDirectionBlockDisplayElement.ColorDirection.RED, () -> {
-                    redWindow.setDisplay(TaffyDisplay.DEFAULT);
-                    NPUIUtils.forceRelayout(this);
-                    saveWindowPosition(FourDirectionBlockDisplayElement.ColorDirection.RED, redWindow, true);
-                })
-                .setOnClickListener(FourDirectionBlockDisplayElement.ColorDirection.GREEN, () -> {
-                    greenWindow.setDisplay(TaffyDisplay.DEFAULT);
-                    NPUIUtils.forceRelayout(this);
-                    saveWindowPosition(FourDirectionBlockDisplayElement.ColorDirection.GREEN, greenWindow, true);
-                })
-                .setOnClickListener(FourDirectionBlockDisplayElement.ColorDirection.BLUE, () -> {
-                    blueWindow.setDisplay(TaffyDisplay.DEFAULT);
-                    NPUIUtils.forceRelayout(this);
-                    saveWindowPosition(FourDirectionBlockDisplayElement.ColorDirection.BLUE, blueWindow, true);
-                })
-                .setOnClickListener(FourDirectionBlockDisplayElement.ColorDirection.WHITE, () -> {
-                    whiteWindow.setDisplay(TaffyDisplay.DEFAULT);
-                    NPUIUtils.forceRelayout(this);
-                    saveWindowPosition(FourDirectionBlockDisplayElement.ColorDirection.WHITE, whiteWindow, true);
-                }),
+                .setOnClickListener(
+                    FourDirectionBlockDisplayElement.ColorDirection.RED,
+                    () -> {
+                        redWindow.setDisplay(TaffyDisplay.DEFAULT);
+                        NPUIUtils.forceRelayout(this);
+                        saveWindowPosition(FourDirectionBlockDisplayElement.ColorDirection.RED, redWindow, true);
+                    }
+                )
+                .setOnClickListener(
+                    FourDirectionBlockDisplayElement.ColorDirection.GREEN,
+                    () -> {
+                        greenWindow.setDisplay(TaffyDisplay.DEFAULT);
+                        NPUIUtils.forceRelayout(this);
+                        saveWindowPosition(FourDirectionBlockDisplayElement.ColorDirection.GREEN, greenWindow, true);
+                    }
+                )
+                .setOnClickListener(
+                    FourDirectionBlockDisplayElement.ColorDirection.BLUE,
+                    () -> {
+                        blueWindow.setDisplay(TaffyDisplay.DEFAULT);
+                        NPUIUtils.forceRelayout(this);
+                        saveWindowPosition(FourDirectionBlockDisplayElement.ColorDirection.BLUE, blueWindow, true);
+                    }
+                )
+                .setOnClickListener(
+                    FourDirectionBlockDisplayElement.ColorDirection.WHITE,
+                    () -> {
+                        whiteWindow.setDisplay(TaffyDisplay.DEFAULT);
+                        NPUIUtils.forceRelayout(this);
+                        saveWindowPosition(FourDirectionBlockDisplayElement.ColorDirection.WHITE, whiteWindow, true);
+                    }
+                ),
             new TextElement()
                 .setText(Component.translatable("container.inventory"))
                 .textStyle(ts -> ts.adaptiveHeight(true)),
@@ -106,9 +139,14 @@ public class ProgrammableLogicGateUI extends NPUI<ProgrammableLogicGateBlockEnti
         NPUIUtils.drawResizeIcon(guiContext, 4, windows);
     }
 
-    private ResizeAwareUIElement createPinWindow(PinState state, String name, int color, FourDirectionBlockDisplayElement.ColorDirection direction) {
+    private ResizeAwareUIElement createPinWindow(
+        PinState state,
+        String name,
+        int color,
+        FourDirectionBlockDisplayElement.ColorDirection direction
+    ) {
         ResizeAwareUIElement background = new ResizeAwareUIElement();
-        background.style(s -> s.backgroundTexture(new ColorRectTexture(color | 0xff000000)));
+        background.style(s -> s.backgroundTexture(new ColorRectTexture(color | 0xFF000000)));
         background.layout(l -> l
             .positionType(TaffyPosition.ABSOLUTE)
             .display(TaffyDisplay.NONE)
@@ -118,8 +156,8 @@ public class ProgrammableLogicGateUI extends NPUI<ProgrammableLogicGateBlockEnti
             .top(6)
             .paddingAll(2)
             .minWidth(140)
+            .minHeight(76)
         );
-        // restore cached position/size/display
         WindowPosition cached = WINDOW_POSITION_CACHE.get(direction);
         if (cached != null && cacheValid(cached)) {
             background.layout(l -> l
@@ -176,7 +214,7 @@ public class ProgrammableLogicGateUI extends NPUI<ProgrammableLogicGateBlockEnti
                 .textStyle(textStyle -> textStyle.textWrap(TextWrap.HOVER_ROLL)
                     .adaptiveHeight(true)
                     .textShadow(false)
-                    .textColor(0x403e53)
+                    .textColor(0xFF403E53)
                 ),
             new Button()
                 .noText()
@@ -191,7 +229,7 @@ public class ProgrammableLogicGateUI extends NPUI<ProgrammableLogicGateBlockEnti
         );
         root.addChildren(titleBar);
         TextArea codeEditor = new TextArea();
-        codeEditor.contentView.style(s -> s.background(IGuiTexture.EMPTY));
+        NPGuiResources.setupLogicGateEditor(codeEditor);
         IBinding<String> expressionBinding = DataBindingBuilder
             .create(state::getPinExpression, state::setPinExpression)
             .syncType(String.class)
@@ -208,50 +246,30 @@ public class ProgrammableLogicGateUI extends NPUI<ProgrammableLogicGateBlockEnti
                 if (Objects.equals(current, value)) {
                     return this;
                 }
-                String[] lines;
-                if (value == null || value.isEmpty()) {
-                    lines = new String[]{""};
-                    codeEditor.setValue(lines, false);
-                } else {
-                    lines = value.split("\n", -1);
-                    codeEditor.setValue(lines, false);
+                if (codeEditor.isFocused()) {
+                    return this;
                 }
-                List<Component> validationResult = PinState.validate(lines);
-                codeEditor.style(s -> {
-                    if (validationResult == null) {
-                        s.tooltips();
-                    } else {
-                        s.tooltips(validationResult.toArray(new Component[0]));
-                    }
-                });
+                String[] lines = splitExpression(value);
+                codeEditor.setValue(lines, false);
+                updateExpressionValidation(codeEditor, lines);
                 return this;
             }
         });
         codeEditor.addSyncValue(expressionBinding.getSyncValue());
         codeEditor.registerValueListener(arr -> {
             expressionBinding.getSyncValue().setValue(String.join("\n", arr));
-            List<Component> validationResult = PinState.validate(arr);
-            codeEditor.style(s -> {
-                if (validationResult == null) {
-                    s.tooltips(Tooltips.empty());
-                } else {
-                    s.tooltips(validationResult.toArray(new Component[0]));
-                }
-            });
+            updateExpressionValidation(codeEditor, arr);
         });
-        UIElement expression = horizontalLayout(
+        UIElement expression = row(
             new TextElement().setText(Component.translatable("ui.programmable_logic_gate.expression")),
-            codeEditor
-                .textAreaStyle(ts -> ts.focusOverlay(IGuiTexture.EMPTY))
-                .layout(l ->
-                    l.alignSelf(AlignItems.END)
-                        .height(20)
-                        .minHeight(20)
-                        .flexGrow(1)
-                        .heightPercent(100)
-                        .paddingVertical(2)
-                        .justifySelf(AlignItems.END)
-                ).style(s -> s.background(NPGuiResources.TEXT_AREA_BACKGROUND))
+            codeEditor.layout(l ->
+                l.alignSelf(AlignItems.END)
+                    .height(20)
+                    .minHeight(20)
+                    .flexGrow(1)
+                    .heightPercent(100)
+                    .justifySelf(AlignItems.END)
+            )
         ).layout(l ->
             l.alignItems(AlignItems.CENTER)
                 .justifyContent(AlignContent.SPACE_BETWEEN)
@@ -263,7 +281,7 @@ public class ProgrammableLogicGateUI extends NPUI<ProgrammableLogicGateBlockEnti
         Selector<PinMode> pinModeSelector = new Selector<>();
         pinModeSelector.buttonIcon.style(s -> s.background(NPGuiResources.DOWN_ARROW));
         pinModeSelector.bind(DataBindingBuilder.enumVal(PinMode.class, state::getMode, state::setMode).build());
-        UIElement pinMode = horizontalLayout(
+        UIElement pinMode = row(
             new TextElement()
                 .setText(Component.translatable("ui.programmable_logic_gate.pin_mode")),
             pinModeSelector
@@ -287,6 +305,24 @@ public class ProgrammableLogicGateUI extends NPUI<ProgrammableLogicGateBlockEnti
         return background;
     }
 
+    private static String[] splitExpression(@Nullable String value) {
+        if (value == null || value.isEmpty()) {
+            return new String[]{""};
+        }
+        return value.split("\n", -1);
+    }
+
+    private static void updateExpressionValidation(TextArea codeEditor, String[] lines) {
+        List<Component> validationResult = PinState.validate(lines);
+        codeEditor.style(s -> {
+            if (validationResult == null) {
+                s.tooltips(Tooltips.empty());
+            } else {
+                s.tooltips(validationResult.toArray(new Component[0]));
+            }
+        });
+    }
+
     private static boolean cacheValid(WindowPosition cached) {
         return cached.x != 0
             && cached.y != 0
@@ -300,7 +336,9 @@ public class ProgrammableLogicGateUI extends NPUI<ProgrammableLogicGateBlockEnti
 
     private void updatePositionWithClosed(FourDirectionBlockDisplayElement.ColorDirection direction) {
         WindowPosition windowPosition = WINDOW_POSITION_CACHE.get(direction);
-        if (windowPosition == null || !cacheValid(windowPosition)) return;
+        if (windowPosition == null || !cacheValid(windowPosition)) {
+            return;
+        }
         WINDOW_POSITION_CACHE.put(
             direction,
             new WindowPosition(
@@ -313,7 +351,11 @@ public class ProgrammableLogicGateUI extends NPUI<ProgrammableLogicGateBlockEnti
         );
     }
 
-    private void saveWindowPosition(FourDirectionBlockDisplayElement.ColorDirection direction, UIElement background, boolean displayed) {
+    private void saveWindowPosition(
+        FourDirectionBlockDisplayElement.ColorDirection direction,
+        UIElement background,
+        boolean displayed
+    ) {
         WindowPosition value = new WindowPosition(
             (int) background.getLayoutX(),
             (int) background.getLayoutY(),

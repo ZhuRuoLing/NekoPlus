@@ -1,8 +1,11 @@
 package icu.takeneko.nekoplus.block.tile;
 
+import dev.dubhe.anvilcraft.api.laser.LaserComponentMap;
 import dev.dubhe.anvilcraft.api.power.PowerGrid;
 import dev.dubhe.anvilcraft.block.entity.BaseLaserBlockEntity;
+import icu.takeneko.nekoplus.all.NPLaserComponents;
 import icu.takeneko.nekoplus.block.HighEnergyLaserBlock;
+import icu.takeneko.nekoplus.content.tile.laser.PureHighEnergyLaserComponent;
 import icu.takeneko.nekoplus.foundation.Tickable;
 import icu.takeneko.nekoplus.foundation.block.tile.NPPowerConsumer;
 import icu.takeneko.nekoplus.internal.LaserRendererInternals;
@@ -13,9 +16,11 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class HighEnergyLaserBlockEntity extends BaseLaserBlockEntity implements NPPowerConsumer, Tickable {
+    public static final int HIGH_ENERGY_LASER_COLOR = 0xff8000ff;
+
     @Nullable
     @Getter
     @Setter
@@ -26,18 +31,22 @@ public class HighEnergyLaserBlockEntity extends BaseLaserBlockEntity implements 
     }
 
     @Override
+    protected void configureLaserComponents(LaserComponentMap components) {
+        super.configureLaserComponents(components);
+        components.put(NPLaserComponents.PURE_HIGH_ENERGY, PureHighEnergyLaserComponent.PURE);
+    }
+
+    @Override
     public void tick() {
-        tick(level);
+        if (level != null) {
+            tick(level);
+        }
     }
 
     @Override
     public void tick(Level level) {
         this.resetState();
         flushState();
-        if (level.hasNeighborSignal(getBlockPos()) == !getPoweredState()) {
-            setPoweredState(!level.hasNeighborSignal(getBlockPos()), 2);
-        }
-        ((LaserRendererInternals.Extension) this).setPureHELaserSourceDirect(true);
         if (isSwitchedOn()) {
             emitLaser(getFacing());
         } else {
@@ -47,10 +56,8 @@ public class HighEnergyLaserBlockEntity extends BaseLaserBlockEntity implements 
             ((LaserRendererInternals.Extension) this).onTurnOff();
             updateIrradiateBlockPos(null);
         }
-
         super.tick(level);
     }
-
 
     @Override
     public @Nullable Level getCurrentLevel() {
@@ -74,12 +81,14 @@ public class HighEnergyLaserBlockEntity extends BaseLaserBlockEntity implements 
 
     @Override
     public int getInputPower() {
-        return 1024;
+        return getPoweredState() ? 0 : 1024;
     }
 
     @Override
     public void setOverload(boolean value) {
-        level.setBlockAndUpdate(getBlockPos(), getBlockState().setValue(HighEnergyLaserBlock.OVERLOAD, value));
+        if (level != null) {
+            level.setBlockAndUpdate(getBlockPos(), getBlockState().setValue(HighEnergyLaserBlock.OVERLOAD, value));
+        }
     }
 
     @Override
@@ -87,17 +96,7 @@ public class HighEnergyLaserBlockEntity extends BaseLaserBlockEntity implements 
         return getBlockState().getValue(HighEnergyLaserBlock.OVERLOAD);
     }
 
-    public void setPoweredState(boolean value, int flags) {
-        level.setBlock(
-            getPos(),
-            getBlockState().setValue(
-                HighEnergyLaserBlock.POWERED,
-                value
-            ),
-            flags
-        );
-    }
-
+    @Override
     public void onIrradiated(BaseLaserBlockEntity baseLaserBlockEntity) {
     }
 
@@ -109,5 +108,7 @@ public class HighEnergyLaserBlockEntity extends BaseLaserBlockEntity implements 
         return !getPoweredState() && !isOverload();
     }
 
-
+    public int getLaserColor() {
+        return HIGH_ENERGY_LASER_COLOR;
+    }
 }

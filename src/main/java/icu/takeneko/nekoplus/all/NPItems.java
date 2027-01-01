@@ -1,28 +1,48 @@
 package icu.takeneko.nekoplus.all;
 
+import dev.anvilcraft.lib.v2.recipe.InWorldRecipe;
+import dev.anvilcraft.lib.v2.recipe.builder.InWorldRecipeBuilder;
+import dev.anvilcraft.lib.v2.registrum.providers.DataGenContext;
+import dev.anvilcraft.lib.v2.registrum.providers.RegistrumItemModelProvider;
 import dev.anvilcraft.lib.v2.registrum.providers.RegistrumRecipeProvider;
+import dev.anvilcraft.lib.v2.registrum.util.DataIngredient;
 import dev.anvilcraft.lib.v2.registrum.util.entry.ItemEntry;
+import dev.dubhe.anvilcraft.init.block.ModBlocks;
 import dev.dubhe.anvilcraft.init.item.ModItemTags;
 import dev.dubhe.anvilcraft.init.item.ModItems;
+import dev.dubhe.anvilcraft.init.recipe.ModRecipeTriggers;
 import dev.dubhe.anvilcraft.recipe.ChargerChargingRecipe;
 import dev.dubhe.anvilcraft.recipe.anvil.wrap.FastCookingRecipe;
 import dev.dubhe.anvilcraft.recipe.anvil.wrap.StampingRecipe;
 import dev.dubhe.anvilcraft.recipe.anvil.wrap.SuperHeatingRecipe;
+import dev.dubhe.anvilcraft.recipe.anvil.wrap.TimeWarpRecipe;
 import icu.takeneko.nekoplus.NekoPlus;
+import icu.takeneko.nekoplus.foundation.item.module.impl.AntiGravityModule;
+import icu.takeneko.nekoplus.foundation.item.module.impl.ExoskeletalLegFrameModule;
+import icu.takeneko.nekoplus.foundation.item.module.impl.HologramProjectorModule;
+import icu.takeneko.nekoplus.foundation.item.module.impl.MechanicalHeartModule;
+import icu.takeneko.nekoplus.foundation.item.module.impl.PortableBatteryModule;
+import icu.takeneko.nekoplus.foundation.item.module.impl.TitaniumCrystalModule;
+import icu.takeneko.nekoplus.internal.StampingPlatformsInternals;
+import icu.takeneko.nekoplus.item.EnhancementModuleItem;
+import icu.takeneko.nekoplus.item.ModularSmithingTemplateItem;
 import icu.takeneko.nekoplus.recipe.AirCondensingRecipe;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementRequirements;
+import net.minecraft.advancements.AdvancementRewards;
+import net.minecraft.advancements.critereon.RecipeUnlockedTrigger;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 import java.util.List;
 
@@ -31,18 +51,7 @@ public class NPItems {
         NekoPlus.REGISTRUM.defaultCreativeTab(NPCreativeTabs.TAB.getKey());
     }
 
-//    public static final ItemEntry<Item> STRONG_MAGNET = NekoPlus.REGISTRUM
-//        .item("strong_magnet", Item::new)
-//        .recipe((c, p) ->
-//            ChargerChargingRecipe.builder()
-//                .requires(ModItems.EARTH_CORE_SHARD)
-//                .result(c.get())
-//                .power(-64)
-//                .time(20 * 2)
-//                .save(p, p.safeId(NekoPlus.location(c.getName() + "_charging")))
-//        )
-//        .register();
-
+    // Metals And Ores
 
     public static final ItemEntry<Item> TITANIUM_ALLOY_INGOT = NekoPlus.REGISTRUM
         .item("titanium_alloy_ingot", Item::new)
@@ -63,31 +72,74 @@ public class NPItems {
         )
         .register();
 
-//    public static final ItemEntry<Item> SILICON_INGOT = NekoPlus.REGISTRUM
-//        .item("silicon_ingot", Item::new)
-//        .tag(NPTags.Items.SILICON)
-//        .recipe((c, p) -> {
-//            p.storage(c, RecipeCategory.MISC, NPBlocks.SILICON_BLOCK);
-//
-//            SuperHeatingRecipe.builder()
-//                .requires(Items.QUARTZ, 4)
-//                .result(c.get().getDefaultInstance().copyWithCount(1))
-//                .save(p, NekoPlus.location("super_heating/silicon_ingot_from_quartz"));
-//
-//            SuperHeatingRecipe.builder()
-//                .requires(Items.GLASS, 48)
-//                .requires(NPItems.STABILIZE_POWDER, 1)
-//                .result(c.get().getDefaultInstance().copyWithCount(1))
-//                .save(p, NekoPlus.location("super_heating/silicon_ingot_from_glass"));
-//        })
-//        .register();
-//
-//    public static final ItemEntry<Item> SILICON_WAFER = NekoPlus.REGISTRUM
-//        .item("silicon_wafer", Item::new)
-//        .register();
+    public static final ItemEntry<Item> RAW_NICKEL = NekoPlus.REGISTRUM
+        .item("raw_nickel", Item::new)
+        .tag(Tags.Items.RAW_MATERIALS, NPTags.Items.RAW_MATERIALS_NICKEL)
+        .recipe((c, p) -> {
+            p.storage(c, RecipeCategory.BUILDING_BLOCKS, NPBlocks.RAW_NICKEL_BLOCK);
+            TimeWarpRecipe.builder()
+                .requires(NPTags.Items.STORAGE_BLOCKS_NICKEL)
+                .result(c.get(), 3)
+                .save(p, NekoPlus.location("time_warp/raw_nickel"));
+        })
+        .register();
+
+    public static final ItemEntry<Item> NICKEL_INGOT = NekoPlus.REGISTRUM
+        .item("nickel_ingot", Item::new)
+        .tag(Tags.Items.INGOTS, NPTags.Items.INGOTS_NICKEL)
+        .recipe((c, p) -> {
+            p.storage(c, RecipeCategory.BUILDING_BLOCKS, NPBlocks.NICKEL_BLOCK);
+            p.smeltingAndBlasting(
+                DataIngredient.items(RAW_NICKEL.get()),
+                RecipeCategory.MISC,
+                c,
+                0.7F
+            );
+            p.smeltingAndBlasting(
+                DataIngredient.items(NPBlocks.DEEPSLATE_NICKEL_ORE.get()),
+                RecipeCategory.MISC,
+                c,
+                0.7F
+            );
+            SuperHeatingRecipe.builder()
+                .requires(NPTags.Items.RAW_MATERIALS_NICKEL, 8)
+                .requires(ModItems.EARTH_CORE_SHARD)
+                .result(c.get(), 24)
+                .save(p, NekoPlus.location("super_heating/raw/nickel_ingot"));
+        })
+        .register();
+
+    public static final ItemEntry<Item> NICKEL_NUGGET = NekoPlus.REGISTRUM
+        .item("nickel_nugget", Item::new)
+        .tag(Tags.Items.NUGGETS, NPTags.Items.NUGGETS_NICKEL)
+        .recipe((c, p) ->
+            p.storage(c, RecipeCategory.MISC, NICKEL_INGOT)
+        )
+        .register();
+
+    public static final ItemEntry<Item> OLIVINE = NekoPlus.REGISTRUM
+        .item("olivine", Item::new)
+        .tag(Tags.Items.GEMS, NPTags.Items.GEMS_OLIVINE)
+        .register();
+
+    // Crafting Materials
 
     public static final ItemEntry<Item> ADVANCED_PROCESSOR = NekoPlus.REGISTRUM
         .item("advanced_processor", Item::new)
+        .recipe((ctx, prov) -> {
+            ResourceLocation recipeId = ctx.getId().withPrefix("laser_etching/");
+            InWorldRecipe recipe = InWorldRecipeBuilder.compatible(ModRecipeTriggers.ON_ANVIL_FALL_ON.get())
+                .icon(new ItemStack(ctx.get()))
+                .hasItemIngredient(input -> input.of(ModItems.PROCESSOR).count(1).offset(0, -0.125, 0).range(0.75, 0.25, 0.75))
+                .hasBlock(block -> block.of(ModBlocks.STAMPING_PLATFORM.get()).below(1).with(StampingPlatformsInternals.LASER_TARGETED, true))
+                .spawnItem(0, -1, 0, new ItemStack(ctx.get()))
+                .build();
+            Advancement.Builder advancement = prov.advancement()
+                .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(recipeId))
+                .rewards(AdvancementRewards.Builder.recipe(recipeId))
+                .requirements(AdvancementRequirements.Strategy.OR);
+            prov.accept(recipeId, recipe, advancement.build(ctx.getId().withPrefix("recipes/laser_etching/")));
+        })
         .register();
 
     public static final ItemEntry<Item> INTEGRATED_CHIP_CIRCUIT_BOARD = NekoPlus.REGISTRUM
@@ -100,14 +152,170 @@ public class NPItems {
                 .define('A', NPTags.Items.SILVER_PLATE)
                 .define('B', ModItems.CIRCUIT_BOARD)
                 .define('C', ADVANCED_PROCESSOR)
-                .define('D', ModItems.HARDEND_RESIN)
+                .define('D', ModItems.HARDENED_RESIN)
                 .unlockedBy("has_silver_plate", RegistrumRecipeProvider.has(NPTags.Items.SILVER_PLATE))
-                .unlockedBy("has_" + p.safeName(ModItems.CIRCUIT_BOARD), RegistrumRecipeProvider.has(ModItems.CIRCUIT_BOARD))
-                .unlockedBy("has_" + ADVANCED_PROCESSOR.getRegisteredName(), RegistrumRecipeProvider.has(ADVANCED_PROCESSOR))
-                .unlockedBy("has_" + ModItems.HARDEND_RESIN.getRegisteredName(), RegistrumRecipeProvider.has(ModItems.HARDEND_RESIN))
+                .unlockedBy(
+                    "has_" + p.safeName(ModItems.CIRCUIT_BOARD),
+                    RegistrumRecipeProvider.has(ModItems.CIRCUIT_BOARD)
+                )
+                .unlockedBy(
+                    "has_" + ADVANCED_PROCESSOR.getRegisteredName(),
+                    RegistrumRecipeProvider.has(ADVANCED_PROCESSOR)
+                )
+                .unlockedBy(
+                    "has_" + ModItems.HARDENED_RESIN.getRegisteredName(),
+                    RegistrumRecipeProvider.has(ModItems.HARDENED_RESIN)
+                )
                 .save(p);
         })
         .register();
+
+    // Modular Enhancement Materials
+
+    public static final ItemEntry<ModularSmithingTemplateItem> MODULAR_ENHANCEMENT_TEMPLATE = NekoPlus.REGISTRUM
+        .item("modular_enhancement_template", ModularSmithingTemplateItem::new)
+        .tag(ModItemTags.TEMPLATES)
+        .register();
+
+    public static final ItemEntry<Item> ENHANCEMENT_MODULE_BASE = NekoPlus.REGISTRUM
+        .item("enhancement_module_base", Item::new)
+        .recipe((ctx, prov) -> {
+            ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ctx.get(), 16)
+                .pattern("DC ")
+                .pattern("BAB")
+                .define('A', INTEGRATED_CHIP_CIRCUIT_BOARD)
+                .define('B', Items.COPPER_INGOT)
+                .define('C', ModBlocks.POWER_CONVERTER_SMALL)
+                .define('D', ModItems.CAPACITOR_EMPTY)
+                .unlockedBy(
+                    "has_" + INTEGRATED_CHIP_CIRCUIT_BOARD.getRegisteredName(),
+                    RegistrumRecipeProvider.has(INTEGRATED_CHIP_CIRCUIT_BOARD)
+                )
+                .unlockedBy(
+                    "has_" + prov.safeName(Items.COPPER_INGOT),
+                    RegistrumRecipeProvider.has(Items.COPPER_INGOT)
+                )
+                .unlockedBy(
+                    "has_" + ModBlocks.POWER_CONVERTER_SMALL.getRegisteredName(),
+                    RegistrumRecipeProvider.has(ModBlocks.POWER_CONVERTER_SMALL)
+                )
+                .unlockedBy(
+                    "has_" + ModItems.CAPACITOR_EMPTY.getRegisteredName(),
+                    RegistrumRecipeProvider.has(ModItems.CAPACITOR_EMPTY)
+                )
+                .save(prov);
+        })
+        .register();
+
+    // Modular Enhancement Modules
+
+    public static final ItemEntry<EnhancementModuleItem<AntiGravityModule>> ANTI_GRAVITY_MODULE = NekoPlus.REGISTRUM
+        .item("anti_gravity_module", p -> new EnhancementModuleItem<>(p, AntiGravityModule.TYPE))
+        .register();
+
+    public static final ItemEntry<EnhancementModuleItem<TitaniumCrystalModule>> TITANIUM_CRYSTAL_MODULE = NekoPlus.REGISTRUM
+        .item("titanium_crystal_module", p -> new EnhancementModuleItem<>(p, TitaniumCrystalModule.TYPE))
+        .recipe((ctx, prov) -> {
+            ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ctx.get(), 1)
+                .pattern("BBB")
+                .pattern("B B")
+                .pattern("BAB")
+                .define('A', ENHANCEMENT_MODULE_BASE)
+                .define('B', NPBlocks.TITANIUM_ALLOY_BLOCK)
+                .unlockedBy(
+                    "has_" + ENHANCEMENT_MODULE_BASE.getRegisteredName(),
+                    RegistrumRecipeProvider.has(ENHANCEMENT_MODULE_BASE)
+                )
+                .unlockedBy(
+                    "has_" + NPBlocks.TITANIUM_ALLOY_BLOCK.getRegisteredName(),
+                    RegistrumRecipeProvider.has(NPBlocks.TITANIUM_ALLOY_BLOCK)
+                )
+                .save(prov);
+        })
+        .register();
+
+    public static final DeferredItem<EnhancementModuleItem<HologramProjectorModule>> HOLOGRAM_PROJECTOR_MODULE =
+        DeferredItem.createItem(NekoPlus.location("hologram_projector_module"));
+
+    public static final ItemEntry<EnhancementModuleItem<MechanicalHeartModule>> MECHANICAL_HEART_MODULE = NekoPlus.REGISTRUM
+        .item("mechanical_heart_module", p -> new EnhancementModuleItem<>(p, MechanicalHeartModule.TYPE))
+        .recipe((ctx, prov) -> {
+            ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ctx.get(), 1)
+                .pattern("BCB")
+                .pattern("DED")
+                .pattern("BAB")
+                .define('A', ENHANCEMENT_MODULE_BASE)
+                .define('B', ModBlocks.MAGNETO_ELECTRIC_CORE_BLOCK)
+                .define('C', ModBlocks.MAGNETIC_CHUTE)
+                .define('D', ModItems.CAPACITOR)
+                .define('E', ModBlocks.FLUID_TANK)
+                .unlockedBy(
+                    "has_" + ENHANCEMENT_MODULE_BASE.getRegisteredName(),
+                    RegistrumRecipeProvider.has(ENHANCEMENT_MODULE_BASE)
+                )
+                .unlockedBy(
+                    "has_" + ModBlocks.MAGNETO_ELECTRIC_CORE_BLOCK.getRegisteredName(),
+                    RegistrumRecipeProvider.has(ModBlocks.MAGNETO_ELECTRIC_CORE_BLOCK)
+                )
+                .unlockedBy(
+                    "has_" + ModBlocks.MAGNETIC_CHUTE.getRegisteredName(),
+                    RegistrumRecipeProvider.has(ModBlocks.MAGNETIC_CHUTE)
+                )
+                .unlockedBy(
+                    "has_" + ModItems.CAPACITOR.getRegisteredName(),
+                    RegistrumRecipeProvider.has(ModItems.CAPACITOR)
+                )
+                .unlockedBy(
+                    "has_" + ModBlocks.FLUID_TANK.getRegisteredName(),
+                    RegistrumRecipeProvider.has(ModBlocks.FLUID_TANK)
+                )
+                .save(prov);
+        })
+        .register();
+
+    public static final ItemEntry<EnhancementModuleItem<ExoskeletalLegFrameModule>> EXOSKELETAL_LEG_FRAME_MODULE = NekoPlus.REGISTRUM
+        .item("exoskeletal_leg_frame_module", p -> new EnhancementModuleItem<>(p, ExoskeletalLegFrameModule.TYPE))
+        .recipe((ctx, prov) -> {
+            ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ctx.get(), 1)
+                .pattern("DCD")
+                .pattern("EBE")
+                .pattern("FAF")
+                .define('A', ENHANCEMENT_MODULE_BASE)
+                .define('B', NPItems.STABILIZE_POWDER)
+                .define('C', NPBlocks.ROYAL_STEEL_CASING)
+                .define('D', Items.STICKY_PISTON)
+                .define('E', Items.BLUE_ICE)
+                .define('F', ModBlocks.CUT_HEAVY_IRON_SLAB)
+                .unlockedBy(
+                    "has_" + ENHANCEMENT_MODULE_BASE.getRegisteredName(),
+                    RegistrumRecipeProvider.has(ENHANCEMENT_MODULE_BASE)
+                )
+                .unlockedBy(
+                    "has_" + NPItems.STABILIZE_POWDER.getRegisteredName(),
+                    RegistrumRecipeProvider.has(NPItems.STABILIZE_POWDER)
+                )
+                .unlockedBy(
+                    "has_" + NPBlocks.ROYAL_STEEL_CASING.getRegisteredName(),
+                    RegistrumRecipeProvider.has(NPBlocks.ROYAL_STEEL_CASING)
+                )
+                .unlockedBy(
+                    "has_" + prov.safeId(Items.STICKY_PISTON).getPath(),
+                    RegistrumRecipeProvider.has(Items.STICKY_PISTON)
+                )
+                .unlockedBy(
+                    "has_" + prov.safeId(Items.BLUE_ICE).getPath(),
+                    RegistrumRecipeProvider.has(Items.BLUE_ICE)
+                )
+                .unlockedBy(
+                    "has_" + ModBlocks.CUT_HEAVY_IRON_SLAB.getRegisteredName(),
+                    RegistrumRecipeProvider.has(ModBlocks.CUT_HEAVY_IRON_SLAB)
+                )
+                .save(prov);
+        })
+        .register();
+
+    public static final DeferredItem<EnhancementModuleItem<PortableBatteryModule>> PORTABLE_BATTERY_MODULE =
+        DeferredItem.createItem(NekoPlus.location("portable_battery_module"));
 
     public static final ItemEntry<Item> DRY_ICE = NekoPlus.REGISTRUM
         .item("dry_ice", Item::new)
@@ -116,7 +324,7 @@ public class NPItems {
 
     public static final ItemEntry<Item> SULFUR = NekoPlus.REGISTRUM
         .item("sulfur", Item::new)
-        .tag(Tags.Items.DUSTS, NPTags.Items.SULFUR)
+        .tag(Tags.Items.DUSTS, NPTags.Items.SULFUR_DUSTS, NPTags.Items.SULFUR)
         .recipe((ctx, prov) -> {
             AirCondensingRecipe.builder()
                 .dimension(prov.resolve(BuiltinDimensionTypes.NETHER))
@@ -124,9 +332,11 @@ public class NPItems {
                 .probability(ConstantValue.exactly(0.3f))
                 .ticks(10)
                 .build()
-                .save(NekoPlus.location("air_condensing/nether"), prov);
+                .save(prov, NekoPlus.location("air_condensing/nether"));
         })
         .register();
+
+    // More Crafting Materials
 
     public static final ItemEntry<Item> CHARGED_LEVITATION_POWDER = NekoPlus.REGISTRUM
         .item("charged_levitation_powder", Item::new)
@@ -145,7 +355,7 @@ public class NPItems {
         .tag(Tags.Items.DUSTS)
         .recipe((c, p) -> {
             SuperHeatingRecipe.builder()
-                .requires(NPTags.Items.SULFUR, 8)
+                .requires(NPTags.Items.SULFUR_DUSTS, 8)
                 .requires(Items.LAPIS_LAZULI, 2)
                 .requires(Items.REDSTONE, 3)
                 .requires(NPItems.CHARGED_LEVITATION_POWDER, 5)
@@ -165,7 +375,10 @@ public class NPItems {
                 .define('C', ModItems.SILVER_NUGGET)
                 .unlockedBy("has_" + DRY_ICE.getRegisteredName(), RegistrumRecipeProvider.has(DRY_ICE))
                 .unlockedBy("has_" + prov.safeName(Items.GLASS_BOTTLE), RegistrumRecipeProvider.has(Items.GLASS_BOTTLE))
-                .unlockedBy("has_" + ModItems.SILVER_NUGGET.getRegisteredName(), RegistrumRecipeProvider.has(ModItems.SILVER_NUGGET))
+                .unlockedBy(
+                    "has_" + ModItems.SILVER_NUGGET.getRegisteredName(),
+                    RegistrumRecipeProvider.has(ModItems.SILVER_NUGGET)
+                )
                 .save(prov);
         })
         .register();
@@ -174,7 +387,7 @@ public class NPItems {
         .item("nanofiltration_membrane", Item::new)
         .recipe((c, p) -> {
             StampingRecipe.builder()
-                .requires(ModItems.HARDEND_RESIN, 4)
+                .requires(ModItems.HARDENED_RESIN, 4)
                 .result(c.get())
                 .save(p, p.safeId(NekoPlus.location(c.getName() + "_stamping")));
         })
@@ -182,8 +395,7 @@ public class NPItems {
 
     public static final ItemEntry<Item> AIR_FILTER = NekoPlus.REGISTRUM
         .item("air_filter", Item::new)
-        .model((ctx, prov) -> {
-        })
+        .model(NPItems::noItemModel)
         .recipe((c, p) -> {
             ShapedRecipeBuilder.shaped(RecipeCategory.MISC, c.get())
                 .pattern(" A ")
@@ -191,27 +403,54 @@ public class NPItems {
                 .pattern(" A ")
                 .define('A', NPItems.TITANIUM_ALLOY_NUGGET)
                 .define('B', NANOFILTRATION_MEMBRANE)
-                .unlockedBy("has_" + p.safeName(NANOFILTRATION_MEMBRANE), RegistrumRecipeProvider.has(NANOFILTRATION_MEMBRANE))
-                .unlockedBy("has_" + p.safeName(TITANIUM_ALLOY_NUGGET), RegistrumRecipeProvider.has(TITANIUM_ALLOY_NUGGET))
+                .unlockedBy(
+                    "has_" + p.safeName(NANOFILTRATION_MEMBRANE),
+                    RegistrumRecipeProvider.has(NANOFILTRATION_MEMBRANE)
+                )
+                .unlockedBy(
+                    "has_" + p.safeName(TITANIUM_ALLOY_NUGGET),
+                    RegistrumRecipeProvider.has(TITANIUM_ALLOY_NUGGET)
+                )
                 .save(p);
         })
         .register();
 
     public static final ItemEntry<Item> CRYOCOOLER = NekoPlus.REGISTRUM
         .item("cryocooler", Item::new)
-        .model((ctx, prov) -> {
-        })
-        .recipe((c, p) -> {
-            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, c.get())
-                .pattern("CDC")
-                .pattern("ABA")
-                .pattern(" C ")
-                .define('A', Tags.Items.STORAGE_BLOCKS_COPPER)
-                .define('B', Blocks.BLUE_ICE)
-                .define('C', ModItemTags.GEMS_SAPPHIRE)
-                .define('D', ModItems.CIRCUIT_BOARD)
-                .unlockedBy("has_gem_sapphire", RegistrumRecipeProvider.has(ModItemTags.GEMS_SAPPHIRE))
-                .save(p);
+        .model(NPItems::noItemModel)
+        .recipe((c, p) -> ShapedRecipeBuilder.shaped(RecipeCategory.MISC, c.get())
+            .pattern("CDC")
+            .pattern("ABA")
+            .pattern(" C ")
+            .define('A', Tags.Items.STORAGE_BLOCKS_COPPER)
+            .define('B', Blocks.BLUE_ICE)
+            .define('C', ModItemTags.GEMS_SAPPHIRE)
+            .define('D', ModItems.CIRCUIT_BOARD)
+            .unlockedBy("has_gem_sapphire", RegistrumRecipeProvider.has(ModItemTags.GEMS_SAPPHIRE))
+            .save(p))
+        .register();
+
+    // Foods
+
+    public static final ItemEntry<Item> DIRT_BALL = NekoPlus.REGISTRUM
+        .item("dirt_ball", Item::new)
+        .tag(NPTags.Items.CHROME_BALLS)
+        .properties(p -> p.food(
+            new FoodProperties.Builder()
+                .alwaysEdible()
+                .nutrition(5)
+                .saturationModifier(5)
+                .build()
+        ))
+        .recipe((ctx, prov) -> {
+            FastCookingRecipe.builder()
+                .requires(Items.DIRT, 16)
+                .requires(Items.RED_DYE, 1)
+                .requires(Items.ORANGE_DYE, 1)
+                .requires(Items.GREEN_DYE, 1)
+                .requires(Items.BLUE_DYE, 1)
+                .result(ctx.get(), 16)
+                .save(prov, NekoPlus.location(ctx.getName()));
         })
         .register();
 
@@ -220,14 +459,11 @@ public class NPItems {
         .properties(p -> p.food(
             new FoodProperties.Builder()
                 .alwaysEdible()
-                .fast()
                 .nutrition(2)
                 .saturationModifier(2)
-                .effect(() -> new MobEffectInstance(MobEffects.SATURATION, 20), 1f)
                 .build()
         ))
-        .model((ctx, prov) -> {
-        })
+        .model(NPItems::noItemModel)
         .recipe((ctx, prov) -> {
             FastCookingRecipe.builder()
                 .requires(ModItems.RESIN, 2)
@@ -237,6 +473,12 @@ public class NPItems {
                 .save(prov, NekoPlus.location(ctx.getName()));
         })
         .register();
+
+    private static <T extends Item> void noItemModel(
+        DataGenContext<Item, T> ctx,
+        RegistrumItemModelProvider prov
+    ) {
+    }
 
     public static void setupRegistration() {
     }

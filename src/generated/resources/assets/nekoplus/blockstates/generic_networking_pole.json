@@ -1,0 +1,54 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "anvilcraft:block/transmission_pole_base"
+      },
+      "when": {
+        "half": "bottom"
+      }
+    },
+    {
+      "apply": {
+        "model": "nekoplus:block/generic_networking_pole_bottom"
+      },
+      "when": {
+        "half": "bottom",
+        "overload": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "nekoplus:block/generic_networking_pole_bottom_overload"
+      },
+      "when": {
+        "half": "bottom",
+        "overload": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "anvilcraft:block/transmission_pole_mid"
+      },
+      "when": {
+        "half": "mid"
+      }
+    },
+    {
+      "apply": {
+        "model": "anvilcraft:block/transmission_pole_top"
+      },
+      "when": {
+        "half": "top"
+      }
+    },
+    {
+      "apply": {
+        "model": "nekoplus:block/generic_networking_pole_top"
+      },
+      "when": {
+        "half": "top"
+      }
+    }
+  ]
+}

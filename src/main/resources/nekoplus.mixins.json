@@ -4,13 +4,32 @@
   "package": "icu.takeneko.nekoplus.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "anvilcraft.ChargerBlockEntityMixin",
-    "anvilcraft.ChargerBlockMixin",
-    "anvilcraft.PowerGridMixin",
+    "anvilcraft.BuildingRodServiceMixin",
+    "anvilcraft.HeatableBlockEntityMixin",
+    "anvilcraft.HeatableBlockMixin",
     "anvilcraft.ServerBlockEntityEventListenerMixin",
-    "anvilcraft.StampingPlatformMixin"
+    "anvilcraft.StampingPlatformBlockEntityMixin",
+    "anvilcraft.StampingPlatformMixin",
+    "anvilcraft.laser.BaseLaserBlockEntityMixin",
+    "anvilcraft.laser.LaserDamageBehaviorMixin",
+    "anvilcraft.laser.LaserEmitPacketMixin",
+    "anvilcraft.laser.LaserParticleBehaviorMixin",
+    "anvilcraft.overclocking.ChargerBlockEntityMixin",
+    "anvilcraft.overclocking.ChargerBlockMixin",
+    "anvilcraft.overclocking.PowerGridMixin",
+    "anvilcraft.overclocking.SmartBlockPlacerBlockEntityMixin",
+    "anvilcraft.overclocking.SmartBlockPlacerBlockMixin"
   ],
   "client": [
+    "ageratum.MDNBTStructureComponentAccessor",
+    "anvilcraft.LargeBlockPlacePreviewEventListenerMixin",
+    "anvilcraft.ModelBlockSelectionMixin",
+    "anvilcraft.ModelSelectionBakeryMixin",
+    "anvilcraft.RenderEventListenerMixin",
+    "anvilcraft.laser.LaserCompilerMixin",
+    "ldlib2.LDFontManagerMixin",
+    "minecraft.LevelRendererMixin",
+    "minecraft.MinecraftMixin"
   ],
   "injectors": {
     "defaultRequire": 1

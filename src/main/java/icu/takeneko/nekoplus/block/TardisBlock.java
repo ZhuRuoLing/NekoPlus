@@ -2,12 +2,12 @@ package icu.takeneko.nekoplus.block;
 
 import icu.takeneko.nekoplus.all.NPBlockEntities;
 import icu.takeneko.nekoplus.all.NPBlockStateProperties;
-import icu.takeneko.nekoplus.block.tile.TardisBlockEntity;
 import icu.takeneko.nekoplus.block.property.Part3;
+import icu.takeneko.nekoplus.block.tile.TardisBlockEntity;
 import icu.takeneko.nekoplus.foundation.block.NPSimpleMultiPartBlock;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -21,15 +21,14 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.BlockHitResult;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class TardisBlock extends NPSimpleMultiPartBlock<Part3> implements EntityBlock {
     public static final EnumProperty<Part3> PART = NPBlockStateProperties.PART_3;
-    public static final DirectionProperty FACING = BlockStateProperties.FACING;
+    public static final EnumProperty<Direction> FACING = BlockStateProperties.FACING;
 
     public TardisBlock(Properties properties) {
         super(properties);
@@ -61,7 +60,7 @@ public class TardisBlock extends NPSimpleMultiPartBlock<Part3> implements Entity
     public boolean hasEnoughSpace(BlockPos pos, LevelReader level) {
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
-                if (!level.getBlockState(pos.offset(dx, 0, dz)).isAir()) {
+                if (!level.getBlockState(pos.offset(dx, 0, dz)).canBeReplaced()) {
                     return false;
                 }
             }
@@ -71,11 +70,12 @@ public class TardisBlock extends NPSimpleMultiPartBlock<Part3> implements Entity
             && level.getBlockState(pos.above(2)).canBeReplaced();
     }
 
-    @Nullable
     @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
+    public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         if (!hasEnoughSpace(context.getClickedPos(), context.getLevel())) return null;
-        return super.getPlacementState(context).setValue(FACING, context.getHorizontalDirection().getOpposite());
+        BlockState state = super.getPlacementState(context);
+        if (state == null) return null;
+        return state.setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
 
     @Override
@@ -92,20 +92,25 @@ public class TardisBlock extends NPSimpleMultiPartBlock<Part3> implements Entity
     }
 
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (level instanceof ClientLevel) {
+    protected InteractionResult useWithoutItem(
+        BlockState state,
+        Level level,
+        BlockPos pos,
+        Player player,
+        BlockHitResult hitResult
+    ) {
+        if (level instanceof ServerLevel) {
             Part3 part = state.getValue(PART);
-            pos = switch (part) {
+            BlockPos basePos = switch (part) {
                 case TOP -> pos.below(2);
                 case MIDDLE -> pos.below(1);
                 case BOTTOM -> pos;
             };
-            if (level.getBlockEntity(pos) instanceof TardisBlockEntity tardis) {
+            if (level.getBlockEntity(basePos) instanceof TardisBlockEntity tardis) {
                 tardis.onClick();
-                return InteractionResult.sidedSuccess(level.isClientSide);
+                return InteractionResult.CONSUME;
             }
         }
-
         return InteractionResult.SUCCESS;
     }
 }

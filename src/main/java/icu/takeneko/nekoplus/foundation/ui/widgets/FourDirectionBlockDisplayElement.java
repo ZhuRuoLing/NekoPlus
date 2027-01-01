@@ -18,12 +18,13 @@ import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.math.Axis;
+import dev.anvilcraft.lib.v2.util.MathUtil;
 import dev.dubhe.anvilcraft.client.init.ModShaders;
 import dev.dubhe.anvilcraft.client.support.RenderSupport;
-import dev.anvilcraft.lib.v2.util.MathUtil;
 import dev.dubhe.anvilcraft.util.VertexConsumerWithPose;
 import icu.takeneko.nekoplus.content.tile.logic.fpg.PinMode;
 import icu.takeneko.nekoplus.util.ClientSupport;
+import lombok.Getter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.GameRenderer;
@@ -39,6 +40,8 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
@@ -48,9 +51,9 @@ import net.minecraft.world.level.material.FluidState;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.client.model.data.ModelData;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Vector2f;
+import org.jspecify.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.EnumMap;
@@ -59,9 +62,12 @@ import java.util.Optional;
 
 public class FourDirectionBlockDisplayElement extends UIElement {
 
+    @Getter
     private final EnumMap<ColorDirection, DirectionEntry> entries = new EnumMap<>(ColorDirection.class);
+    @Getter
     private BlockState blockState = Blocks.FURNACE.defaultBlockState();
-    private BlockEntity blockEntity = null;
+    @Getter
+    private @Nullable BlockEntity blockEntity = null;
     private float yRot0;
 
     private static final RandomSource RANDOM = RandomSource.createNewThreadLocalInstance();
@@ -84,17 +90,20 @@ public class FourDirectionBlockDisplayElement extends UIElement {
         float height = getContentHeight();
         float horizontalCenter = x + width / 2;
         float verticalCenter = y + height / 2;
-        if (uiEvent.button != GLFW.GLFW_MOUSE_BUTTON_LEFT) return;
+        if (uiEvent.button != GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+            return;
+        }
         Vector2f position = new Vector2f(uiEvent.x, uiEvent.y);
         Optional<DirectionEntry> optional = entries.values().stream()
-            .filter(it -> position.distance(it.position.x + horizontalCenter, it.position.y + verticalCenter) <= 10).findFirst();
+            .filter(it -> position.distance(it.position.x + horizontalCenter, it.position.y + verticalCenter) <= 10)
+            .findFirst();
         optional.ifPresent(entry -> {
             entry.callback.run();
             UISoundUtils.playButtonClickSound();
         });
     }
 
-    public FourDirectionBlockDisplayElement block(BlockState blockState, BlockEntity blockEntity) {
+    public FourDirectionBlockDisplayElement block(BlockState blockState, @Nullable BlockEntity blockEntity) {
         this.blockState = blockState;
         this.blockEntity = blockEntity;
         return this;
@@ -115,7 +124,7 @@ public class FourDirectionBlockDisplayElement extends UIElement {
         return this;
     }
 
-    private void updateYRot(float clientRotation) {
+    public void updateYRot(float clientRotation) {
         for (ColorDirection value : ColorDirection.values()) {
             float calculated = value.defaultYRot() + yRot0 + clientRotation;
             entries.get(value).rotationY = calculated;
@@ -131,14 +140,18 @@ public class FourDirectionBlockDisplayElement extends UIElement {
     }
 
     private void managedDraw(GUIContext guiContext) {
+        Entity cameraEntity = guiContext.mc.getCameraEntity();
+        if (cameraEntity == null) {
+            return;
+        }
         float x = getPositionX();
         float y = getPositionY();
         float width = getContentWidth();
         float height = getContentHeight();
         float horizontalCenter = x + width / 2;
         float verticalCenter = y + height / 2;
-        float yRot = guiContext.mc.cameraEntity.getYRot();
-        float xRot = Mth.clamp(guiContext.mc.cameraEntity.getXRot(), 38, 90);
+        float yRot = cameraEntity.getYRot();
+        float xRot = Mth.clamp(cameraEntity.getXRot(), 38, 90);
 
         updateYRot(yRot);
 
@@ -159,11 +172,12 @@ public class FourDirectionBlockDisplayElement extends UIElement {
             guiContext.graphics,
             horizontalCenter,
             verticalCenter,
-            0xffededed,
+            0xFFEDEDED,
             32.25f,
             33f
         );
 
+        BlockPos renderPos = blockEntity != null ? blockEntity.getBlockPos() : BlockPos.ZERO;
         renderRotatedBlock(
             guiContext.pose.pose,
             blockState,
@@ -174,7 +188,7 @@ public class FourDirectionBlockDisplayElement extends UIElement {
             xRot,
             yRot,
             6 / 16f,
-            blockEntity.getBlockPos(),
+            renderPos,
             guiContext.mc
         );
 
@@ -186,12 +200,14 @@ public class FourDirectionBlockDisplayElement extends UIElement {
 
         for (ColorDirection value : ColorDirection.values()) {
             DirectionEntry entry = entries.get(value);
-            if (entry.ioState.mode == PinMode.DISABLE) continue;
-            boolean isOutput = entry.ioState.mode == PinMode.OUTPUT;
+            if (entry.ioState.getMode() == PinMode.DISABLE) {
+                continue;
+            }
+            boolean isOutput = entry.ioState.getMode() == PinMode.OUTPUT;
             poseStack.pushPose();
             poseStack.mulPose(Axis.ZP.rotationDegrees(-entry.rotationY));
             poseStack.translate(0, 33f, 0);
-            renderIOState(poseStack, isOutput, value.color() | 0xff000000);
+            renderIOState(poseStack, isOutput, value.color() | 0xFF000000);
             poseStack.popPose();
         }
 
@@ -204,7 +220,7 @@ public class FourDirectionBlockDisplayElement extends UIElement {
                 guiContext.graphics,
                 rX,
                 rY,
-                colorDirection.color() | 0xff000000,
+                colorDirection.color() | 0xFF000000,
                 -1.25f,
                 7
             );
@@ -223,21 +239,14 @@ public class FourDirectionBlockDisplayElement extends UIElement {
             DefaultVertexFormat.POSITION_COLOR
         );
         if (isOutput) {
-            bufferBuilder.addVertex(matrix4f, 0, 2.5f, 10)
-                .setColor(color);
-            bufferBuilder.addVertex(matrix4f, 2.5f, -2.5f, 10)
-                .setColor(color);
-            bufferBuilder.addVertex(matrix4f, -2.5f, -2.5f, 10)
-                .setColor(color);
+            bufferBuilder.addVertex(matrix4f, 0, 2.5f, 10).setColor(color);
+            bufferBuilder.addVertex(matrix4f, 2.5f, -2.5f, 10).setColor(color);
+            bufferBuilder.addVertex(matrix4f, -2.5f, -2.5f, 10).setColor(color);
         } else {
-            bufferBuilder.addVertex(matrix4f, 0, -2.5f, 10)
-                .setColor(color);
-            bufferBuilder.addVertex(matrix4f, -2.5f, 2.5f, 10)
-                .setColor(color);
-            bufferBuilder.addVertex(matrix4f, 2.5f, 2.5f, 10)
-                .setColor(color);
+            bufferBuilder.addVertex(matrix4f, 0, -2.5f, 10).setColor(color);
+            bufferBuilder.addVertex(matrix4f, -2.5f, 2.5f, 10).setColor(color);
+            bufferBuilder.addVertex(matrix4f, 2.5f, 2.5f, 10).setColor(color);
         }
-
 
         RenderSystem.enableBlend();
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
@@ -259,7 +268,11 @@ public class FourDirectionBlockDisplayElement extends UIElement {
         BlockPos blockPos,
         Minecraft minecraft
     ) {
-        final float partialTick = minecraft.getTimer().getGameTimeDeltaPartialTick(true);
+        BlockAndTintGetter fullBrightLevel = ClientSupport.getFullBrightLevel();
+        if (fullBrightLevel == null) {
+            return;
+        }
+        float partialTick = minecraft.getTimer().getGameTimeDeltaPartialTick(true);
         poseStack.pushPose();
         poseStack.translate(-16, 16, 0);
         poseStack.translate(x, y, z);
@@ -271,9 +284,9 @@ public class FourDirectionBlockDisplayElement extends UIElement {
         poseStack.mulPose(Axis.YP.rotationDegrees(yRot + 180f));
         poseStack.translate(-0.5f, 0, -0.5f);
 
-        RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
+        RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
 
-        final FluidState fluidState = block.getFluidState();
+        FluidState fluidState = block.getFluidState();
         MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
 
         RenderSystem.setupGui3DDiffuseLighting(RenderSupport.L1, RenderSupport.L2);
@@ -284,7 +297,7 @@ public class FourDirectionBlockDisplayElement extends UIElement {
             blockRenderDispatcher.renderBatched(
                 block,
                 blockPos,
-                ClientSupport.getFullBrightLevel(),
+                fullBrightLevel,
                 poseStack,
                 bufferBuilder,
                 true,
@@ -295,18 +308,19 @@ public class FourDirectionBlockDisplayElement extends UIElement {
         }
         buffers.endLastBatch();
         if (!fluidState.isEmpty()) {
-            if (block.getBlock() instanceof LiquidBlock) {
-                block = block.setValue(LiquidBlock.LEVEL, block.getFluidState().getAmount());
+            BlockState renderState = block;
+            if (renderState.getBlock() instanceof LiquidBlock) {
+                renderState = renderState.setValue(LiquidBlock.LEVEL, renderState.getFluidState().getAmount());
             }
             blockRenderDispatcher.renderLiquid(
                 blockPos,
-                ClientSupport.getFullBrightLevel(),
+                fullBrightLevel,
                 new VertexConsumerWithPose(
                     buffers.getBuffer(ItemBlockRenderTypes.getRenderLayer(fluidState)),
                     poseStack.last(),
                     BlockPos.ZERO
                 ),
-                block,
+                renderState,
                 fluidState
             );
             buffers.endLastBatch();
@@ -314,8 +328,8 @@ public class FourDirectionBlockDisplayElement extends UIElement {
         if (blockEntity != null && blockEntity.getBlockState().is(block.getBlock())) {
             BlockEntityRenderer<BlockEntity> renderer = minecraft.getBlockEntityRenderDispatcher().getRenderer(blockEntity);
             if (renderer != null) {
-                final Level originalLevel = blockEntity.getLevel();
-                final BlockState originalBlockState = blockEntity.getBlockState();
+                Level originalLevel = blockEntity.getLevel();
+                BlockState originalBlockState = blockEntity.getBlockState();
                 blockEntity.setBlockState(block);
                 renderer.render(
                     blockEntity,
@@ -376,10 +390,10 @@ public class FourDirectionBlockDisplayElement extends UIElement {
 
         public int color() {
             return switch (this) {
-                case RED -> 0xf35c5b;
-                case GREEN -> 0x5cf35b;
-                case BLUE -> 0x5cf3f2;
-                case WHITE -> 0xf3f3f2;
+                case RED -> 0xF35C5B;
+                case GREEN -> 0x5CF35B;
+                case BLUE -> 0x5CF3F2;
+                case WHITE -> 0xF3F3F2;
             };
         }
 
@@ -393,8 +407,9 @@ public class FourDirectionBlockDisplayElement extends UIElement {
         }
     }
 
-    private static class BoundIODirectionUIStub extends UIElement implements IBindable<PinMode> {
+    public static class BoundIODirectionUIStub extends UIElement implements IBindable<PinMode> {
 
+        @Getter
         private PinMode mode = PinMode.DISABLE;
 
         @Override
@@ -413,7 +428,7 @@ public class FourDirectionBlockDisplayElement extends UIElement {
         }
     }
 
-    private static class DirectionEntry {
+    public static class DirectionEntry {
         public float rotationY = 0;
         public Runnable callback = DirectionEntry::emptyCallback;
         public Vector2f position = new Vector2f(0, 42);

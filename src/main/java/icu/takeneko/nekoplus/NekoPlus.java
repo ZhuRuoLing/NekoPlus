@@ -7,9 +7,12 @@ import icu.takeneko.nekoplus.all.NPBlockEntities;
 import icu.takeneko.nekoplus.all.NPBlocks;
 import icu.takeneko.nekoplus.all.NPCreativeTabs;
 import icu.takeneko.nekoplus.all.NPDataComponents;
+import icu.takeneko.nekoplus.all.NPEnhancementModules;
 import icu.takeneko.nekoplus.all.NPItems;
 import icu.takeneko.nekoplus.all.NPRecipeTypes;
 import icu.takeneko.nekoplus.all.NPSoundEvents;
+import icu.takeneko.nekoplus.all.NPStructurePieces;
+import icu.takeneko.nekoplus.all.NPStructureTypes;
 import icu.takeneko.nekoplus.config.NPConfig;
 import icu.takeneko.nekoplus.data.NPDataGen;
 import net.minecraft.client.resources.model.ModelResourceLocation;
@@ -44,6 +47,9 @@ public class NekoPlus {
         NPSoundEvents.DR.register(modEventBus);
         NPRecipeTypes.DR.register(modEventBus);
         NPRecipeTypes.RECIPE_SERIALIZER_DR.register(modEventBus);
+        NPEnhancementModules.DR.register(modEventBus);
+        NPStructureTypes.DR.register(modEventBus);
+        NPStructurePieces.DR.register(modEventBus);
         INTEGRATION_MANAGER.compileContent();
     }
 

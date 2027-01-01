@@ -18,12 +18,13 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.neoforged.neoforge.common.util.INBTSerializable;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -37,7 +38,8 @@ public class PinState implements INBTSerializable<CompoundTag>, IContentChangeAw
     @Getter
     private final String name;
     private final RelativeSide side;
-    private BooleanProperty boundProperty;
+    private final Callback callback;
+    private @Nullable BooleanProperty boundProperty;
 
     @Getter
     private PinMode mode;
@@ -49,24 +51,29 @@ public class PinState implements INBTSerializable<CompoundTag>, IContentChangeAw
 
     @Getter
     @Setter
-    private Runnable onContentsChanged;
+    private @Nullable Runnable onContentsChanged;
 
     @Getter
-    @Nullable
-    private Component serverError = null;
+    private @Nullable Component serverError = null;
 
-    private EvaluationCache cache = new EvaluationCache();
+    private final EvaluationCache cache = new EvaluationCache();
 
-    public PinState(String name, PinMode mode, RelativeSide side) {
+    public PinState(String name, PinMode mode, RelativeSide side, Callback callback) {
         this.name = name;
         this.mode = mode;
         this.side = side;
+        this.callback = callback;
     }
 
     public void load(SaveData data) {
         this.state = data.state;
         this.mode = data.mode;
         this.pinExpression = data.pinExpr;
+        this.dirty = true;
+    }
+
+    public Direction getDirection(BlockState blockState) {
+        return ProgrammableLogicGateBlock.ORIENTATION_STRATEGY.getSide(blockState, side);
     }
 
     public BlockState update(Level level, BlockPos pos, BlockState blockState, ExpEvaluationContext context) {
@@ -75,8 +82,9 @@ public class PinState implements INBTSerializable<CompoundTag>, IContentChangeAw
             throw new IllegalStateException("No bind state specified for pin " + name);
         }
         if (mode == PinMode.INPUT) {
-            Direction direction = ProgrammableLogicGateBlock.ORIENTATION_STRATEGY.getSide(blockState, side);
-            this.state = level.getSignal(pos.relative(direction), direction.getOpposite()) > 0;
+            Direction direction = getDirection(blockState);
+            this.state = level.getSignal(pos.relative(direction), direction) > 0;
+            context.put(this.name, this.state);
             return blockState.setValue(boundProperty, this.state);
         }
         if (mode == PinMode.OUTPUT) {
@@ -120,9 +128,12 @@ public class PinState implements INBTSerializable<CompoundTag>, IContentChangeAw
     public void setPinExpression(String pinExpression) {
         String old = this.pinExpression;
         this.pinExpression = pinExpression;
-        if (!Objects.equals(old, pinExpression) && onContentsChanged != null) {
+        if (!Objects.equals(old, pinExpression)) {
             dirty = true;
-            onContentsChanged.run();
+
+            if (onContentsChanged != null) {
+                onContentsChanged.run();
+            }
         }
     }
 
@@ -134,15 +145,30 @@ public class PinState implements INBTSerializable<CompoundTag>, IContentChangeAw
         }
     }
 
-    @Override
-    public CompoundTag serializeNBT(HolderLookup.Provider provider) {
-        return (CompoundTag) SaveData.CODEC.encodeStart(NbtOps.INSTANCE, intoData()).getOrThrow();
+    public CompoundTag serializeToTag() {
+        CompoundTag tag = new CompoundTag();
+        SaveData.CODEC.encodeStart(NbtOps.INSTANCE, intoData())
+            .result()
+            .ifPresent(encoded -> tag.put("data", encoded));
+        return tag;
+    }
+
+    public void deserializeFromTag(CompoundTag tag) {
+        Tag dataTag = tag.get("data");
+        if (dataTag == null) return;
+        SaveData.CODEC.parse(NbtOps.INSTANCE, dataTag)
+            .result()
+            .ifPresent(this::load);
     }
 
     @Override
-    public void deserializeNBT(HolderLookup.Provider provider, CompoundTag compoundTag) {
-        SaveData saveData = SaveData.CODEC.decode(NbtOps.INSTANCE, compoundTag).getOrThrow().getFirst();
-        this.load(saveData);
+    public CompoundTag serializeNBT(HolderLookup.Provider provider) {
+        return serializeToTag();
+    }
+
+    @Override
+    public void deserializeNBT(HolderLookup.Provider provider, CompoundTag nbt) {
+        deserializeFromTag(nbt);
     }
 
     public boolean evaluatePin(ExpEvaluationContext context) {
@@ -159,7 +185,7 @@ public class PinState implements INBTSerializable<CompoundTag>, IContentChangeAw
         return cache.getResult(context);
     }
 
-    public static List<Component> validate(String... expressions) {
+    public static @Nullable List<Component> validate(String... expressions) {
         Set<String> symbols = new HashSet<>(PREDEFINED_SYMBOLS);
         ExpValidator validator = new ExpValidator(symbols);
         for (String s : expressions) {
@@ -183,9 +209,7 @@ public class PinState implements INBTSerializable<CompoundTag>, IContentChangeAw
     public void updateContext(ExpEvaluationContext context) {
         if (this.mode == PinMode.INPUT) {
             context.put(name, state);
-            return;
         }
-        context.put(name, false);
     }
 
     public record SaveData(
@@ -198,5 +222,9 @@ public class PinState implements INBTSerializable<CompoundTag>, IContentChangeAw
             Codec.BOOL.fieldOf("state").forGetter(SaveData::state),
             Codec.STRING.fieldOf("pinExpr").forGetter(SaveData::pinExpr)
         ).apply(ins, SaveData::new));
+    }
+
+    public interface Callback {
+        void scheduleUpdate();
     }
 }

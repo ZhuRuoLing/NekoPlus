@@ -1,9 +1,0 @@
-{
-  "type": "nekoplus:laser_etching",
-  "input": {
-    "item": "anvilcraft:processor"
-  },
-  "output": {
-    "id": "nekoplus:advanced_processor"
-  }
-}

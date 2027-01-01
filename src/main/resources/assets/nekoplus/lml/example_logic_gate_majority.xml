@@ -1,0 +1,18 @@
+<ldlib2-ui
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Low-Drag-MC/LDLib2/refs/heads/26.2/ldlib2-ui.xsd">
+    <stylesheet location="nekoplus:lss/ageratum.lss"/>
+    <stylesheet location="nekoplus:lss/logic_gate_demo.lss"/>
+    <root>
+        <element class="gate-row">
+            <button id="r" class="initially-on"/>
+            <button id="g" class="initially-on"/>
+            <button id="b"/>
+        </element>
+        <text-area id="program">w = (r &amp; g) | (r &amp; b) | (g &amp; b)</text-area>
+        <element class="gate-row">
+            <text id="output" class="gate-output"/>
+            <button id="reset" text="controls.reset"/>
+        </element>
+    </root>
+</ldlib2-ui>

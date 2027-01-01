@@ -1,49 +1,69 @@
 package icu.takeneko.nekoplus.all;
 
+import dev.anvilcraft.lib.v2.registrum.providers.DataGenContext;
+import dev.anvilcraft.lib.v2.registrum.providers.RegistrumItemModelProvider;
 import dev.anvilcraft.lib.v2.registrum.providers.RegistrumRecipeProvider;
 import dev.anvilcraft.lib.v2.registrum.util.entry.BlockEntry;
+import dev.dubhe.anvilcraft.block.InstructBlock;
+import dev.dubhe.anvilcraft.block.state.Cube3x3PartHalf;
+import dev.dubhe.anvilcraft.block.state.Vertical3PartHalf;
+import dev.dubhe.anvilcraft.data.AnvilCraftDatagen;
 import dev.dubhe.anvilcraft.init.block.ModBlockTags;
 import dev.dubhe.anvilcraft.init.block.ModBlocks;
 import dev.dubhe.anvilcraft.init.item.ModItemTags;
 import dev.dubhe.anvilcraft.init.item.ModItems;
+import dev.dubhe.anvilcraft.recipe.anvil.wrap.BlockCrushRecipe;
+import dev.dubhe.anvilcraft.recipe.anvil.wrap.StampingRecipe;
+import dev.dubhe.anvilcraft.recipe.anvil.wrap.SuperHeatingRecipe;
+import dev.dubhe.anvilcraft.util.DataGenUtil;
 import icu.takeneko.nekoplus.NekoPlus;
+import icu.takeneko.nekoplus.block.AnimatedItemDisplayTableBlock;
+import icu.takeneko.nekoplus.block.BatteryBlock;
+import icu.takeneko.nekoplus.block.BlastCrystalBlock;
+import icu.takeneko.nekoplus.block.CatAnvilBlock;
+import icu.takeneko.nekoplus.block.FatAnvilBlock;
+import icu.takeneko.nekoplus.block.GenericNetworkingPoleBlock;
 import icu.takeneko.nekoplus.block.HighEnergyLaserBlock;
+import icu.takeneko.nekoplus.block.HugeBatteryBlock;
+import icu.takeneko.nekoplus.block.NickelPressurePlateBlock;
 import icu.takeneko.nekoplus.block.ParticleStabilizerBlock;
 import icu.takeneko.nekoplus.block.ProgrammableLogicGateBlock;
 import icu.takeneko.nekoplus.block.StellarEngineBlock;
 import icu.takeneko.nekoplus.block.TardisBlock;
-import icu.takeneko.nekoplus.block.TitaniumAlloyAnvilBlock;
 import icu.takeneko.nekoplus.block.property.Part3;
+import icu.takeneko.nekoplus.data.NPBlockStateDispatches;
+import icu.takeneko.nekoplus.foundation.block.NPSimpleMultiPartBlock;
+import icu.takeneko.nekoplus.item.NPSimpleMultiPartBlockItem;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
-import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
-import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.data.recipes.SingleItemRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.util.ColorRGBA;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.block.AnvilBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ColoredFallingBlock;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
-import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
-import net.neoforged.neoforge.client.model.generators.ModelFile;
-import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.common.util.DeferredSoundType;
 
 public class NPBlocks {
 
@@ -51,20 +71,124 @@ public class NPBlocks {
         NekoPlus.REGISTRUM.defaultCreativeTab(NPCreativeTabs.TAB.getKey());
     }
 
+    // The Cat Anvil
+
+    public static final BlockEntry<CatAnvilBlock> CAT_ANVIL = NekoPlus.REGISTRUM
+        .block("cat_anvil", CatAnvilBlock::new)
+        .initialProperties(() -> Blocks.CAKE)
+        .properties(p -> p
+            .sound(new DeferredSoundType(
+                1f,
+                1f,
+                NPSoundEvents.CAT_ANVIL_BREAK,
+                NPSoundEvents.CAT_ANVIL_STEP,
+                NPSoundEvents.CAT_ANVIL_PLACE,
+                NPSoundEvents.CAT_ANVIL_HIT,
+                NPSoundEvents.CAT_ANVIL_FALL
+            ))
+        )
+        .tag(
+            BlockTags.ANVIL,
+            ModBlockTags.CANT_BROKEN_ANVIL,
+            BlockTags.MINEABLE_WITH_PICKAXE
+        )
+        .blockstate(NPBlockStateDispatches.catAnvil())
+        .item()
+        .model(NPBlocks::blockItemModel)
+        .recipe((ctx, prov) -> {
+            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ctx.get())
+                .pattern("ACC")
+                .pattern("ABC")
+                .pattern("AAC")
+                .define('A', Items.YELLOW_DYE)
+                .define('B', Items.ANVIL)
+                .define('C', Items.WHITE_DYE)
+                .unlockedBy(
+                    "has_" + prov.safeName(Items.YELLOW_DYE),
+                    RegistrumRecipeProvider.has(Items.YELLOW_DYE)
+                )
+                .unlockedBy(
+                    "has_" + prov.safeName(Items.ANVIL),
+                    RegistrumRecipeProvider.has(Items.ANVIL)
+                )
+                .unlockedBy(
+                    "has_" + prov.safeName(Items.WHITE_DYE),
+                    RegistrumRecipeProvider.has(Items.WHITE_DYE)
+                )
+                .save(prov);
+        })
+        .build()
+        .register();
+
+    // Functional Blocks
+
     public static final BlockEntry<Block> ROYAL_STEEL_CASING = NekoPlus.REGISTRUM
         .block("royal_steel_casing", Block::new)
         .initialProperties(() -> Blocks.NETHERITE_BLOCK)
         .properties(p -> p.strength(2f, 6.0F))
         .item()
         .recipe((ctx, prov) -> {
-            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ctx.get())
+            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ctx.get(), 4)
                 .pattern(" A ")
                 .pattern("A A")
                 .pattern(" A ")
                 .define('A', ModItems.ROYAL_STEEL_INGOT)
-                .unlockedBy("has_" + prov.safeName(ModItems.ROYAL_STEEL_INGOT), RegistrumRecipeProvider.has(ModItems.ROYAL_STEEL_INGOT))
+                .unlockedBy(
+                    "has_" + prov.safeName(ModItems.ROYAL_STEEL_INGOT),
+                    RegistrumRecipeProvider.has(ModItems.ROYAL_STEEL_INGOT)
+                )
                 .save(prov);
         })
+        .build()
+        .register();
+
+    public static final BlockEntry<BatteryBlock> BATTERY = NekoPlus.REGISTRUM
+        .block("battery", BatteryBlock::new)
+        .initialProperties(() -> Blocks.IRON_BLOCK)
+        .properties(BlockBehaviour.Properties::noOcclusion)
+        .blockstate(NPBlockStateDispatches.battery())
+        .item()
+        .model(NPBlocks::blockItemModel)
+        .recipe((ctx, prov) -> {
+            ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ctx.get())
+                .pattern("ABA")
+                .pattern("DED")
+                .pattern("ACA")
+                .define('A', NPItems.TITANIUM_ALLOY_INGOT)
+                .define('B', ModBlocks.CHARGER)
+                .define('C', ModBlocks.DISCHARGER)
+                .define('D', ModItems.SUPER_CAPACITOR_EMPTY)
+                .define('E', ModBlocks.MENGER_SPONGE)
+                .unlockedBy("has_" + NPItems.TITANIUM_ALLOY_INGOT.getRegisteredName(), RegistrumRecipeProvider.has(NPItems.TITANIUM_ALLOY_INGOT))
+                .unlockedBy("has_" + ModBlocks.CHARGER.getRegisteredName(), RegistrumRecipeProvider.has(ModBlocks.CHARGER))
+                .unlockedBy("has_" + ModBlocks.DISCHARGER.getRegisteredName(), RegistrumRecipeProvider.has(ModBlocks.DISCHARGER))
+                .unlockedBy("has_" + ModItems.SUPER_CAPACITOR_EMPTY.getRegisteredName(), RegistrumRecipeProvider.has(ModItems.SUPER_CAPACITOR_EMPTY))
+                .unlockedBy("has_" + ModBlocks.MENGER_SPONGE.getRegisteredName(), RegistrumRecipeProvider.has(ModBlocks.MENGER_SPONGE))
+                .save(prov);
+        })
+        .build()
+        .register();
+
+    public static final BlockEntry<HugeBatteryBlock> HUGE_BATTERY = NekoPlus.REGISTRUM
+        .block("huge_battery", HugeBatteryBlock::new)
+        .initialProperties(() -> Blocks.IRON_BLOCK)
+        .properties(BlockBehaviour.Properties::noOcclusion)
+        .loot(NPSimpleMultiPartBlock::loot)
+        .blockstate(NPBlockStateDispatches.hugeBattery())
+        .item(NPSimpleMultiPartBlockItem<Cube3x3PartHalf>::new)
+        .model(NPBlocks::blockItemModel)
+        .build()
+        .register();
+
+    public static final BlockEntry<GenericNetworkingPoleBlock> GENERIC_NETWORKING_POLE = NekoPlus.REGISTRUM
+        .block("generic_networking_pole", GenericNetworkingPoleBlock::new)
+        .initialProperties(() -> Blocks.IRON_BLOCK)
+        .properties(p -> p.isValidSpawn(Blocks::never).noOcclusion())
+        .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+        .loot(NPSimpleMultiPartBlock::loot)
+        .blockstate(NPBlockStateDispatches.genericNetworkingPole())
+        .item(NPSimpleMultiPartBlockItem<Vertical3PartHalf>::new)
+        .model(NPBlocks::noItemModel)
         .build()
         .register();
 
@@ -72,29 +196,7 @@ public class NPBlocks {
         .block("particle_stabilizer", ParticleStabilizerBlock::new)
         .initialProperties(() -> Blocks.IRON_BLOCK)
         .properties(BlockBehaviour.Properties::noOcclusion)
-        .blockstate((ctx, cons) -> {
-            cons.getVariantBuilder(ctx.get())
-                .forAllStates(blockState -> {
-                    boolean isOverload = blockState.getValue(ParticleStabilizerBlock.OVERLOAD);
-                    boolean isCooling = blockState.getValue(ParticleStabilizerBlock.COOLING);
-                    ResourceLocation texture;
-                    if (isOverload) {
-                        texture = NekoPlus.location("block/particle_stabilizer_overload");
-                    } else {
-                        if (isCooling) {
-                            texture = NekoPlus.location("block/particle_stabilizer_freezing");
-                        } else {
-                            texture = NekoPlus.location("block/particle_stabilizer");
-                        }
-                    }
-                    ModelFile file = cons.models()
-                        .withExistingParent(texture.getPath().replaceFirst("block/", ""), NekoPlus.location("block/particle_stabilizer_parent"))
-                        .texture("1", texture);
-                    return ConfiguredModel.builder()
-                        .modelFile(file)
-                        .build();
-                });
-        })
+        .blockstate(NPBlockStateDispatches.particleStabilizer())
         .item()
         .properties(p -> p.rarity(Rarity.UNCOMMON))
         .recipe((ctx, prov) -> {
@@ -114,59 +216,18 @@ public class NPBlocks {
                 .unlockedBy("has_" + ModItems.CIRCUIT_BOARD.getRegisteredName(), RegistrumRecipeProvider.has(ModItems.CIRCUIT_BOARD))
                 .save(prov);
         })
-        .model((ctx, prov) -> {
-            prov.withExistingParent(ctx.getName(), NekoPlus.location("block/particle_stabilizer_parent"))
-                .texture("1", NekoPlus.location("block/particle_stabilizer"));
-        })
+        .model(NPBlocks::blockItemModel)
         .build()
         .register();
 
     public static final BlockEntry<HighEnergyLaserBlock> HIGH_ENERGY_LASER = NekoPlus.REGISTRUM
         .block("high_energy_laser", HighEnergyLaserBlock::new)
-        .blockstate((ctx, prov) -> {
-            // "3": "nekoplus:block/high_energy_laser",
-            ResourceLocation textureOff = NekoPlus.location("block/high_energy_laser_off");
-            ResourceLocation textureOverload = NekoPlus.location("block/high_energy_laser_overload");
-            ResourceLocation texture = NekoPlus.location("block/high_energy_laser");
-            BlockModelBuilder modelOff = prov.models().withExistingParent(ctx.getName() + "_off", NekoPlus.location("block/high_energy_laser_base"))
-                .texture("3", textureOff);
-            BlockModelBuilder modelOverload = prov.models().withExistingParent(ctx.getName() + "_overload", NekoPlus.location("block/high_energy_laser_base"))
-                .texture("3", textureOverload);
-            BlockModelBuilder model = prov.models().withExistingParent(ctx.getName(), NekoPlus.location("block/high_energy_laser_base"))
-                .texture("3", texture);
-
-            prov.getVariantBuilder(ctx.get())
-                .forAllStates(blockState -> {
-                    boolean overload = blockState.getValue(HighEnergyLaserBlock.OVERLOAD);
-                    boolean powered = blockState.getValue(HighEnergyLaserBlock.POWERED);
-                    Direction facing = blockState.getValue(HighEnergyLaserBlock.FACING);
-                    BlockModelBuilder m;
-                    if (powered) {
-                        m = modelOff;
-                    } else {
-                        if (overload) {
-                            m = modelOverload;
-                        } else {
-                            m = model;
-                        }
-                    }
-                    int yRot = facing.getAxis() != Direction.Axis.Y ? ((int) facing.toYRot() + 180) % 360 : 0;
-                    int xRot = 0;
-                    if (facing.getAxis() == Direction.Axis.Y) {
-                        if (facing == Direction.DOWN) {
-                            xRot = 180;
-                        }
-                    } else {
-                        xRot = 90;
-                    }
-                    return ConfiguredModel.builder()
-                        .modelFile(m)
-                        .rotationY(yRot)
-                        .rotationX(xRot)
-                        .build();
-                });
-        })
+        .initialProperties(() -> Blocks.IRON_BLOCK)
+        .properties(BlockBehaviour.Properties::noOcclusion)
+        .tag(BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.NEEDS_STONE_TOOL)
+        .blockstate(NPBlockStateDispatches.highEnergyLaser())
         .item()
+        .model(NPBlocks::blockItemModel)
         .properties(p -> p.rarity(Rarity.RARE))
         .recipe((ctx, prov) -> {
             ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ctx.get())
@@ -178,72 +239,352 @@ public class NPBlocks {
                 .define('C', NPItems.TITANIUM_ALLOY_INGOT)
                 .define('D', ModItems.TRANSCENDIUM_INGOT)
                 .define('E', NPItems.INTEGRATED_CHIP_CIRCUIT_BOARD)
-                .unlockedBy("has_" + ModItems.TIN_NUGGET.getRegisteredName(), RegistrumRecipeProvider.has(ModItems.TIN_NUGGET))
-                .unlockedBy("has_" + NPItems.CARBON_DIOXIDE_LASER_TUBE.getRegisteredName(), RegistrumRecipeProvider.has(NPItems.CARBON_DIOXIDE_LASER_TUBE))
-                .unlockedBy("has_" + NPItems.TITANIUM_ALLOY_INGOT.getRegisteredName(), RegistrumRecipeProvider.has(NPItems.TITANIUM_ALLOY_INGOT))
-                .unlockedBy("has_" + NPItems.INTEGRATED_CHIP_CIRCUIT_BOARD.getRegisteredName(), RegistrumRecipeProvider.has(NPItems.INTEGRATED_CHIP_CIRCUIT_BOARD))
+                .unlockedBy(
+                    "has_" + ModItems.TIN_NUGGET.getRegisteredName(),
+                    RegistrumRecipeProvider.has(ModItems.TIN_NUGGET)
+                )
+                .unlockedBy(
+                    "has_" + NPItems.CARBON_DIOXIDE_LASER_TUBE.getRegisteredName(),
+                    RegistrumRecipeProvider.has(NPItems.CARBON_DIOXIDE_LASER_TUBE)
+                )
+                .unlockedBy(
+                    "has_" + NPItems.TITANIUM_ALLOY_INGOT.getRegisteredName(),
+                    RegistrumRecipeProvider.has(NPItems.TITANIUM_ALLOY_INGOT)
+                )
+                .unlockedBy(
+                    "has_" + NPItems.INTEGRATED_CHIP_CIRCUIT_BOARD.getRegisteredName(),
+                    RegistrumRecipeProvider.has(NPItems.INTEGRATED_CHIP_CIRCUIT_BOARD)
+                )
                 .save(prov);
         })
+        .build()
+        .register();
+
+    public static final BlockEntry<AnimatedItemDisplayTableBlock> ANIMATED_ITEM_DISPLAY_TABLE = NekoPlus.REGISTRUM
+        .block("animated_item_display_table", AnimatedItemDisplayTableBlock::new)
+        .initialProperties(() -> Blocks.IRON_BLOCK)
+        .properties(BlockBehaviour.Properties::noOcclusion)
+        .blockstate(NPBlockStateDispatches.animatedItemDisplayTable())
+        .item()
+        .model(NPBlocks::blockItemModel)
         .build()
         .register();
 
     public static final BlockEntry<ProgrammableLogicGateBlock> PROGRAMMABLE_LOGIC_GATE = NekoPlus.REGISTRUM
         .block("programmable_logic_gate", ProgrammableLogicGateBlock::new)
         .properties(properties -> properties.strength(3.0F, 3.5F).sound(SoundType.STONE).noOcclusion())
-        .blockstate((ctx, cons) -> {
-            MultiPartBlockStateBuilder builder = cons.getMultipartBuilder(ctx.get());
-            ModelFile base = cons.models().getExistingFile(NekoPlus.location("block/programmable_logic_gate"));
-            ModelFile torchOn = cons.models().getExistingFile(NekoPlus.location("block/programmable_logic_gate_torch_on"));
-            ModelFile torchOff = cons.models().getExistingFile(NekoPlus.location("block/programmable_logic_gate_torch_off"));
-            Direction.Plane.HORIZONTAL.stream().forEach(it -> {
-                int yRot = ((int) it.toYRot() + 180) % 360;
-                builder.part()
-                    .modelFile(base)
-                    .rotationY(yRot)
-                    .addModel()
-                    .condition(ProgrammableLogicGateBlock.FACING, it)
-                    .end();
-                int yRotE = 0;
-                for (BooleanProperty p : ProgrammableLogicGateBlock.PROPERTIES_ENABLE) {
-                    builder.part()
-                        .modelFile(torchOn)
-                        .rotationY(yRot + yRotE)
-                        .addModel()
-                        .condition(ProgrammableLogicGateBlock.FACING, it)
-                        .condition(p, true)
-                        .end();
-
-                    builder.part()
-                        .modelFile(torchOff)
-                        .rotationY(yRot + yRotE)
-                        .addModel()
-                        .condition(ProgrammableLogicGateBlock.FACING, it)
-                        .condition(p, false)
-                        .end();
-                    yRotE += 90;
-                }
-            });
-        })
+        .blockstate(NPBlockStateDispatches.programmableLogicGate())
         .item()
         .recipe((ctx, prov) ->
             ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ctx.get())
                 .pattern(" A ")
                 .pattern("BCB")
                 .pattern("DDD")
-                .define('A', Ingredient.of(Items.REDSTONE_TORCH.getDefaultInstance()))
+                .define('A', Ingredient.of(Items.REDSTONE_TORCH))
                 .define('B', ModBlocks.ADVANCED_COMPARATOR)
                 .define('C', NPItems.ADVANCED_PROCESSOR)
                 .define('D', Ingredient.of(Items.IRON_INGOT))
-                .unlockedBy("has_" + BuiltInRegistries.ITEM.getKey(Items.REDSTONE_TORCH).getPath(), RegistrumRecipeProvider.has(Items.REDSTONE_TORCH))
-                .unlockedBy("has_" + ModBlocks.ADVANCED_COMPARATOR.getRegisteredName(), RegistrumRecipeProvider.has(ModBlocks.ADVANCED_COMPARATOR))
-                .unlockedBy("has_" + NPItems.ADVANCED_PROCESSOR.getRegisteredName(), RegistrumRecipeProvider.has(NPItems.ADVANCED_PROCESSOR))
-                .unlockedBy("has_" + BuiltInRegistries.ITEM.getKey(Items.IRON_INGOT).getPath(), RegistrumRecipeProvider.has(Items.IRON_INGOT))
+                .unlockedBy(
+                    "has_" + BuiltInRegistries.ITEM.getKey(Items.REDSTONE_TORCH).getPath(),
+                    RegistrumRecipeProvider.has(Items.REDSTONE_TORCH)
+                )
+                .unlockedBy(
+                    "has_" + ModBlocks.ADVANCED_COMPARATOR.getRegisteredName(),
+                    RegistrumRecipeProvider.has(ModBlocks.ADVANCED_COMPARATOR)
+                )
+                .unlockedBy(
+                    "has_" + NPItems.ADVANCED_PROCESSOR.getRegisteredName(),
+                    RegistrumRecipeProvider.has(NPItems.ADVANCED_PROCESSOR)
+                )
+                .unlockedBy(
+                    "has_" + BuiltInRegistries.ITEM.getKey(Items.IRON_INGOT).getPath(),
+                    RegistrumRecipeProvider.has(Items.IRON_INGOT)
+                )
                 .save(prov, prov.safeId(ctx.getId()))
         )
-        .model((ctx, prov) -> {
+        .model(NPBlocks::noItemModel)
+        .build()
+        .register();
+
+    public static final BlockEntry<BlastCrystalBlock> BLAST_CRYSTAL = NekoPlus.REGISTRUM
+        .block("blast_crystal", BlastCrystalBlock::new)
+        .initialProperties(() -> Blocks.STONE)
+        .properties(it -> it.noOcclusion().sound(SoundType.GLASS))
+        .blockstate(DataGenUtil::onlyState)
+        .item()
+        .model(NPBlocks::blockItemModel)
+        .build()
+        .register();
+
+    public static final BlockEntry<BlastCrystalBlock> CRACKED_BLAST_CRYSTAL = NekoPlus.REGISTRUM
+        .block("cracked_blast_crystal", it -> new BlastCrystalBlock(it, BlastCrystalBlock.CrackStage.CRACKED))
+        .initialProperties(() -> Blocks.STONE)
+        .properties(it -> it.noOcclusion().sound(SoundType.GLASS))
+        .blockstate(DataGenUtil::onlyState)
+        .item()
+        .model(NPBlocks::blockItemModel)
+        .build()
+        .register();
+
+    public static final BlockEntry<BlastCrystalBlock> DAMAGED_BLAST_CRYSTAL = NekoPlus.REGISTRUM
+        .block("damaged_blast_crystal", it -> new BlastCrystalBlock(it, BlastCrystalBlock.CrackStage.DAMAGED))
+        .initialProperties(() -> Blocks.STONE)
+        .properties(it -> it.noOcclusion().sound(SoundType.GLASS))
+        .blockstate(DataGenUtil::onlyState)
+        .item()
+        .model(NPBlocks::blockItemModel)
+        .build()
+        .register();
+
+    // Titanium Alloy Blocks
+
+    public static final BlockEntry<Block> TITANIUM_ALLOY_BLOCK = NekoPlus.REGISTRUM
+        .block("titanium_alloy_block", Block::new)
+        .initialProperties(() -> Blocks.IRON_BLOCK)
+        .tag(Tags.Blocks.STORAGE_BLOCKS, NPTags.Blocks.STORAGE_BLOCKS_TITANIUM_ALLOY)
+        .item()
+        .tag(Tags.Items.STORAGE_BLOCKS, NPTags.Items.STORAGE_BLOCKS_TITANIUM_ALLOY)
+        .build()
+        .register();
+
+    public static final BlockEntry<Block> CUT_TITANIUM_ALLOY_BLOCK = NekoPlus.REGISTRUM
+        .block("cut_titanium_alloy_block", Block::new)
+        .initialProperties(() -> Blocks.IRON_BLOCK)
+        .item()
+        .recipe((ctx, prov) -> {
+            SingleItemRecipeBuilder.stonecutting(
+                    Ingredient.of(NPBlocks.TITANIUM_ALLOY_BLOCK),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    ctx.get(),
+                    4
+                )
+                .unlockedBy("hasitem", AnvilCraftDatagen.has(NPBlocks.TITANIUM_ALLOY_BLOCK))
+                .save(prov, NekoPlus.location("stonecutting/cut_titanium_alloy_block"));
         })
         .build()
         .register();
+
+    public static final BlockEntry<SlabBlock> CUT_TITANIUM_ALLOY_SLAB = NekoPlus.REGISTRUM
+        .block("cut_titanium_alloy_slab", SlabBlock::new)
+        .initialProperties(() -> Blocks.IRON_BLOCK)
+        .blockstate(NPBlockStateDispatches.cutTitaniumAlloySlab())
+        .tag(BlockTags.SLABS)
+        .item()
+        .tag(ItemTags.SLABS)
+        .recipe((ctx, prov) -> {
+            SingleItemRecipeBuilder.stonecutting(
+                Ingredient.of(NPBlocks.TITANIUM_ALLOY_BLOCK),
+                RecipeCategory.BUILDING_BLOCKS,
+                ctx.get(),
+                8
+            ).unlockedBy(
+                AnvilCraftDatagen.hasItem(NPBlocks.TITANIUM_ALLOY_BLOCK),
+                AnvilCraftDatagen.has(NPBlocks.TITANIUM_ALLOY_BLOCK)
+            ).save(
+                prov,
+                NekoPlus.location("stonecutting/cut_titanium_alloy_slab_from_titanium_alloy_block")
+            );
+
+            SingleItemRecipeBuilder.stonecutting(
+                Ingredient.of(NPBlocks.CUT_TITANIUM_ALLOY_BLOCK),
+                RecipeCategory.BUILDING_BLOCKS,
+                ctx.get(),
+                2
+            ).unlockedBy(
+                AnvilCraftDatagen.hasItem(NPBlocks.CUT_TITANIUM_ALLOY_BLOCK),
+                AnvilCraftDatagen.has(NPBlocks.CUT_TITANIUM_ALLOY_BLOCK)
+            ).save(
+                prov,
+                NekoPlus.location("stonecutting/cut_titanium_alloy_slab_from_cut_titanium_alloy_block")
+            );
+        })
+        .build()
+        .register();
+
+    public static final BlockEntry<StairBlock> CUT_TITANIUM_ALLOY_STAIR = NekoPlus.REGISTRUM
+        .block(
+            "cut_titanium_alloy_stair",
+            properties -> new StairBlock(NPBlocks.CUT_TITANIUM_ALLOY_BLOCK.getDefaultState(), properties)
+        )
+        .initialProperties(() -> Blocks.IRON_BLOCK)
+        .blockstate(NPBlockStateDispatches.cutTitaniumAlloyStair())
+        .tag(BlockTags.STAIRS)
+        .item()
+        .tag(ItemTags.STAIRS)
+        .recipe((ctx, prov) -> {
+            SingleItemRecipeBuilder.stonecutting(
+                    Ingredient.of(NPBlocks.TITANIUM_ALLOY_BLOCK),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    ctx.get(),
+                    4
+                ).unlockedBy(
+                    AnvilCraftDatagen.hasItem(NPBlocks.TITANIUM_ALLOY_BLOCK),
+                    AnvilCraftDatagen.has(NPBlocks.TITANIUM_ALLOY_BLOCK)
+                )
+                .save(
+                    prov,
+                    NekoPlus.location("stonecutting/cut_titanium_alloy_stair_from_titanium_alloy_block")
+                );
+
+            SingleItemRecipeBuilder.stonecutting(
+                    Ingredient.of(NPBlocks.CUT_TITANIUM_ALLOY_BLOCK),
+                    RecipeCategory.BUILDING_BLOCKS,
+                    ctx.get(),
+                    1
+                ).unlockedBy(
+                    AnvilCraftDatagen.hasItem(NPBlocks.CUT_TITANIUM_ALLOY_BLOCK),
+                    AnvilCraftDatagen.has(NPBlocks.CUT_TITANIUM_ALLOY_BLOCK)
+                )
+                .save(
+                    prov,
+                    NekoPlus.location("stonecutting/cut_titanium_alloy_stair_from_cut_titanium_alloy_block")
+                );
+        })
+        .build()
+        .register();
+
+    public static final BlockEntry<FatAnvilBlock> TITANIUM_ALLOY_ANVIL = NekoPlus.REGISTRUM
+        .block("titanium_alloy_anvil", FatAnvilBlock::new)
+        .initialProperties(() -> Blocks.ANVIL)
+        .properties(p -> p.pushReaction(PushReaction.NORMAL))
+        .tag(
+            ModBlockTags.ANVIL_TIER_0,
+            ModBlockTags.ANVIL_TIER_1,
+            BlockTags.ANVIL,
+            ModBlockTags.CANT_BROKEN_ANVIL,
+            BlockTags.MINEABLE_WITH_PICKAXE
+        )
+        .properties(p -> p.isValidSpawn(Blocks::never).strength(5.0f, 1200f))
+        .blockstate(NPBlockStateDispatches.titaniumAlloyAnvil())
+        .item()
+        .model(NPBlocks::blockItemModel)
+        .tag(ItemTags.ANVIL)
+        .recipe((src, ctx) -> {
+            ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, src.get())
+                .pattern("AAA")
+                .pattern(" B ")
+                .pattern("BBB")
+                .define('A', TITANIUM_ALLOY_BLOCK)
+                .define('B', NPItems.TITANIUM_ALLOY_INGOT)
+                .unlockedBy(
+                    "has_" + ctx.safeName(TITANIUM_ALLOY_BLOCK),
+                    RegistrumRecipeProvider.has(TITANIUM_ALLOY_BLOCK)
+                )
+                .unlockedBy(
+                    "has_" + ctx.safeName(NPItems.TITANIUM_ALLOY_INGOT),
+                    RegistrumRecipeProvider.has(NPItems.TITANIUM_ALLOY_INGOT)
+                )
+                .save(ctx);
+        })
+        .build()
+        .register();
+
+    // Ores And Metal Blocks
+
+    public static final BlockEntry<Block> NETHERITE_SCRAP_BLOCK = NekoPlus.REGISTRUM
+        .block("netherite_scrap_block", Block::new)
+        .initialProperties(() -> Blocks.RAW_IRON_BLOCK)
+        .defaultBlockstate()
+        .item()
+        .recipe((ctx, prov) -> {
+            prov.storage(() -> Items.NETHERITE_SCRAP, RecipeCategory.MISC, ctx);
+        })
+        .build()
+        .register();
+
+    public static final BlockEntry<Block> DEEPSLATE_NICKEL_ORE = NekoPlus.REGISTRUM
+        .block("deepslate_nickel_ore", Block::new)
+        .initialProperties(() -> Blocks.DEEPSLATE_IRON_ORE)
+        .loot((tables, block) -> tables.add(block, tables.createOreDrop(block, NPItems.RAW_NICKEL.get())))
+        .tag(Tags.Blocks.ORES, Tags.Blocks.ORES_IN_GROUND_DEEPSLATE, NPTags.Blocks.ORES_NICKEL)
+        .item()
+        .tag(Tags.Items.ORES, Tags.Items.ORES_IN_GROUND_DEEPSLATE, NPTags.Items.ORES_NICKEL)
+        .build()
+        .register();
+
+    public static final BlockEntry<Block> RAW_NICKEL_BLOCK = NekoPlus.REGISTRUM
+        .block("raw_nickel_block", Block::new)
+        .initialProperties(() -> Blocks.RAW_IRON_BLOCK)
+        .tag(Tags.Blocks.STORAGE_BLOCKS, NPTags.Blocks.STORAGE_BLOCKS_RAW_NICKEL)
+        .item()
+        .tag(Tags.Items.STORAGE_BLOCKS, NPTags.Items.STORAGE_BLOCKS_RAW_NICKEL)
+        .build()
+        .register();
+
+    public static final BlockEntry<Block> NICKEL_BLOCK = NekoPlus.REGISTRUM
+        .block("nickel_block", Block::new)
+        .initialProperties(() -> Blocks.IRON_BLOCK)
+        .tag(Tags.Blocks.STORAGE_BLOCKS, NPTags.Blocks.STORAGE_BLOCKS_NICKEL)
+        .recipe((ctx, prov) ->
+            SuperHeatingRecipe.builder()
+                .requires(NPTags.Items.STORAGE_BLOCKS_RAW_NICKEL)
+                .result(ctx.get(), 2)
+                .save(prov, NekoPlus.location("super_heating/metal_block/nickel_block_from_raw_nickel_block"))
+        )
+        .item()
+        .tag(Tags.Items.STORAGE_BLOCKS, NPTags.Items.STORAGE_BLOCKS_NICKEL)
+        .build()
+        .register();
+
+    public static final BlockEntry<NickelPressurePlateBlock> NICKEL_PRESSURE_PLATE = NekoPlus.REGISTRUM
+        .block("nickel_pressure_plate", NickelPressurePlateBlock::new)
+        .initialProperties(NPBlocks.NICKEL_BLOCK::get)
+        .properties(p -> p.forceSolidOn()
+            .instrument(NoteBlockInstrument.BASS)
+            .noCollission()
+            .strength(0.5F)
+            .pushReaction(PushReaction.DESTROY)
+            .sound(SoundType.METAL))
+        .tag(BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.PRESSURE_PLATES)
+        .blockstate(NPBlockStateDispatches.nickelPressurePlate())
+        .recipe((ctx, prov) -> {
+            ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ctx.get())
+                .pattern("AA")
+                .define('A', NPTags.Items.INGOTS_NICKEL)
+                .unlockedBy("has_nickel_ingot", RegistrumRecipeProvider.has(NPTags.Items.INGOTS_NICKEL))
+                .save(prov, prov.safeId(NekoPlus.location("nickel_pressure_plate_from_ingots_nickel")));
+            StampingRecipe.builder()
+                .requires(NPTags.Items.INGOTS_NICKEL)
+                .result(ctx.get())
+                .save(prov, NekoPlus.location("stamping/nickel_pressure_plate"));
+        })
+        .item()
+        .model(NPBlocks::blockItemModel)
+        .tag(ModItemTags.PLATES, ModItemTags.bindC("plates/nickel"))
+        .build()
+        .register();
+
+    public static final BlockEntry<ColoredFallingBlock> BASALT_SAND = NekoPlus.REGISTRUM
+        .block("basalt_sand", properties -> new ColoredFallingBlock(new ColorRGBA(0x3B3B3B), properties))
+        .initialProperties(() -> Blocks.SAND)
+        .tag(BlockTags.MINEABLE_WITH_SHOVEL)
+        .recipe((ctx, prov) ->
+            BlockCrushRecipe.builder()
+                .input(Blocks.BASALT)
+                .result(ctx.get())
+                .save(prov, NekoPlus.location("block_crush/basalt_sand"))
+        )
+        .simpleItem()
+        .register();
+
+    public static final BlockEntry<Block> FOUNDRY_SAND = NekoPlus.REGISTRUM
+        .block("foundry_sand", Block::new)
+        .initialProperties(() -> Blocks.SAND)
+        .tag(BlockTags.MINEABLE_WITH_SHOVEL)
+        .recipe((ctx, prov) ->
+            ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ctx.get())
+                .pattern("QO")
+                .pattern("OQ")
+                .define('Q', ModBlocks.QUARTZ_SAND.get())
+                .define('O', NPItems.OLIVINE.get())
+                .unlockedBy("has_" + prov.safeName(NPItems.OLIVINE.get()), RegistrumRecipeProvider.has(NPItems.OLIVINE.get()))
+                .unlockedBy("has_" + prov.safeName(ModBlocks.QUARTZ_SAND.get()), RegistrumRecipeProvider.has(ModBlocks.QUARTZ_SAND.get()))
+                .save(prov, prov.safeId(NekoPlus.location("foundry_sand")))
+        )
+        .simpleItem()
+        .register();
+
+    // End of Game Blocks
 
     public static final BlockEntry<StellarEngineBlock> STELLAR_ENGINE = NekoPlus.REGISTRUM
         .block("stellar_engine", StellarEngineBlock::new)
@@ -252,20 +593,10 @@ public class NPBlocks {
             .noOcclusion()
             .emissiveRendering((state, level, pos) -> true)
         )
-        .blockstate((ctx, cons) -> {
-            cons.simpleBlock(
-                ctx.get(),
-                cons.models()
-                    .getBuilder("block/stellar_engine")
-                    .texture("particle", "nekoplus:block/stellar_engine")
-            );
-        })
+        .blockstate(DataGenUtil::onlyState)
         .item()
         .properties(p -> p.rarity(Rarity.EPIC))
-        .model((ctx, prov) -> {
-            prov.getBuilder(ctx.getName())
-                .parent(new ModelFile.UncheckedModelFile("builtin/entity"));
-        })
+        .model(NPBlocks::noItemModel)
         .build()
         .register();
 
@@ -276,104 +607,100 @@ public class NPBlocks {
             .noOcclusion()
             .explosionResistance(114514)
         )
-        .blockstate((ctx, cons) -> {
-            cons.simpleBlock(
-                ctx.get(),
-                cons.models()
-                    .getBuilder("block/tardis")
-                    .texture("particle", "nekoplus:block/tardis")
-            );
-        })
-        .loot((tab, block) -> {
-            tab.add(
-                block,
-                LootTable.lootTable()
-                    .withPool(
-                        tab.applyExplosionCondition(
-                            block,
-                            LootPool.lootPool()
-                                .setRolls(ConstantValue.exactly(1.0F))
-                                .add(
-                                    LootItem.lootTableItem(block)
-                                        .when(
-                                            LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-                                                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(TardisBlock.PART, Part3.BOTTOM))
-                                        )
-                                )
-                        )
+        .blockstate(DataGenUtil::onlyState)
+        .loot((tab, block) -> tab.add(
+            block,
+            LootTable.lootTable()
+                .withPool(
+                    tab.applyExplosionCondition(
+                        block,
+                        LootPool.lootPool()
+                            .setRolls(ConstantValue.exactly(1.0F))
+                            .add(
+                                LootItem.lootTableItem(block)
+                                    .when(
+                                        LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                            .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(
+                                                TardisBlock.PART,
+                                                Part3.BOTTOM
+                                            ))
+                                    )
+                            )
                     )
-            );
-        })
+                )
+        ))
         .item()
         .properties(p -> p.rarity(Rarity.EPIC))
-        .model((ctx, prov) -> {
-            prov.getBuilder(ctx.getName())
-                .parent(new ModelFile.UncheckedModelFile("builtin/entity"));
-        })
+        .model(NPBlocks::noItemModel)
         .build()
         .register();
 
-    public static final BlockEntry<Block> NETHERITE_SCRAP_BLOCK = NekoPlus.REGISTRUM
-        .block("netherite_scrap_block", Block::new)
-        .defaultBlockstate()
+    /*
+    public static final BlockEntry<MineralFountainPressurizerBlock> MINERAL_FOUNTAIN_PRESSURIZER = NekoPlus.REGISTRUM
+        .block("mineral_fountail_pressurizer", MineralFountainPressurizerBlock::new)
+        .initialProperties(() -> Blocks.IRON_BLOCK)
+        .loot((tab, block) -> tab.add(
+            block,
+            LootTable.lootTable()
+                .withPool(
+                    tab.applyExplosionCondition(
+                        block,
+                        LootPool.lootPool()
+                            .setRolls(ConstantValue.exactly(1.0F))
+                            .add(
+                                LootItem.lootTableItem(block)
+                                    .when(
+                                        LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                            .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(
+                                                MineralFountainPressurizerBlock.PART,
+                                                Cube323PartHalf.BOTTOM_CENTER
+                                            ))
+                                    )
+                            )
+                    )
+                )
+        ))
         .item()
-        .recipe((ctx, prov) -> {
-            prov.storage(() -> Items.NETHERITE_SCRAP, RecipeCategory.MISC, ctx);
-        })
         .build()
         .register();
+    */
 
-//    public static final BlockEntry<Block> SILICON_BLOCK = NekoPlus.REGISTRUM
-//        .block("silicon_block", Block::new)
-//        .initialProperties(() -> Blocks.IRON_BLOCK)
-//        .tag(Tags.Blocks.STORAGE_BLOCKS, NPTags.Blocks.STORAGE_BLOCKS_SILICON)
-//        .item()
-//        .tag(Tags.Items.STORAGE_BLOCKS, NPTags.Items.STORAGE_BLOCKS_SILICON)
-//        .build()
-//        .register();
+    // Decoration Blocks
 
-    public static final BlockEntry<Block> TITANIUM_ALLOY_BLOCK = NekoPlus.REGISTRUM
-        .block("titanium_alloy_block", Block::new)
-        .initialProperties(() -> Blocks.NETHERITE_BLOCK)
-        .tag(Tags.Blocks.STORAGE_BLOCKS, NPTags.Blocks.STORAGE_BLOCKS_TITANIUM_ALLOY)
-        .item()
-        .tag(Tags.Items.STORAGE_BLOCKS, NPTags.Items.STORAGE_BLOCKS_TITANIUM_ALLOY)
-        .build()
+    public static final BlockEntry<InstructBlock> UPSIDEDOWN_QUESTION_MARK = NekoPlus.REGISTRUM
+        .block("upsidedown_question_mark", InstructBlock::new)
+        .initialProperties(() -> Blocks.STONE)
+        .properties(p -> p.noOcclusion().noCollission().lightLevel(state -> 10))
+        .blockstate(DataGenUtil::noExtraModelOrState)
+        .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+        .simpleItem()
         .register();
 
-    public static final BlockEntry<TitaniumAlloyAnvilBlock> TITANIUM_ALLOY_ANVIL = NekoPlus.REGISTRUM
-        .block("titanium_alloy_anvil", TitaniumAlloyAnvilBlock::new)
-        .initialProperties(() -> Blocks.ANVIL)
-        .properties(p -> p.pushReaction(PushReaction.NORMAL))
-        .tag(ModBlockTags.ANVIL_TIER_0, ModBlockTags.ANVIL_TIER_1, BlockTags.ANVIL, ModBlockTags.CANT_BROKEN_ANVIL, BlockTags.MINEABLE_WITH_PICKAXE)
-        .properties(p -> p.isValidSpawn(Blocks::never).strength(5.0f, 1200f))
-        .blockstate((ctx, prov) -> {
-            ModelFile modelFile = prov.models().getExistingFile(NekoPlus.location("block/titanium_alloy_anvil"));
-            prov.getVariantBuilder(ctx.get())
-                .forAllStates(blockState -> {
-                    Direction value = blockState.getValue(AnvilBlock.FACING);
-                    int yRot = ((int) value.toYRot()) % 360;
-                    return ConfiguredModel.builder()
-                        .rotationY(yRot)
-                        .modelFile(modelFile)
-                        .build();
-                });
-        })
-        .item()
-        .tag(ItemTags.ANVIL)
-        .recipe((src, ctx) -> {
-            ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, src.get())
-                .pattern("AAA")
-                .pattern(" B ")
-                .pattern("BBB")
-                .define('A', TITANIUM_ALLOY_BLOCK)
-                .define('B', NPItems.TITANIUM_ALLOY_INGOT)
-                .unlockedBy("has_" + ctx.safeName(TITANIUM_ALLOY_BLOCK), RegistrumRecipeProvider.has(TITANIUM_ALLOY_BLOCK))
-                .unlockedBy("has_" + ctx.safeName(NPItems.TITANIUM_ALLOY_INGOT), RegistrumRecipeProvider.has(NPItems.TITANIUM_ALLOY_INGOT))
-                .save(ctx);
-        })
-        .build()
+    public static final BlockEntry<InstructBlock> UPSIDEDOWN_EXCLAMATION_MARK = NekoPlus.REGISTRUM
+        .block("upsidedown_exclamation_mark", InstructBlock::new)
+        .initialProperties(() -> Blocks.STONE)
+        .properties(p -> p.noOcclusion().noCollission().lightLevel(state -> 10))
+        .blockstate(DataGenUtil::noExtraModelOrState)
+        .tag(BlockTags.MINEABLE_WITH_PICKAXE)
+        .simpleItem()
         .register();
+
+    private static <T extends BlockItem> void blockItemModel(
+        DataGenContext<Item, T> ctx,
+        RegistrumItemModelProvider prov
+    ) {
+        prov.withExistingParent(ctx.getName(), NekoPlus.location("block/" + ctx.getName()));
+    }
+
+    private static <T extends Item> void noItemModel(
+        DataGenContext<Item, T> ctx,
+        RegistrumItemModelProvider prov
+    ) {
+    }
+
+    public static ResourceLocation recipeLocation(String path) {
+        return NekoPlus.location(path);
+    }
 
     public static void setupRegistration() {
     }

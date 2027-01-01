@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "O": {
+      "item": "nekoplus:olivine"
+    },
+    "Q": {
+      "item": "anvilcraft:quartz_sand"
+    }
+  },
+  "pattern": [
+    "QO",
+    "OQ"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nekoplus:foundry_sand"
+  }
+}

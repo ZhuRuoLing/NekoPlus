@@ -1,0 +1,53 @@
+package icu.takeneko.nekoplus.mixin.anvilcraft.overclocking;
+
+import dev.dubhe.anvilcraft.block.SmartBlockPlacerBlock;
+import icu.takeneko.nekoplus.all.NPItems;
+import icu.takeneko.nekoplus.internal.SmartBlockPlacerBlockEntityInternals;
+import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import org.spongepowered.asm.mixin.Mixin;
+
+@Mixin(SmartBlockPlacerBlock.class)
+public abstract class SmartBlockPlacerBlockMixin extends BaseEntityBlock {
+
+    public SmartBlockPlacerBlockMixin(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    protected ItemInteractionResult useItemOn(
+        ItemStack itemStack,
+        BlockState state,
+        Level level,
+        BlockPos pos,
+        Player player,
+        InteractionHand hand,
+        BlockHitResult hitResult
+    ) {
+        if (!itemStack.is(NPItems.STABILIZE_POWDER)) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (level.isClientSide()) {
+            level.playSound(player, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS);
+            return ItemInteractionResult.SUCCESS;
+        }
+        if (level.getBlockEntity(pos) instanceof SmartBlockPlacerBlockEntityInternals.Extension extension) {
+            extension.toggleOverclock();
+            if (!player.getAbilities().instabuild) {
+                itemStack.shrink(1);
+                player.setItemInHand(hand, itemStack);
+            }
+            return ItemInteractionResult.CONSUME;
+        }
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+}

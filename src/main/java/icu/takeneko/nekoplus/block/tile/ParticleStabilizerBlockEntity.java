@@ -10,18 +10,20 @@ import dev.dubhe.anvilcraft.api.event.AnvilEvent;
 import dev.dubhe.anvilcraft.api.power.PowerGrid;
 import icu.takeneko.nekoplus.all.NPSoundEvents;
 import icu.takeneko.nekoplus.block.ParticleStabilizerBlock;
+import icu.takeneko.nekoplus.client.sound.LoopingBlockSoundInstance;
+import icu.takeneko.nekoplus.config.NPConfig;
 import icu.takeneko.nekoplus.content.tile.logic.stabilizer.ParticleStabilizerLogic;
 import icu.takeneko.nekoplus.content.tile.logic.stabilizer.ParticleStabilizerLogicHost;
-import icu.takeneko.nekoplus.client.sound.LoopingBlockSoundInstance;
+import icu.takeneko.nekoplus.foundation.Tickable;
 import icu.takeneko.nekoplus.foundation.block.tile.NPOverclockablePowerConsumer;
 import icu.takeneko.nekoplus.foundation.block.tile.NPSynedBlockEntity;
 import icu.takeneko.nekoplus.foundation.block.tile.NPUIBlock;
-import icu.takeneko.nekoplus.foundation.block.tile.Overclockable;
-import icu.takeneko.nekoplus.foundation.Tickable;
+import icu.takeneko.nekoplus.foundation.client.sound.LoopingSoundController;
 import icu.takeneko.nekoplus.foundation.inventory.NPItemHandler;
-import icu.takeneko.nekoplus.foundation.inventory.NPItemHandlerSlice;
 import icu.takeneko.nekoplus.foundation.inventory.NPItemHandlerOwner;
+import icu.takeneko.nekoplus.foundation.inventory.NPItemHandlerSlice;
 import icu.takeneko.nekoplus.foundation.ui.NPUI;
+import icu.takeneko.nekoplus.internal.OverclockToggleable;
 import icu.takeneko.nekoplus.recipe.AirCondensingRecipe;
 import icu.takeneko.nekoplus.ui.ParticleStabilizerUI;
 import lombok.Getter;
@@ -35,15 +37,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
-import org.jetbrains.annotations.Nullable;
-
+import org.jspecify.annotations.Nullable;
 
 @SuppressWarnings("DataFlowIssue")
 public class ParticleStabilizerBlockEntity
     extends NPSynedBlockEntity
-    implements NPOverclockablePowerConsumer, NPUIBlock.Provider, Tickable, NPItemHandlerOwner, Overclockable, ParticleStabilizerLogicHost {
+    implements NPOverclockablePowerConsumer, NPUIBlock.Provider, Tickable, NPItemHandlerOwner, OverclockToggleable, ParticleStabilizerLogicHost {
 
     public static final int MACHINE_COOLDOWN = 30 * 20;
 
@@ -51,11 +50,11 @@ public class ParticleStabilizerBlockEntity
 
     @Persisted
     @Getter
-    private final NPItemHandler itemHandler = new NPItemHandler(5, this);
+    private final NPItemHandler itemHandler = new NPItemHandler(6, this);
 
     @Getter
     @Setter
-    private PowerGrid grid;
+    private @Nullable PowerGrid grid;
 
     @Persisted
     @DescSynced
@@ -88,16 +87,20 @@ public class ParticleStabilizerBlockEntity
 
     @Getter
     @Setter
-    @Nullable
-    private AirCondensingRecipe currentRecipe;
+    private @Nullable AirCondensingRecipe currentRecipe;
 
     @Getter
     @DescSynced
     @RequireRerender
     private boolean isWorking;
 
-    @OnlyIn(Dist.CLIENT)
-    private LoopingBlockSoundInstance soundInstance;
+    @Getter
+    @DescSynced
+    private boolean isOverclockEnabled = false;
+
+    @Getter
+    @Setter
+    private @Nullable LoopingSoundController soundController;
 
     private final ParticleStabilizerLogic logic = new ParticleStabilizerLogic.Impl();
 
@@ -112,13 +115,23 @@ public class ParticleStabilizerBlockEntity
     @Override
     public void tick() {
         flushState();
+        if (level == null) return;
         BlockState newState = getBlockState().setValue(ParticleStabilizerBlock.OVERLOAD, isOverload);
         newState = newState.setValue(ParticleStabilizerBlock.COOLING, state == State.COOLING);
         level.setBlock(getPos(), newState, Block.UPDATE_ALL);
         if (this.isOverload) {
             if (this.progress != 0) {
                 BlockPos pos = this.getPos();
-                level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), NPSoundEvents.INTERRUPT.get(), SoundSource.BLOCKS, 0.5f, 1);
+                level.playSound(
+                    null,
+                    pos.getX(),
+                    pos.getY(),
+                    pos.getZ(),
+                    NPSoundEvents.INTERRUPT.get(),
+                    SoundSource.BLOCKS,
+                    0.5f,
+                    1
+                );
                 this.progress = 0;
             }
             return;
@@ -133,26 +146,18 @@ public class ParticleStabilizerBlockEntity
         isWorking = this.currentRecipe != null;
     }
 
+    public boolean handleCollision(AnvilEvent.CollisionBlock event) {
+        if (!(event.getEntity() instanceof FallingBlockEntity fallingBlockEntity)) {
+            return false;
+        }
+        return logic.handleCollision(this, fallingBlockEntity, event.getSpeed(), event);
+    }
+
     @Override
-    @OnlyIn(Dist.CLIENT)
     public void scheduleRenderUpdate() {
         super.scheduleRenderUpdate();
-        if ((isWorking || this.state == State.COOLING) && !isOverload) {
-            if (soundInstance != null) {
-                soundInstance.stopNow();
-            }
-            soundInstance = new LoopingBlockSoundInstance(
-                NPSoundEvents.PARTICLE_STABILIZER_WORKING.get(),
-                SoundSource.BLOCKS,
-                this
-            );
-
-            Minecraft.getInstance().getSoundManager().play(soundInstance);
-        } else {
-            if (soundInstance != null) {
-                soundInstance.stopNow();
-                soundInstance = null;
-            }
+        if (level != null && level.isClientSide()) {
+            ClientSupport.INSTANCE.handleSoundUpdates(this);
         }
     }
 
@@ -177,10 +182,6 @@ public class ParticleStabilizerBlockEntity
         return getBlockPos();
     }
 
-    public boolean acceptCollision(FallingBlockEntity entity, double speed, AnvilEvent.CollisionBlock event) {
-        return logic.handleCollision(this, entity, speed, event);
-    }
-
     @Override
     public void onContentChanged() {
         setChanged();
@@ -188,7 +189,7 @@ public class ParticleStabilizerBlockEntity
 
     @Override
     public boolean isItemValid(int slot, ItemStack stack) {
-        if (slot == 0) {
+        if (slot <= 1) {
             return logic.isValidTriggerItem(stack);
         }
         return true;
@@ -196,12 +197,12 @@ public class ParticleStabilizerBlockEntity
 
     @Override
     public int getBaseOverclockCost() {
-        return 32;
+        return NPConfig.PARTICLE_STABILIZER_BASE_OVERCLOCK_COST.getAsInt();
     }
 
     @Override
     public int maxOverclockRatio() {
-        return 100;
+        return NPConfig.PARTICLE_STABILIZER_MAX_OVERCLOCK_RATIO.getAsInt();
     }
 
     @Override
@@ -211,7 +212,7 @@ public class ParticleStabilizerBlockEntity
 
     @Override
     public boolean isOverclockable() {
-        return this.state == State.COOLING;
+        return this.state == State.COOLING && isOverclockEnabled;
     }
 
     @Override
@@ -231,27 +232,48 @@ public class ParticleStabilizerBlockEntity
 
     @Override
     public ItemStack tryConsumeTriggerItem() {
-        return itemHandler.slice(0, 1).extractItem(0, 1, false);
+        return itemHandler.extractItem(0, 1, false);
+    }
+
+    @Override
+    public ItemStack getSecondInputItem() {
+        return itemHandler.getStackInSlot(1);
+    }
+
+    @Override
+    public int getSecondInputCount() {
+        return itemHandler.getStackInSlot(1).getCount();
+    }
+
+    @Override
+    public ItemStack tryConsumeSecondInput(int amount) {
+        if (amount <= 0) return ItemStack.EMPTY;
+        return itemHandler.extractItem(1, amount, false);
     }
 
     @Override
     public NPItemHandlerSlice getOutputItemHandler() {
-        return itemHandler.slice(1, 5);
+        return itemHandler.slice(2, 6, true);
     }
 
     @Override
     public boolean hasValidWorkingState() {
-        return !this.isOverload && this.state == ParticleStabilizerBlockEntity.State.WORKING;
+        return !this.isOverload && this.state == State.WORKING;
     }
 
     @Override
     public void resetCooldown() {
-        this.countdown = ParticleStabilizerBlockEntity.MACHINE_COOLDOWN;
+        this.countdown = MACHINE_COOLDOWN;
+    }
+
+    @Override
+    public void setCooldown(int cooldown) {
+        this.countdown = cooldown;
     }
 
     @Override
     public void resetState() {
-        this.state = ParticleStabilizerBlockEntity.State.COOLING;
+        this.state = State.COOLING;
     }
 
     @Override
@@ -259,7 +281,53 @@ public class ParticleStabilizerBlockEntity
         return NPUI.of(new ParticleStabilizerUI(this), holder);
     }
 
+    @Override
+    public void toggleOverclock() {
+        isOverclockEnabled = !isOverclockEnabled;
+        setChanged();
+    }
+
     public enum State {
         COOLING, WORKING
+    }
+
+    private static class ClientSupport {
+        public static final ClientSupport INSTANCE = new ClientSupport();
+
+        public void handleSoundUpdates(ParticleStabilizerBlockEntity blockEntity) {
+            if ((blockEntity.isWorking || blockEntity.state == State.COOLING) && !blockEntity.isOverload) {
+                if (blockEntity.soundController != null) {
+                    blockEntity.soundController.stopNow();
+                }
+
+                blockEntity.soundController = new LoopingSoundController() {
+                    private boolean shouldPlay = true;
+
+                    @Override
+                    public boolean shouldSoundStop() {
+                        return !shouldPlay;
+                    }
+
+                    @Override
+                    public void stopNow() {
+                        shouldPlay = false;
+                    }
+                };
+
+                LoopingBlockSoundInstance<?> soundInstance = new LoopingBlockSoundInstance<>(
+                    NPSoundEvents.PARTICLE_STABILIZER_WORKING.get(),
+                    SoundSource.BLOCKS,
+                    blockEntity,
+                    blockEntity.soundController
+                );
+
+                Minecraft.getInstance().getSoundManager().play(soundInstance);
+            } else {
+                if (blockEntity.soundController != null) {
+                    blockEntity.soundController.stopNow();
+                    blockEntity.soundController = null;
+                }
+            }
+        }
     }
 }

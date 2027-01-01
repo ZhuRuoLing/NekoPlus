@@ -44,6 +44,7 @@ repositories {
         url = "https://maven.blamejared.com/"
         content {
             includeGroup "mezz.jei"
+            includeGroupByRegex "net\\.mezzdev.*"
         }
     }
     maven {

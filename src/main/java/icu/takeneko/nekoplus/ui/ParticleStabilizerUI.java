@@ -16,6 +16,7 @@ public class ParticleStabilizerUI extends NPUI<ParticleStabilizerBlockEntity> im
 
     public ParticleStabilizerUI(ParticleStabilizerBlockEntity blockEntity) {
         super(blockEntity, Component.translatable("block.nekoplus.particle_stabilizer"));
+        addTitle();
         ProgressBar progressBar = new ProgressBar()
             .setValue(0.5f)
             .label(l -> l.setText(""))
@@ -27,31 +28,39 @@ public class ParticleStabilizerUI extends NPUI<ParticleStabilizerBlockEntity> im
                 it.style(it1 -> it1.backgroundTexture(NPGuiResources.PROGRESS_ARROW_BG))
                     .layout(lyt -> lyt.paddingAll(0))
             );
-        progressBar.bind(DataBindingBuilder.floatValS2C(() -> blockEntity.getProgress() / ((float) blockEntity.getMaxProgress())).build());
+        progressBar.bind(
+            DataBindingBuilder.floatValS2C(
+                () -> blockEntity.getProgress() / ((float) blockEntity.getMaxProgress())
+            ).build()
+        );
         progressBar.layout(it -> it.minWidth(20).minHeight(20));
         progressBar.progressBarStyle(it -> it.interpolate(false));
         addChildren(
-            horizontalLayout(
-                new ItemSlot()
-                    .bind(blockEntity.getItemHandler(), 0)
-                    .addClass("bordered_slot"),
+            row(
+                column(
+                    new ItemSlot()
+                        .bind(blockEntity.getItemHandler(), 0)
+                        .addClass("bordered_slot"),
+                    new ItemSlot()
+                        .bind(blockEntity.getItemHandler(), 1)
+                        .addClass("bordered_slot")
+                ),
                 progressBar,
                 div(
-                    horizontalLayout(
+                    row(
                         new ItemSlot()
-                            .bind(blockEntity.getItemHandler(), 1),
+                            .bind(blockEntity.getItemHandler(), 2),
                         new ItemSlot()
-                            .bind(blockEntity.getItemHandler(), 2)
+                            .bind(blockEntity.getItemHandler(), 3)
                     ),
-                    horizontalLayout(
+                    row(
                         new ItemSlot()
-                            .bind(blockEntity.getItemHandler(), 3),
+                            .bind(blockEntity.getItemHandler(), 4),
                         new ItemSlot()
-                            .bind(blockEntity.getItemHandler(), 4)
+                            .bind(blockEntity.getItemHandler(), 5)
                     )
-                ).layout(l ->
-                    l.minWidth(0)
-                ).addClass("bordered")
+                ).layout(l -> l.minWidth(0))
+                    .addClass("bordered")
             ).layout(l ->
                 l.alignItems(AlignItems.CENTER)
                     .justifyContent(AlignContent.SPACE_EVENLY)

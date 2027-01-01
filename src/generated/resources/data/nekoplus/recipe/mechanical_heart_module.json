@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": {
+      "item": "nekoplus:enhancement_module_base"
+    },
+    "B": {
+      "item": "anvilcraft:magnetoelectric_core"
+    },
+    "C": {
+      "item": "anvilcraft:magnetic_chute"
+    },
+    "D": {
+      "item": "anvilcraft:capacitor"
+    },
+    "E": {
+      "item": "anvilcraft:fluid_tank"
+    }
+  },
+  "pattern": [
+    "BCB",
+    "DED",
+    "BAB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nekoplus:mechanical_heart_module"
+  }
+}
