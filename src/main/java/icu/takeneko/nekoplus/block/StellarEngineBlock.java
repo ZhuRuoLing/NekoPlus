@@ -4,7 +4,6 @@ import com.mojang.serialization.MapCodec;
 import icu.takeneko.nekoplus.all.NPBlockEntities;
 import icu.takeneko.nekoplus.block.tile.StellarEngineBlockEntity;
 import icu.takeneko.nekoplus.foundation.block.NPTranslucentEntityBlock;
-import icu.takeneko.nekoplus.foundation.block.tile.SpecialRendererBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -17,7 +16,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import org.jetbrains.annotations.Nullable;
 
-public class StellarEngineBlock extends NPTranslucentEntityBlock implements SpecialRendererBlock {
+public class StellarEngineBlock extends NPTranslucentEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     public StellarEngineBlock(Properties properties) {

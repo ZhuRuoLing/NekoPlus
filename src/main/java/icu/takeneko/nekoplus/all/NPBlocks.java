@@ -7,8 +7,6 @@ import dev.dubhe.anvilcraft.init.block.ModBlocks;
 import dev.dubhe.anvilcraft.init.item.ModItemTags;
 import dev.dubhe.anvilcraft.init.item.ModItems;
 import icu.takeneko.nekoplus.NekoPlus;
-import icu.takeneko.nekoplus.block.FusionReactorControllerBlock;
-import icu.takeneko.nekoplus.block.NPHatchBlock;
 import icu.takeneko.nekoplus.block.HighEnergyLaserBlock;
 import icu.takeneko.nekoplus.block.ParticleStabilizerBlock;
 import icu.takeneko.nekoplus.block.ProgrammableLogicGateBlock;
@@ -16,9 +14,6 @@ import icu.takeneko.nekoplus.block.StellarEngineBlock;
 import icu.takeneko.nekoplus.block.TardisBlock;
 import icu.takeneko.nekoplus.block.TitaniumAlloyAnvilBlock;
 import icu.takeneko.nekoplus.block.property.Part3;
-import icu.takeneko.nekoplus.foundation.block.tile.hatch.NPHatchTypes;
-import icu.takeneko.nekoplus.foundation.block.tile.hatch.HatchType;
-import icu.takeneko.nekoplus.util.ModelUtils;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -120,10 +115,8 @@ public class NPBlocks {
                 .save(prov);
         })
         .model((ctx, prov) -> {
-            ModelUtils.wrapDefaultBlockItemTransform(
-                prov.withExistingParent(ctx.getName(), NekoPlus.location("block/particle_stabilizer_parent"))
-                    .texture("1", NekoPlus.location("block/particle_stabilizer"))
-            );
+            prov.withExistingParent(ctx.getName(), NekoPlus.location("block/particle_stabilizer_parent"))
+                .texture("1", NekoPlus.location("block/particle_stabilizer"));
         })
         .build()
         .register();
@@ -270,10 +263,8 @@ public class NPBlocks {
         .item()
         .properties(p -> p.rarity(Rarity.EPIC))
         .model((ctx, prov) -> {
-            ModelUtils.wrapDefaultBlockItemTransform(
-                prov.getBuilder(ctx.getName())
-                    .parent(new ModelFile.UncheckedModelFile("builtin/entity"))
-            );
+            prov.getBuilder(ctx.getName())
+                .parent(new ModelFile.UncheckedModelFile("builtin/entity"));
         })
         .build()
         .register();
@@ -316,10 +307,8 @@ public class NPBlocks {
         .item()
         .properties(p -> p.rarity(Rarity.EPIC))
         .model((ctx, prov) -> {
-            ModelUtils.wrapDefaultBlockItemTransform(
-                prov.getBuilder(ctx.getName())
-                    .parent(new ModelFile.UncheckedModelFile("builtin/entity"))
-            );
+            prov.getBuilder(ctx.getName())
+                .parent(new ModelFile.UncheckedModelFile("builtin/entity"));
         })
         .build()
         .register();
@@ -385,93 +374,6 @@ public class NPBlocks {
         })
         .build()
         .register();
-
-    public static final BlockEntry<FusionReactorControllerBlock> FUSION_REACTOR_CONTROLLER = NekoPlus.REGISTRUM
-        .block("fusion_reactor_controller", FusionReactorControllerBlock::new)
-        .lang("Fusion Reactor Integrated Controller MK1")
-        .blockstate((ctx, prov) -> {
-            ModelFile modelFile = prov.models()
-                .withExistingParent(ctx.getName(), NekoPlus.location("block/hatch_base"))
-                .texture("all", NekoPlus.location("block/royal_steel_casing"))
-                .texture("overlay", NekoPlus.location("block/laser_confinement_fusion"));
-
-            prov.getVariantBuilder(ctx.get())
-                .forAllStates(blockState -> {
-                    Direction facing = blockState.getValue(FusionReactorControllerBlock.FACING);
-                    int yRot = facing.getAxis() != Direction.Axis.Y ? ((int) facing.toYRot() + 180) % 360 : 0;
-                    int xRot = 0;
-                    if (facing.getAxis() == Direction.Axis.Y) {
-                        if (facing == Direction.DOWN) {
-                            xRot = 180;
-                        }
-                    } else {
-                        xRot = 90;
-                    }
-                    return ConfiguredModel
-                        .builder()
-                        .rotationX(xRot)
-                        .rotationY(yRot)
-                        .uvLock(true)
-                        .modelFile(modelFile)
-                        .build();
-                });
-        })
-        .item()
-        .properties(p -> p.rarity(Rarity.EPIC))
-        .recipe((ctx, prov) -> {
-        })
-        .build()
-        .register();
-
-    public static final BlockEntry<NPHatchBlock> ITEM_INPUT_HATCH = hatch(NPHatchTypes.ITEM, true, ModBlocks.CHUTE);
-
-    public static final BlockEntry<NPHatchBlock> ITEM_OUTPUT_HATCH = hatch(NPHatchTypes.ITEM, false, ModBlocks.CHUTE);
-
-    public static final BlockEntry<NPHatchBlock> ENERGY_OUTPUT_HATCH = hatch(NPHatchTypes.ENERGY, false, ModItems.SUPER_CAPACITOR_EMPTY);
-
-    public static BlockEntry<NPHatchBlock> hatch(HatchType<?> type, boolean isInput, ItemLike recipeItem) {
-        String id = type.getSerializedName() + (isInput ? "_input" : "_output") + "_hatch";
-        return NekoPlus.REGISTRUM
-            .block(id, p -> new NPHatchBlock(p, type, isInput))
-            .blockstate((ctx, prov) -> {
-                ModelFile modelFile = prov.models()
-                    .withExistingParent(ctx.getName(), NekoPlus.location("block/hatch_base"))
-                    .texture("all", NekoPlus.location("block/royal_steel_casing"))
-                    .texture("overlay", NekoPlus.location("block/" + "hatch_" + type.getSerializedName() + (isInput ? "_input" : "_output")));
-
-                prov.getVariantBuilder(ctx.get())
-                    .forAllStates(blockState -> {
-                        Direction facing = blockState.getValue(NPHatchBlock.FACING);
-                        int yRot = facing.getAxis() != Direction.Axis.Y ? ((int) facing.toYRot() + 180) % 360 : 0;
-                        int xRot = 0;
-                        if (facing.getAxis() == Direction.Axis.Y) {
-                            if (facing == Direction.DOWN) {
-                                xRot = 180;
-                            }
-                        } else {
-                            xRot = 90;
-                        }
-                        return ConfiguredModel
-                            .builder()
-                            .rotationX(xRot)
-                            .rotationY(yRot)
-                            .uvLock(true)
-                            .modelFile(modelFile)
-                            .build();
-                    });
-            })
-            .item()
-            .recipe((ctx, prov) -> {
-                ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, ctx.get())
-                    .requires(recipeItem)
-                    .requires(ROYAL_STEEL_CASING)
-                    .unlockedBy("has_" + prov.safeName(recipeItem), RegistrumRecipeProvider.has(recipeItem))
-                    .unlockedBy("has_" + prov.safeName(ROYAL_STEEL_CASING), RegistrumRecipeProvider.has(ROYAL_STEEL_CASING))
-                    .save(prov);
-            })
-            .build()
-            .register();
-    }
 
     public static void setupRegistration() {
     }

@@ -4,21 +4,13 @@
   "package": "icu.takeneko.nekoplus.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "anvilcraft.AnvilEventListenerMixin",
-    "anvilcraft.BaseLaserBlockEntityMixin",
     "anvilcraft.ChargerBlockEntityMixin",
     "anvilcraft.ChargerBlockMixin",
-    "anvilcraft.GiantAnvilShockEventListenerMixin",
-    "anvilcraft.LaserEmitPacketMixin",
     "anvilcraft.PowerGridMixin",
     "anvilcraft.ServerBlockEntityEventListenerMixin",
-    "anvilcraft.SimplePowerGridMixin",
     "anvilcraft.StampingPlatformMixin"
   ],
   "client": [
-    "anvilcraft.LaserBlockRendererMixin",
-    "minecraft.GlDebugMixin",
-    "minecraft.TextureManagerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

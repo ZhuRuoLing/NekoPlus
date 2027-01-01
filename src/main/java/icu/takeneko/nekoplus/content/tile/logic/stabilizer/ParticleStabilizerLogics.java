@@ -5,7 +5,6 @@ import icu.takeneko.nekoplus.all.NPItems;
 import icu.takeneko.nekoplus.all.NPRecipeTypes;
 import icu.takeneko.nekoplus.foundation.recipes.SingleRecipeInput;
 import icu.takeneko.nekoplus.recipe.AirCondensingRecipe;
-import icu.takeneko.nekoplus.util.ContainerUtil;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.item.FallingBlockEntity;
@@ -15,6 +14,7 @@ import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSet;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 import java.util.Objects;
@@ -66,7 +66,7 @@ public enum ParticleStabilizerLogics implements ParticleStabilizerLogic {
                     float v = currentRecipe.getProbability().getFloat(context);
                     if (host.getLevel().random.nextFloat() < v) {
                         for (ItemStack result : currentRecipe.getResults()) {
-                            ContainerUtil.insertItem(host.getOutputItemHandler(), result.copy());
+                            ItemHandlerHelper.insertItemStacked(host.getOutputItemHandler(), result.copy(), false);
                         }
                     }
                 } else {

@@ -67,8 +67,8 @@ public class AirCondensingRecipeCategory implements IRecipeCategory<RecipeHolder
         guiGraphics.pose().popPose();
         arrowIn.draw(guiGraphics, 54, 30);
         arrowOutputFromBelow.draw(guiGraphics, 92, 29);
-        JeiSlotUtil.drawInputSlots(guiGraphics, slotDefault, 1);
-        JeiSlotUtil.drawOutputSlots(guiGraphics, slotDefault, recipe.value().getResults().size());
+        JeiSlotUtil.drawDefaultInputSlots(guiGraphics, slotDefault, 1);
+        JeiSlotUtil.drawDefaultOutputSlots(guiGraphics, slotDefault, recipe.value().getResults().size());
     }
 
     @Override

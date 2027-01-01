@@ -20,7 +20,7 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.math.Axis;
 import dev.dubhe.anvilcraft.client.init.ModShaders;
 import dev.dubhe.anvilcraft.client.support.RenderSupport;
-import dev.dubhe.anvilcraft.util.MathUtil;
+import dev.anvilcraft.lib.v2.util.MathUtil;
 import dev.dubhe.anvilcraft.util.VertexConsumerWithPose;
 import icu.takeneko.nekoplus.content.tile.logic.fpg.PinMode;
 import icu.takeneko.nekoplus.util.ClientSupport;

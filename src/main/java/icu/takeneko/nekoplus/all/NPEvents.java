@@ -2,32 +2,10 @@ package icu.takeneko.nekoplus.all;
 
 import com.lowdragmc.lowdraglib2.gui.holder.ModularUIScreen;
 import com.lowdragmc.lowdraglib2.gui.ui.UIElement;
-import dev.anvilcraft.lib.v2.recipe.AnvilLibRecipe;
-import dev.dubhe.anvilcraft.api.entity.fakeplayer.AnvilCraftFakePlayers;
-import dev.dubhe.anvilcraft.api.event.AnvilEvent;
-import dev.dubhe.anvilcraft.block.StampingPlatformBlock;
-import dev.dubhe.anvilcraft.init.block.ModBlocks;
 import icu.takeneko.nekoplus.foundation.Tickable;
-import icu.takeneko.nekoplus.foundation.block.tile.BlockCollisionEventReceiver;
-import icu.takeneko.nekoplus.foundation.block.tile.hatch.logic.HatchLogic;
-import icu.takeneko.nekoplus.internal.StampingPlatformsInternals;
-import icu.takeneko.nekoplus.recipe.LaserEtchingRecipe;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.SingleRecipeInput;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -37,10 +15,6 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-
-import java.util.List;
-import java.util.Optional;
 
 @EventBusSubscriber
 public class NPEvents {
@@ -51,125 +25,10 @@ public class NPEvents {
             NPBlockEntities.PARTICLE_STABILIZER.get(),
             (a, v) -> {
                 if (v == null) return a.getItemHandler();
-                if (v == Direction.DOWN) return a.getItemHandler().slice(1, 5, true);
-                return a.getItemHandler().slice(0, 1);
+                if (v == Direction.DOWN) return a.getItemHandler().slice(2, 6, true);
+                return a.getItemHandler().slice(0, 2);
             }
         );
-
-        event.registerBlockEntity(
-            Capabilities.ItemHandler.BLOCK,
-            NPBlockEntities.ITEM_INPUT_HATCH.get(),
-            HatchLogic::getCapability
-        );
-
-        event.registerBlockEntity(
-            Capabilities.ItemHandler.BLOCK,
-            NPBlockEntities.ITEM_OUTPUT_HATCH.get(),
-            HatchLogic::getCapability
-        );
-
-        event.registerBlockEntity(
-            Capabilities.EnergyStorage.BLOCK,
-            NPBlockEntities.ENERGY_OUTPUT_HATCH.get(),
-            HatchLogic::getCapability
-        );
-    }
-
-    @SubscribeEvent(priority = EventPriority.HIGH)
-    public static void on(AnvilEvent.CollisionBlock event) {
-        Level level = event.getLevel();
-        if (level instanceof ClientLevel) return;
-        BlockPos pos = event.getPos();
-        BlockEntity blockEntity = level.getBlockEntity(pos);
-
-        if (blockEntity instanceof BlockCollisionEventReceiver receiver) {
-            if (receiver.acceptCollision(event.getEntity(), event.getSpeed(), event)) {
-                event.setCanceled(true);
-            }
-        }
-    }
-
-    @SubscribeEvent
-    public static void on(PlayerInteractEvent.RightClickBlock event) {
-        if (event.getEntity() == AnvilCraftFakePlayers.anvilcraftBlockPlacer.getPlayer()) {
-            //event.setUseBlock(TriState.FALSE);
-        }
-    }
-
-    @SubscribeEvent
-    public static void onLandOnStampingPlatform(AnvilEvent.OnLand event) {
-        BlockPos eventPos = event.getPos();
-        Level level = event.getLevel();
-        BlockState blockState = level.getBlockState(eventPos.below());
-        if (!blockState.is(ModBlocks.STAMPING_PLATFORM)) return;
-        if (!blockState.getValue(StampingPlatformsInternals.LASER_TARGETED)) return;
-        Direction facing = blockState.getValue(StampingPlatformBlock.FACING);
-        Vec3 motion = new Vec3(facing.getStepX(), -0.4, facing.getStepZ()).scale(0.2);
-        Vec3 position = eventPos.below().getBottomCenter().add(facing.getStepX() * 0.5 + 0.25 * facing.getStepX(), 0.55, facing.getStepZ() * 0.5 + 0.25 * facing.getStepX());
-        AABB box = new AABB(eventPos.below());
-        List<ItemEntity> entities = level.getEntitiesOfClass(ItemEntity.class, box);
-        int anvilEfficency = AnvilLibRecipe.CONFIG.inWorldRecipeMaxEfficiency;
-        for (ItemEntity entity : entities) {
-            if (anvilEfficency <= 0) return;
-            ItemStack itemStack = entity.getItem();
-            boolean shouldStopCrafting = false;
-            int count = itemStack.getCount();
-            int actualCount;
-            if (count > anvilEfficency) {
-                actualCount = anvilEfficency;
-                ItemEntity unprocessed = new ItemEntity(
-                    entity.level(),
-                    entity.getX(),
-                    entity.getY(),
-                    entity.getZ(),
-                    entity.getItem().copyWithCount(count - anvilEfficency)
-                );
-                level.addFreshEntity(unprocessed);
-                shouldStopCrafting = true;
-            } else {
-                anvilEfficency -= count;
-                actualCount = count;
-            }
-            SingleRecipeInput input = new SingleRecipeInput(itemStack.copyWithCount(actualCount));
-            ServerLevel serverLevel = (ServerLevel) level;
-            Optional<RecipeHolder<LaserEtchingRecipe>> recipeHolderOptional = serverLevel.getRecipeManager().getRecipeFor(NPRecipeTypes.LASER_ETCHING, input, serverLevel);
-            if (recipeHolderOptional.isPresent() && actualCount != 0) {
-                entity.discard();
-                LaserEtchingRecipe recipe = recipeHolderOptional.get().value();
-                ItemStack result = recipe.output().getResult(serverLevel);
-                result = result.copyWithCount(result.getCount() * actualCount);
-                int maxStackSize = result.getMaxStackSize();
-                while (result.getCount() > maxStackSize) {
-                    result.setCount(result.getCount() - maxStackSize);
-                    ItemEntity resultEntity = new ItemEntity(
-                        entity.level(),
-                        0,
-                        0,
-                        0,
-                        result.copyWithCount(maxStackSize)
-                    );
-                    resultEntity.setDeltaMovement(motion);
-                    resultEntity.setPos(position);
-                    serverLevel.addFreshEntity(resultEntity);
-                }
-                if (!result.isEmpty()) {
-                    ItemEntity resultEntity = new ItemEntity(
-                        entity.level(),
-                        0,
-                        0,
-                        0,
-                        result
-                    );
-                    resultEntity.setDeltaMovement(motion);
-                    resultEntity.setPos(position);
-                    serverLevel.addFreshEntity(resultEntity);
-                }
-            }
-            if (shouldStopCrafting) {
-                break;
-            }
-        }
-
     }
 
     @SubscribeEvent

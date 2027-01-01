@@ -3,7 +3,6 @@ package icu.takeneko.nekoplus.block;
 import com.lowdragmc.lowdraglib2.gui.factory.BlockUIMenuType;
 import com.mojang.serialization.MapCodec;
 import dev.dubhe.anvilcraft.init.item.ModItems;
-import dev.dubhe.anvilcraft.util.Util;
 import icu.takeneko.nekoplus.all.NPBlockEntities;
 import icu.takeneko.nekoplus.block.tile.ProgrammableLogicGateBlockEntity;
 import icu.takeneko.nekoplus.foundation.block.tile.NPUIBlock;
@@ -93,7 +92,14 @@ public class ProgrammableLogicGateBlock extends BaseEntityBlock implements NPUIB
                 return ItemInteractionResult.SUCCESS;
             }
             if (level.getBlockEntity(pos) instanceof ProgrammableLogicGateBlockEntity blockEntity) {
-                return Util.interactionResultConverter().apply(blockEntity.useDisk(level, player, hand, player.getItemInHand(hand), hitResult));
+                InteractionResult result = blockEntity.useDisk(level, player, hand, player.getItemInHand(hand), hitResult);
+                return switch (result) {
+                    case SUCCESS, SUCCESS_NO_ITEM_USED -> ItemInteractionResult.SUCCESS;
+                    case CONSUME -> ItemInteractionResult.CONSUME;
+                    case CONSUME_PARTIAL -> ItemInteractionResult.CONSUME_PARTIAL;
+                    case FAIL -> ItemInteractionResult.FAIL;
+                    case PASS -> ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+                };
             }
         }
         return super.useItemOn(stack, state, level, pos, player, hand, hitResult);

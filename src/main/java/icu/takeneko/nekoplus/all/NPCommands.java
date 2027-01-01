@@ -18,10 +18,10 @@ public class NPCommands {
     public static void on(RegisterClientCommandsEvent e) {
         CommandDispatcher<CommandSourceStack> dispatcher = e.getDispatcher();
         dispatcher.register(
-            Commands.literal("heClientInspection").
-                then(
-                    Commands.argument("pos", BlockPosArgument.blockPos()).
-                        executes(context -> {
+            Commands.literal("npClientInspection")
+                .then(
+                    Commands.argument("pos", BlockPosArgument.blockPos())
+                        .executes(context -> {
                             BlockPos pos = context.getArgument("pos", WorldCoordinates.class).getBlockPos(context.getSource());
                             Level level = context.getSource().getUnsidedLevel();
                             if (level.getBlockEntity(pos) instanceof NPInspectionSupported inspectionSupported) {

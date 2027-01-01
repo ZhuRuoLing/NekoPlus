@@ -13,7 +13,6 @@ import icu.takeneko.nekoplus.block.ParticleStabilizerBlock;
 import icu.takeneko.nekoplus.content.tile.logic.stabilizer.ParticleStabilizerLogic;
 import icu.takeneko.nekoplus.content.tile.logic.stabilizer.ParticleStabilizerLogicHost;
 import icu.takeneko.nekoplus.client.sound.LoopingBlockSoundInstance;
-import icu.takeneko.nekoplus.foundation.block.tile.BlockCollisionEventReceiver;
 import icu.takeneko.nekoplus.foundation.block.tile.NPOverclockablePowerConsumer;
 import icu.takeneko.nekoplus.foundation.block.tile.NPSynedBlockEntity;
 import icu.takeneko.nekoplus.foundation.block.tile.NPUIBlock;
@@ -44,7 +43,7 @@ import org.jetbrains.annotations.Nullable;
 @SuppressWarnings("DataFlowIssue")
 public class ParticleStabilizerBlockEntity
     extends NPSynedBlockEntity
-    implements NPOverclockablePowerConsumer, NPUIBlock.Provider, Tickable, BlockCollisionEventReceiver, NPItemHandlerOwner, Overclockable, ParticleStabilizerLogicHost {
+    implements NPOverclockablePowerConsumer, NPUIBlock.Provider, Tickable, NPItemHandlerOwner, Overclockable, ParticleStabilizerLogicHost {
 
     public static final int MACHINE_COOLDOWN = 30 * 20;
 
@@ -178,7 +177,6 @@ public class ParticleStabilizerBlockEntity
         return getBlockPos();
     }
 
-    @Override
     public boolean acceptCollision(FallingBlockEntity entity, double speed, AnvilEvent.CollisionBlock event) {
         return logic.handleCollision(this, entity, speed, event);
     }

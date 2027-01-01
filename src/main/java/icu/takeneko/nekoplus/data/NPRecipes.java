@@ -1,10 +1,11 @@
 package icu.takeneko.nekoplus.data;
 
 import dev.anvilcraft.lib.v2.registrum.providers.RegistrumRecipeProvider;
+import dev.anvilcraft.lib.v2.util.predicate.BlockStatePredicate;
+import dev.anvilcraft.lib.v2.util.predicate.ChanceBlockState;
 import dev.dubhe.anvilcraft.init.item.ModItems;
-import dev.dubhe.anvilcraft.recipe.mineral.MineralFountainRecipe;
-import dev.dubhe.anvilcraft.recipe.multiblock.BlockPredicateWithState;
-import dev.dubhe.anvilcraft.recipe.multiblock.MultiblockRecipe;
+import dev.dubhe.anvilcraft.recipe.mineral.AroundRequirement;
+import dev.dubhe.anvilcraft.recipe.mineral.MineralFountainActiveRecipe;
 import icu.takeneko.nekoplus.NekoPlus;
 import icu.takeneko.nekoplus.all.NPBlocks;
 import icu.takeneko.nekoplus.recipe.AirCondensingRecipe;
@@ -17,10 +18,10 @@ import java.util.List;
 
 public class NPRecipes {
     public static void addRecipes(RegistrumRecipeProvider provider) {
-        MineralFountainRecipe.builder()
-            .fromBlock(Blocks.NETHERRACK)
-            .needBlock(NPBlocks.NETHERITE_SCRAP_BLOCK.get())
-            .toBlock(Blocks.ANCIENT_DEBRIS)
+        MineralFountainActiveRecipe.builder()
+            .fromBlock(BlockStatePredicate.builder().of(Blocks.NETHERRACK).build())
+            .require(new AroundRequirement(BlockStatePredicate.builder().of(NPBlocks.NETHERITE_SCRAP_BLOCK.get()).build(), 4))
+            .toBlock(new ChanceBlockState(Blocks.ANCIENT_DEBRIS.defaultBlockState(), 1.0F))
             .save(provider, NekoPlus.location("mineral_fountain/ancient_debris"));
 
         AirCondensingRecipe.builder()
@@ -30,54 +31,5 @@ public class NPRecipes {
             .ticks(10)
             .build()
             .save(NekoPlus.location("air_condensing/end"), provider);
-
-//        MultiblockConversionRecipe.builder()
-//            .inputLayer("  AAA  ", " ABBBA ", "CBBBBBD", "CBBBBBD", "CBBBBBD", " ABBBA ", "  EFE  ")
-//            .inputLayer(" ABBBA ", "A     A", "B     B", "B     B", "B     B", "A     A", " ABBBA ")
-//            .inputLayer("ABBBBBA", "B     B", "B     B", "B     B", "B     B", "B     B", "ABBBBBA")
-//            .inputLayer("ABBBBBA", "B     B", "B     B", "B     B", "B     B", "B     B", "ABBBBBA")
-//            .inputLayer("ABBBBBA", "B     B", "B     B", "B     B", "B     B", "B     B", "ABBBBBA")
-//            .inputLayer(" ABBBA ", "A     A", "B     B", "B     B", "B     B", "A     A", " ABBBA ")
-//            .inputLayer("  AAA  ", " ABBBA ", "ABBBBBA", "ABBBBBA", "ABBBBBA", " ABBBA ", "  AAA  ")
-//            .symbol('A', "nekoplus:titanium_alloy_block")
-//            .symbol('B', "anvilcraft:ember_glass")
-//            .symbol('C', BlockPredicateWithState.of("nekoplus:energy_output_hatch")
-//                .hasState("facing", "west")
-//            )
-//            .symbol('D', BlockPredicateWithState.of("nekoplus:item_output_hatch")
-//                .hasState("facing", "east")
-//            )
-//            .symbol('E', BlockPredicateWithState.of("nekoplus:item_input_hatch")
-//                .hasState("facing", "south")
-//            )
-//            .symbol('F', BlockPredicateWithState.of("nekoplus:fusion_reactor_controller")
-//                .hasState("facing", "south")
-//            )
-//            .outputLayer("A")
-//            .save(provider, HEAnvilology.location("fission_reactor"));
-
-        MultiblockRecipe.builder("nekoplus:fusion_reactor_controller", 1)
-            .layer("  AAA  ", " ABBBA ", "CBBBBBD", "CBBBBBD", "CBBBBBD", " ABBBA ", "  EFE  ")
-            .layer(" ABBBA ", "A     A", "B     B", "B     B", "B     B", "A     A", " ABBBA ")
-            .layer("ABBBBBA", "B     B", "B     B", "B     B", "B     B", "B     B", "ABBBBBA")
-            .layer("ABBBBBA", "B     B", "B     B", "B     B", "B     B", "B     B", "ABBBBBA")
-            .layer("ABBBBBA", "B     B", "B     B", "B     B", "B     B", "B     B", "ABBBBBA")
-            .layer(" ABBBA ", "A     A", "B     B", "B     B", "B     B", "A     A", " ABBBA ")
-            .layer("  AAA  ", " ABBBA ", "ABBBBBA", "ABBBBBA", "ABBBBBA", " ABBBA ", "  AAA  ")
-            .symbol('A', "nekoplus:titanium_alloy_block")
-            .symbol('B', "anvilcraft:ember_glass")
-            .symbol('C', BlockPredicateWithState.of("nekoplus:energy_output_hatch")
-                .hasState("facing", "west")
-            )
-            .symbol('D', BlockPredicateWithState.of("nekoplus:item_output_hatch")
-                .hasState("facing", "east")
-            )
-            .symbol('E', BlockPredicateWithState.of("nekoplus:item_input_hatch")
-                .hasState("facing", "south")
-            )
-            .symbol('F', BlockPredicateWithState.of("nekoplus:fusion_reactor_controller")
-                .hasState("facing", "south")
-            )
-            .save(provider);
     }
 }

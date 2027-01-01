@@ -1,18 +1,15 @@
 package icu.takeneko.nekoplus.all;
 
-import dev.anvilcraft.lib.v2.recipe.component.ChanceItemStack;
 import dev.anvilcraft.lib.v2.registrum.providers.RegistrumRecipeProvider;
 import dev.anvilcraft.lib.v2.registrum.util.entry.ItemEntry;
 import dev.dubhe.anvilcraft.init.item.ModItemTags;
 import dev.dubhe.anvilcraft.init.item.ModItems;
 import dev.dubhe.anvilcraft.recipe.ChargerChargingRecipe;
-import dev.dubhe.anvilcraft.recipe.anvil.wrap.CookingRecipe;
+import dev.dubhe.anvilcraft.recipe.anvil.wrap.FastCookingRecipe;
 import dev.dubhe.anvilcraft.recipe.anvil.wrap.StampingRecipe;
 import dev.dubhe.anvilcraft.recipe.anvil.wrap.SuperHeatingRecipe;
 import icu.takeneko.nekoplus.NekoPlus;
 import icu.takeneko.nekoplus.recipe.AirCondensingRecipe;
-import icu.takeneko.nekoplus.recipe.LaserEtchingRecipe;
-import icu.takeneko.nekoplus.util.DataGenUtils;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -91,13 +88,6 @@ public class NPItems {
 
     public static final ItemEntry<Item> ADVANCED_PROCESSOR = NekoPlus.REGISTRUM
         .item("advanced_processor", Item::new)
-        .recipe((ctx, prov) ->
-            LaserEtchingRecipe.builder()
-                .input(Ingredient.of(ModItems.PROCESSOR))
-                .output(ChanceItemStack.of(ctx.get().getDefaultInstance(), 1))
-                .build()
-                .save(ctx.getId(), prov)
-        )
         .register();
 
     public static final ItemEntry<Item> INTEGRATED_CHIP_CIRCUIT_BOARD = NekoPlus.REGISTRUM
@@ -192,7 +182,8 @@ public class NPItems {
 
     public static final ItemEntry<Item> AIR_FILTER = NekoPlus.REGISTRUM
         .item("air_filter", Item::new)
-        .model(DataGenUtils::emptyConsumer)
+        .model((ctx, prov) -> {
+        })
         .recipe((c, p) -> {
             ShapedRecipeBuilder.shaped(RecipeCategory.MISC, c.get())
                 .pattern(" A ")
@@ -208,7 +199,8 @@ public class NPItems {
 
     public static final ItemEntry<Item> CRYOCOOLER = NekoPlus.REGISTRUM
         .item("cryocooler", Item::new)
-        .model(DataGenUtils::emptyConsumer)
+        .model((ctx, prov) -> {
+        })
         .recipe((c, p) -> {
             ShapedRecipeBuilder.shaped(RecipeCategory.MISC, c.get())
                 .pattern("CDC")
@@ -237,7 +229,7 @@ public class NPItems {
         .model((ctx, prov) -> {
         })
         .recipe((ctx, prov) -> {
-            CookingRecipe.builder()
+            FastCookingRecipe.builder()
                 .requires(ModItems.RESIN, 2)
                 .requires(Items.SUGAR, 2)
                 .requires(Items.ORANGE_DYE, 1)
