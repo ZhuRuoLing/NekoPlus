@@ -58,7 +58,7 @@ public class MechanicalHeartModule implements NPEnhancementModule {
         }
         event.addModifier(
             Attributes.MAX_HEALTH,
-            new AttributeModifier(NAME, base, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),
+            new AttributeModifier(NAME, base - 1f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),
             EquipmentSlotGroup.CHEST
         );
     }

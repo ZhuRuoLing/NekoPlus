@@ -1,4 +1,5 @@
 {
+  "render_type": "minecraft:cutout",
   "textures": {
     "particle": "anvilcraft:block/transmission_pole_base",
     "lights": "nekoplus:block/battery_lights"

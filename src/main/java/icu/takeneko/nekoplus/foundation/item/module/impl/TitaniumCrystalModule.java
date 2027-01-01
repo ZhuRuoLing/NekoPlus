@@ -58,7 +58,7 @@ public class TitaniumCrystalModule implements NPEnhancementModule {
         }
         event.addModifier(
             Attributes.ATTACK_DAMAGE,
-            new AttributeModifier(NAME, base, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),
+            new AttributeModifier(NAME, base - 1f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),
             EquipmentSlotGroup.HAND
         );
     }

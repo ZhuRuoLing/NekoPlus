@@ -291,7 +291,9 @@ public class ProgrammableLogicGateUI extends NPUI<ProgrammableLogicGateBlockEnti
                 .layout(l ->
                     l.alignSelf(AlignItems.END)
                         .minWidthPercent(50)
-                        .paddingVertical(2)
+                        .height(18)
+                        .paddingVertical(1)
+                        .paddingHorizontal(4)
                         .justifySelf(AlignItems.END)
                 ).style(s -> s.background(NPGuiResources.UI_BACKGROUND))
         ).layout(l ->

@@ -78,9 +78,9 @@
         <text id="display" class="calc-display">0</text>
         <element class="calc-row">
             <button id="add" class="calc-key calc-operator" text="+"/>
-            <button id="subtract" class="calc-key calc-operator" text="−"/>
-            <button id="multiply" class="calc-key calc-operator" text="×"/>
-            <button id="divide" class="calc-key calc-operator" text="÷"/>
+            <button id="subtract" class="calc-key calc-operator" text="-"/>
+            <button id="multiply" class="calc-key calc-operator" text="*"/>
+            <button id="divide" class="calc-key calc-operator" text="/"/>
         </element>
         <element class="calc-row">
             <element class="calc-column">

@@ -1,7 +1,7 @@
 ---
 navigation:
   title: "铁砧工艺：猫+"
-  icon: "nekoplus:magnetic_confinement_vessel"
+  icon: "nekoplus:high_energy_laser"
 ---
 
 # 铁砧工艺：猫+

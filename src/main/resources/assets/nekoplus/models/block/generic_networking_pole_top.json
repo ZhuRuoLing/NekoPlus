@@ -1,4 +1,5 @@
 {
+  "render_type": "minecraft:cutout",
   "textures": {
     "particle": "#head",
     "head": "nekoplus:block/generic_networking_pole_head"
