@@ -1,7 +1,7 @@
 [versions]
 minecraft = "26.4.1"
 anvillib = "2.0.1+snapshot.833"
-anvilcraft = "1.6.1+build.3404"
+anvilcraft = "1.6.1+build.3422"
 ageratum = "1.0.1+build.227"
 curios = "18.0.0-beta.2+26.4"
 jei = "32.5.0.18"

@@ -1,7 +1,7 @@
 ---
 navigation:
   title: "AnvilCraft: NekoPlus"
-  icon: "nekoplus:magnetic_confinement_vessel"
+  icon: "nekoplus:high_energy_laser"
 ---
 
 # AnvilCraft: NekoPlus
