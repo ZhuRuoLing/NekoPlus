@@ -50,10 +50,13 @@ public class ExoskeletalLegFrameModule implements NPEnhancementModule {
     @Override
     public void applyAttributeModifier(ItemAttributeModifierEvent event) {
         List<NPEnhancementModule> moduleList = event.getItemStack().get(NPDataComponents.ENHANCEMENT_MODULE);
-        float speedMultiplier = 1;
+        if (moduleList == null) {
+            return;
+        }
+        float speedMultiplier = 1f;
         for (NPEnhancementModule module : moduleList) {
             if (module instanceof ExoskeletalLegFrameModule) {
-                speedMultiplier *= 1.1f;
+                speedMultiplier *= 1.2f;
             }
         }
 
@@ -61,7 +64,7 @@ public class ExoskeletalLegFrameModule implements NPEnhancementModule {
             Attributes.MOVEMENT_SPEED,
             new AttributeModifier(
                 SPEED_MODIFIER,
-                speedMultiplier,
+                speedMultiplier - 1f,
                 AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
             ),
             EquipmentSlotGroup.LEGS

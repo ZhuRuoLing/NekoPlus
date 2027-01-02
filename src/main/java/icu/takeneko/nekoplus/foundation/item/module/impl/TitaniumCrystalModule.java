@@ -46,6 +46,9 @@ public class TitaniumCrystalModule implements NPEnhancementModule {
     @Override
     public void applyAttributeModifier(ItemAttributeModifierEvent event) {
         List<NPEnhancementModule> moduleList = event.getItemStack().get(NPDataComponents.ENHANCEMENT_MODULE);
+        if (moduleList == null) {
+            return;
+        }
         float base = 1f;
         for (NPEnhancementModule module : moduleList) {
             if (module instanceof TitaniumCrystalModule) {
@@ -54,7 +57,7 @@ public class TitaniumCrystalModule implements NPEnhancementModule {
         }
         event.addModifier(
             Attributes.ATTACK_DAMAGE,
-            new AttributeModifier(NAME, base, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),
+            new AttributeModifier(NAME, base - 1f, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL),
             EquipmentSlotGroup.HAND
         );
     }
