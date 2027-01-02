@@ -52,6 +52,7 @@
   "item.nekoplus.titanium_alloy_ingot": "钛合金锭",
   "item.nekoplus.titanium_alloy_nugget": "钛合金粒",
   "itemGroup.nekoplus.tab": "咣咚工艺: 喵！+!",
+  "subtitles.block.interrupt": "粒子稳定器：跳电",
   "subtitles.block.particle_stabilizer.working": "粒子稳定器：工作中",
   "tooltip.nekoplus.charged_levitation_powder": "Lv",
   "tooltip.nekoplus.dry_ice": "CO₂",

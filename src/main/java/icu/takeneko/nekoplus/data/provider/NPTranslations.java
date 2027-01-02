@@ -49,6 +49,7 @@ public class NPTranslations {
         provider.add("tooltip.nekoplus.overclock.disabled", "§bOverclock: §e§lOFF");
         provider.add("tooltip.nekoplus.overclock.ratio", "OC: %s/%s");
 
+        provider.add("subtitles.block.interrupt", "Particle Stabilizer: Interrupted");
         provider.add("subtitles.block.particle_stabilizer.working", "Particle Stabilizer: Working");
 
         provider.add("category.nekoplus.air_condensing", "Air Condensing");

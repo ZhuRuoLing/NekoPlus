@@ -35,7 +35,7 @@ public class NPGuiResources {
         .setBorder(4, 4, 4, 4);
 
     public static final SpriteTexture BUTTON_PRESSED = SpriteTexture.of(
-            NekoPlus.location("textures/gui/button_pressed.png")
+            NekoPlus.location("textures/gui/button_clicked.png")
         ).setSpriteSize(Size.of(16, 16))
         .setBorder(4, 4, 4, 4);
 
